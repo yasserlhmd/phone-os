@@ -30,7 +30,7 @@ while phase 3 waits on hardware tests.
 - A/B update logic, hardware probe, Arabic helpers. *(done, tested without hardware)*
 - Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5. *(written)*
 - First build of the virtual-phone image in CI. *(done 2026-12-05: builds with our services and the interim shell; booting it is the next check)*
-- Boot the virtual phone automatically in CI and check our services start.
+- Boot the virtual phone automatically in CI and check our services start (`image/boot-test.sh`).
 - A first experiment with Smithay (the Rust toolkit for our future screen
   manager) on the virtual phone.
 

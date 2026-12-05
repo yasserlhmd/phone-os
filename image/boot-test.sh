@@ -1,0 +1,83 @@
+#!/bin/sh
+# Boot the virtual phone with no screen and check that our parts are there.
+# Run after: image/build.sh qemu-aarch64
+#
+# Checks (over SSH, as the test user):
+#   - /etc/phoneos-release is installed
+#   - our programs phoneos-hwprobe and phoneos-compd are installed and run
+#   - an Arabic font is installed
+# Also saves phoneos-hwprobe's JSON report to image/out/boot-test/.
+#
+# On a computer with no KVM (like GitHub's runners) the phone CPU is fully
+# emulated, so booting takes several minutes.
+set -eu
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+WORK=${PHONEOS_WORK:-$HERE/work}
+PASSWORD=${PHONEOS_PASSWORD:-147147}
+PORT=${PHONEOS_SSH_PORT:-2222}
+WAIT=${PHONEOS_BOOT_TIMEOUT:-1500}   # seconds
+OUT=$HERE/out/boot-test
+mkdir -p "$OUT"
+
+command -v sshpass >/dev/null || { echo "needs sshpass (apt install sshpass)" >&2; exit 2; }
+
+echo ">> starting the virtual phone (no display)"
+python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$WORK/pmbootstrap_v3.cfg" qemu \
+	--display none --no-gl --memory 2048 --image-size 6G --port "$PORT" \
+	> "$OUT/qemu.log" 2>&1 &
+QEMU_PID=$!
+
+# shellcheck disable=SC2329 # called by the EXIT trap
+stop() {
+	kill "$QEMU_PID" 2>/dev/null || true
+	pkill -f "qemu-system-aarch64" 2>/dev/null || true
+}
+trap stop EXIT
+
+phone() {
+	sshpass -p "$PASSWORD" ssh -p "$PORT" \
+		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o ConnectTimeout=10 -o LogLevel=ERROR user@localhost "$@"
+}
+
+echo ">> waiting up to $WAIT seconds for it to boot"
+start=$(date +%s)
+until phone true 2>/dev/null; do
+	if ! kill -0 "$QEMU_PID" 2>/dev/null; then
+		echo "the virtual phone stopped; last lines of its log:" >&2
+		tail -n 60 "$OUT/qemu.log" >&2
+		exit 1
+	fi
+	if [ $(($(date +%s) - start)) -ge "$WAIT" ]; then
+		echo "no SSH after $WAIT seconds; last lines of the log:" >&2
+		tail -n 60 "$OUT/qemu.log" >&2
+		exit 1
+	fi
+	sleep 15
+done
+echo "booted in $(($(date +%s) - start)) seconds"
+
+fail=0
+check() { # name, command
+	if phone "$2" > "$OUT/check.out" 2>&1; then
+		echo "PASS  $1"
+	else
+		echo "FAIL  $1"
+		sed 's/^/      /' "$OUT/check.out"
+		fail=1
+	fi
+}
+
+check "phone-os release file installed" "cat /etc/phoneos-release"
+check "phoneos-hwprobe runs" "phoneos-hwprobe"
+check "phoneos-compd installed" "command -v phoneos-compd"
+check "Arabic font installed" "fc-list | grep -qi 'arabic'"
+
+phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
+phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true
+echo "system state: $(cat "$OUT/system-state.txt")  (informational)"
+phone "systemctl --failed --no-legend" > "$OUT/failed-units.txt" 2>&1 || true
+
+if [ "$fail" = 0 ]; then echo "boot test passed"; else echo "boot test FAILED"; fi
+exit "$fail"

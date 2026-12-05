@@ -25,7 +25,15 @@ jobs:
         env:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
         run: image/build.sh "${{ inputs.target || 'qemu-aarch64' }}"
+      - name: Boot test (virtual phone only)
+        if: ${{ (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
+        env:
+          PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
+        run: |
+          sudo apt-get update && sudo apt-get install -y sshpass
+          image/boot-test.sh
       - uses: actions/upload-artifact@v5
+        if: ${{ always() }}
         with:
           name: phoneos-${{ inputs.target || 'qemu-aarch64' }}
           path: image/out/
