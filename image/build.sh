@@ -79,7 +79,11 @@ echo ">> 4. initialising pmbootstrap (accepts the answers from the config above)
 yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 
 echo ">> 5. building our services from this checkout and installing"
-pmb build --force --src "$REPO" phoneos-services
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services || {
+	echo "build failed; last lines of the pmbootstrap log:" >&2
+	tail -n 80 "$WORK/pmb-work/log.txt" >&2
+	exit 1
+}
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"
