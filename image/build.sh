@@ -67,7 +67,7 @@ user = user
 hostname = phoneos
 locale = en_US.UTF-8
 timezone = Asia/Kuwait
-systemd = always
+service_manager = systemd
 is_default_channel = False
 CFGEOF
 [ -n "${KERNEL:-}" ] && echo "kernel = $KERNEL" >> "$CFG"
@@ -85,8 +85,8 @@ echo ">> 4. initialising pmbootstrap (accepts the answers from the config above)
 yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 
 # init can drop settings it does not ask about, so set these again after it.
-pmb config systemd always
-echo "service manager setting: $(pmb config systemd)"
+pmb config service_manager systemd
+echo "service manager setting: $(pmb config service_manager)"
 
 echo ">> 5. building our services from this checkout and installing"
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
