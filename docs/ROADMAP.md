@@ -28,8 +28,9 @@ while phase 3 waits on hardware tests.
 - Repository, Rust workspace, CI, contributor rules. *(done)*
 - Role model and component manager (RFC-0001). *(code done, RFC in draft)*
 - A/B update logic, hardware probe, Arabic helpers. *(done, tested without hardware)*
-- Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5. *(written, first run pending)*
-- First build of the virtual-phone image in CI; fix whatever the first run finds.
+- Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5. *(written)*
+- First build of the virtual-phone image in CI. *(done 2026-12-05: builds with our services and the interim shell; booting it is the next check)*
+- Boot the virtual phone automatically in CI and check our services start.
 - A first experiment with Smithay (the Rust toolkit for our future screen
   manager) on the virtual phone.
 
