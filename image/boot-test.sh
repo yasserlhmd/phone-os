@@ -6,6 +6,7 @@
 #   - /etc/phoneos-release is installed
 #   - our programs phoneos-hwprobe and phoneos-compd are installed and run
 #   - an Arabic font is installed
+#   - systemd (not OpenRC) runs the system
 # Also saves phoneos-hwprobe's JSON report to image/out/boot-test/.
 #
 # On a computer with no KVM (like GitHub's runners) the phone CPU is fully
@@ -73,6 +74,7 @@ check "phone-os release file installed" "cat /etc/phoneos-release"
 check "phoneos-hwprobe runs" "phoneos-hwprobe"
 check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
+check "systemd is the service manager" "test -d /run/systemd/system"
 
 phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
 phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true

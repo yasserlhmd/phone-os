@@ -5,7 +5,7 @@
 # Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -17,7 +17,9 @@ depends="
 	font-noto
 	"
 source="phoneos-release"
-options="!check" # meta package, nothing to test
+# pmb:systemd tells pmbootstrap this UI supports systemd, which our design
+# relies on (otherwise it falls back to OpenRC).
+options="!check pmb:gpu-accel pmb:systemd"
 
 package() {
 	install -Dm644 "$srcdir"/phoneos-release "$pkgdir"/etc/phoneos-release
