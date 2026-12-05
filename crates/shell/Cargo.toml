@@ -1,0 +1,24 @@
+[package]
+name = "phoneos-shell"
+description = "Experiment: our future screen manager (Wayland compositor), built on Smithay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+bitflags = "2.2.1"
+phoneos-locale = { path = "../locale" }
+
+[dependencies.smithay]
+version = "0.7.0"
+default-features = false
+features = ["backend_winit", "wayland_frontend", "desktop"]
+
+# Started from Smithay's "smallvil" example, which uses unwrap() freely.
+# Stricter workspace lints apply once this grows past the experiment stage.
+[lints.rust]
+unsafe_code = "deny"

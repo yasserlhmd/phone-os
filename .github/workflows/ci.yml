@@ -24,6 +24,8 @@ jobs:
           components: rustfmt, clippy
           targets: aarch64-unknown-linux-musl
       - uses: Swatinem/rust-cache@v2
+      - name: System libraries for the shell experiment
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
       - name: Formatting
         run: cargo fmt --all --check
       - name: Lint (clippy)

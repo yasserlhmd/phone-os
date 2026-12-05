@@ -35,10 +35,11 @@ Each layer only calls the layer below it. Nothing skips a layer.
 | `phoneos-abupdate` | A/B update decisions: spare slot, trial boot, rollback | bootloader through the `BootControl` trait (`qbootctl` on the phones) | phase 2 |
 | `phoneos-hwprobe` | Reports what hardware Linux sees, as text or JSON | reads `/sys` and `/proc` only | phase 1 (first day with a phone) |
 | `phoneos-locale` | Arabic/RTL rules: text direction, digits, regional defaults | used by every screen and the setup wizard | now |
+| `phoneos-shell` | **Experiment.** Our future screen manager (Wayland compositor) on Smithay; apps fill the screen between status bar and gesture area | Wayland apps; runs in a desktop window for now | phase 4 |
 
 Crates we expect to add, each through a small RFC:
 
-- `phoneos-shell`: our Wayland compositor and phone shell, built on Smithay, with screens in QML (phase 4).
+- `phoneos-shell` grows from experiment into our phone shell, with screens in QML (phase 4).
 - `phoneos-keyboard`: Arabic-English on-screen keyboard (phase 4).
 - `phoneos-privacyd`: per-app network firewall and the privacy dashboard's data (phase 5).
 - `phoneos-powerd`: suspend-first power policy and app freezer (phase 3).

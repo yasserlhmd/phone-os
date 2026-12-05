@@ -32,7 +32,8 @@ while phase 3 waits on hardware tests.
 - First build of the virtual-phone image in CI. *(done 2026-12-05: builds with our services and the interim shell; booting it is the next check)*
 - Boot the virtual phone automatically in CI and check our services start (`image/boot-test.sh`).
 - A first experiment with Smithay (the Rust toolkit for our future screen
-  manager) on the virtual phone.
+  manager). *(started: `crates/shell` runs in a desktop window; next is
+  running it on the virtual phone)*
 
 **Done when:** CI is green; the virtual phone boots our image to the interim
 shell with our services installed; RFC-0001 is accepted.
