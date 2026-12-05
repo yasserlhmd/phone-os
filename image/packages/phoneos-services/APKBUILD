@@ -25,7 +25,20 @@ prepare() {
 _target="$srcdir/cargo-target"
 
 build() {
-	cargo auditable build --frozen --release --target-dir "$_target"
+	cargo auditable build --frozen --release --bins --target-dir "$_target"
+	# Copy the binaries out right away. Cross builds put them in
+	# <target>/<triple>/release, native builds in <target>/release.
+	mkdir -p "$srcdir"/bin
+	local bin dir
+	for bin in phoneos-hwprobe phoneos-compd; do
+		for dir in "$_target"/*/release "$_target"/release; do
+			if [ -f "$dir/$bin" ]; then
+				cp "$dir/$bin" "$srcdir"/bin/
+				break
+			fi
+		done
+	done
+	ls -la "$srcdir"/bin "$_target"/*/release "$_target"/release
 }
 
 check() {
@@ -34,18 +47,7 @@ check() {
 }
 
 package() {
-	# Cross builds put binaries in <target>/<triple>/release, native builds in <target>/release.
-	local bin f
-	for bin in phoneos-hwprobe phoneos-compd; do
-		f=$(find "$_target" -path "*/release/$bin" -type f | head -n 1)
-		if [ -z "$f" ]; then
-			echo "== $bin not found under $_target; where cargo put things:" >&2
-			ls -la "$_target" "$_target"/* 2>&1 | head -n 40 >&2
-			find / -xdev -name "$bin" -type f 2>/dev/null | head -n 10 >&2
-			die "$bin not found"
-		fi
-		install -Dm755 "$f" -t "$pkgdir"/usr/bin/
-	done
+	install -Dm755 "$srcdir"/bin/phoneos-hwprobe "$srcdir"/bin/phoneos-compd -t "$pkgdir"/usr/bin/
 }
 
 sha512sums="SKIP"
