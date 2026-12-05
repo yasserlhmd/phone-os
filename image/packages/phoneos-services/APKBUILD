@@ -1,4 +1,4 @@
-# Maintainer: phone-os project <https://github.com/yasserlhmd/phone-os>
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
 # Our Rust system services. image/build.sh builds this from the local checkout
 # (pmbootstrap build --src), so the source line below is only used for

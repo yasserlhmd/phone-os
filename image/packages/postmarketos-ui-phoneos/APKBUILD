@@ -1,4 +1,4 @@
-# Maintainer: phone-os project <https://github.com/yasserlhmd/phone-os>
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
 # The "UI" package Nura's build tool uses to choose what goes on the phone.
 # Phase 1: an interim shell (Phosh) plus our own services and Arabic support.
