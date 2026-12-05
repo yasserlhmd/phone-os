@@ -20,20 +20,25 @@ prepare() {
 	cargo fetch --target="$CTARGET" --locked
 }
 
+# Our own target folder, so the binaries are where package() expects them
+# whatever CARGO_TARGET_DIR the build environment sets.
+_target="$srcdir/cargo-target"
+
 build() {
-	cargo auditable build --frozen --release
+	cargo auditable build --frozen --release --target-dir "$_target"
 }
 
 check() {
 	# Doctests are skipped: rustdoc cannot find dependencies in the cross build.
-	cargo test --frozen --release --lib --bins --tests
+	cargo test --frozen --release --lib --bins --tests --target-dir "$_target"
 }
 
 package() {
-	# Cross builds put binaries in target/<triple>/release, native builds in target/release.
+	# Cross builds put binaries in <target>/<triple>/release, native builds in <target>/release.
 	local bin f
 	for bin in phoneos-hwprobe phoneos-compd; do
-		f=$(ls target/release/$bin target/*/release/$bin 2>/dev/null | head -n 1)
+		f=$(find "$_target" -path "*/release/$bin" -type f | head -n 1)
+		[ -n "$f" ] || die "$bin not found under $_target"
 		install -Dm755 "$f" -t "$pkgdir"/usr/bin/
 	done
 }
