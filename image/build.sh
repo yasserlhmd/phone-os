@@ -30,11 +30,14 @@ PASSWORD=${PHONEOS_PASSWORD:-147147}   # test images only; change on the phone
 mkdir -p "$WORK" "$OUT"
 
 fetch() { # url ref dir
+	# A partial clone keeps every branch (pmbootstrap reads origin/main) but
+	# only downloads file contents as needed.
 	if [ ! -d "$3/.git" ]; then
-		git clone --depth 1 --branch "$2" "$1" "$3"
+		git clone --filter=blob:none "$1" "$3"
 	else
-		git -C "$3" fetch --depth 1 origin "$2" && git -C "$3" checkout -q FETCH_HEAD
+		git -C "$3" fetch origin
 	fi
+	git -C "$3" checkout -q "$2"
 }
 
 echo ">> 1. fetching pmbootstrap $PMBOOTSTRAP_REF and pmaports $PMAPORTS_REF"
