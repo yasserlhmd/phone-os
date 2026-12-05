@@ -30,8 +30,12 @@ check() {
 }
 
 package() {
-	install -Dm755 target/release/phoneos-hwprobe -t "$pkgdir"/usr/bin/
-	install -Dm755 target/release/phoneos-compd -t "$pkgdir"/usr/bin/
+	# Cross builds put binaries in target/<triple>/release, native builds in target/release.
+	local bin f
+	for bin in phoneos-hwprobe phoneos-compd; do
+		f=$(ls target/release/$bin target/*/release/$bin 2>/dev/null | head -n 1)
+		install -Dm755 "$f" -t "$pkgdir"/usr/bin/
+	done
 }
 
 sha512sums="SKIP"
