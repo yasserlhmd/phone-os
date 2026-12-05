@@ -38,7 +38,8 @@ build() {
 			fi
 		done
 	done
-	ls -la "$srcdir"/bin "$_target"/*/release "$_target"/release
+	ls -la "$srcdir"/bin "$_target"/*/release "$_target"/release || true
+	[ -f "$srcdir"/bin/phoneos-hwprobe ] && [ -f "$srcdir"/bin/phoneos-compd ] || die "binaries not found"
 }
 
 check() {
