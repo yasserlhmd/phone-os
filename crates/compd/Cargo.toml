@@ -1,0 +1,17 @@
+[package]
+name = "phoneos-compd"
+description = "Component manager: picks which component fills each role, with crash fallback and rollback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+phoneos-roles.workspace = true
+thiserror.workspace = true
+
+
+[lints]
+workspace = true

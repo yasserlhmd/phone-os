@@ -1,0 +1,6 @@
+id = "org.phoneos.shell"
+name = "phone-os Shell"
+version = "0.1.0"
+provides = ["role:phone-shell@1", "role:launcher@1", "role:notifications@1"]
+permissions = ["wayland-compositor"]
+stability = "private"

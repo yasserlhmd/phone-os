@@ -1,0 +1,6 @@
+id = "org.phoneos.keyboard"
+name = "phone-os Keyboard (Arabic and English)"
+version = "0.1.0"
+provides = ["role:keyboard@1"]
+permissions = ["input-method"]
+stability = "beta"

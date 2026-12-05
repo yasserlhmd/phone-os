@@ -1,0 +1,33 @@
+# Builds the virtual-phone image. Slow (30+ minutes), so it runs weekly and on
+# request (Actions tab > Image > Run workflow), not on every push.
+name: Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Target (qemu-aarch64, shift-otter, fairphone-fp5)"
+        default: qemu-aarch64
+  schedule:
+    - cron: "0 2 * * 1" # Mondays 02:00 UTC (05:00 in Kuwait)
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools for building arm64 images on an x86 runner
+        run: sudo apt-get update && sudo apt-get install -y qemu-user-static binfmt-support
+      - name: Build image
+        env:
+          PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
+        run: image/build.sh "${{ inputs.target || 'qemu-aarch64' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phoneos-${{ inputs.target || 'qemu-aarch64' }}
+          path: image/out/
+          retention-days: 14

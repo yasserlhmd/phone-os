@@ -1,0 +1,5 @@
+/target
+/image/out
+/image/work
+*.swp
+.DS_Store

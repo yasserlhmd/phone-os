@@ -1,0 +1,84 @@
+#!/bin/sh
+# Build a phone-os image with Nura's build tool (pmbootstrap).
+#
+#   image/build.sh [target]        target = qemu-aarch64 (default), shift-otter, fairphone-fp5
+#
+# What it does, step by step:
+#   1. Downloads pmbootstrap and Nura's package recipes (pmaports) at the
+#      versions pinned in image/pins.env.
+#   2. Copies our own package recipes (image/packages) into that recipe tree.
+#   3. Writes a pmbootstrap config for the chosen phone.
+#   4. Builds our Rust services from this checkout and installs the image.
+#   5. Exports the finished files to image/out/<target>/.
+#
+# Needs: Linux, git, python3, sudo (pmbootstrap uses chroots). About 10 GB free.
+# Status: written before we had a phone or a first run. Expect to fix small
+# things on the first real run, and record what you changed in the PR.
+set -eu
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+REPO=$(cd "$HERE/.." && pwd)
+TARGET=${1:-qemu-aarch64}
+WORK=${PHONEOS_WORK:-$HERE/work}
+OUT=$HERE/out/$TARGET
+PASSWORD=${PHONEOS_PASSWORD:-147147}   # test images only; change on the phone
+
+[ -f "$HERE/targets/$TARGET.env" ] || { echo "unknown target: $TARGET" >&2; ls "$HERE/targets" >&2; exit 2; }
+. "$HERE/pins.env"
+. "$HERE/targets/$TARGET.env"
+
+mkdir -p "$WORK" "$OUT"
+
+fetch() { # url ref dir
+	if [ ! -d "$3/.git" ]; then
+		git clone --depth 1 --branch "$2" "$1" "$3"
+	else
+		git -C "$3" fetch --depth 1 origin "$2" && git -C "$3" checkout -q FETCH_HEAD
+	fi
+}
+
+echo ">> 1. fetching pmbootstrap $PMBOOTSTRAP_REF and pmaports $PMAPORTS_REF"
+fetch "$PMBOOTSTRAP_URL" "$PMBOOTSTRAP_REF" "$WORK/pmbootstrap"
+fetch "$PMAPORTS_URL" "$PMAPORTS_REF" "$WORK/pmaports"
+
+echo ">> 2. adding our packages"
+# UI packages must live in main/ for pmbootstrap to offer them; the rest go in phoneos/.
+rm -rf "$WORK/pmaports/phoneos" "$WORK/pmaports/main/postmarketos-ui-phoneos"
+mkdir -p "$WORK/pmaports/phoneos"
+for pkg in "$HERE"/packages/*; do
+	case $(basename "$pkg") in
+	postmarketos-ui-*) cp -r "$pkg" "$WORK/pmaports/main/" ;;
+	*) cp -r "$pkg" "$WORK/pmaports/phoneos/" ;;
+	esac
+done
+
+echo ">> 3. configuring for $DEVICE"
+CFG=$WORK/pmbootstrap_v3.cfg
+cat > "$CFG" <<CFGEOF
+[pmbootstrap]
+aports = $WORK/pmaports
+work = $WORK/pmb-work
+device = $DEVICE
+ui = phoneos
+user = user
+hostname = phoneos
+locale = en_US.UTF-8
+timezone = Asia/Kuwait
+systemd = always
+is_default_channel = False
+CFGEOF
+[ -n "${KERNEL:-}" ] && echo "kernel = $KERNEL" >> "$CFG"
+
+pmb() { python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y "$@"; }
+
+echo ">> 4. building our services from this checkout and installing"
+pmb build --force --src "$REPO" phoneos-services
+pmb install --password "$PASSWORD"
+
+echo ">> 5. exporting to $OUT"
+pmb export "$OUT"
+echo "done: $OUT"
+case $FLASH in
+none) echo "start it with: image/run-qemu.sh" ;;
+fastboot) echo "flash it with: image/flash.sh $TARGET  (phone in fastboot mode, bootloader unlocked)" ;;
+esac

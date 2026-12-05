@@ -1,0 +1,9 @@
+# RFCs (design proposals)
+
+An RFC is a short document that proposes a change other parts depend on, so it
+can be discussed before code is written. Copy `0000-template.md`, give it the
+next number, and open a pull request. When it is merged, it is accepted.
+
+| # | Title | Status |
+|---|---|---|
+| 0001 | [Component and role model](0001-component-and-role-model.md) | Draft |

@@ -1,0 +1,26 @@
+# Maintainer: phone-os project <https://github.com/yasserlhmd/phone-os>
+#
+# The "UI" package Nura's build tool uses to choose what goes on the phone.
+# Phase 1: an interim shell (Phosh) plus our own services and Arabic support.
+# Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
+pkgname=postmarketos-ui-phoneos
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
+url="https://github.com/yasserlhmd/phone-os"
+arch="noarch"
+license="MIT OR Apache-2.0"
+depends="
+	postmarketos-ui-phosh
+	phoneos-services
+	font-noto-arabic
+	font-noto
+	"
+source="phoneos-release"
+options="!check" # meta package, nothing to test
+
+package() {
+	install -Dm644 "$srcdir"/phoneos-release "$pkgdir"/etc/phoneos-release
+}
+
+sha512sums="SKIP"

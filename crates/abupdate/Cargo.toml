@@ -1,0 +1,15 @@
+[package]
+name = "phoneos-abupdate"
+description = "A/B system update logic: install to the spare slot, try it, roll back if it fails"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true

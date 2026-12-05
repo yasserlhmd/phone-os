@@ -1,0 +1,49 @@
+# Runs on every push and pull request. Must be green before anything merges.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  rust:
+    name: Format, lint, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Lint (clippy)
+        run: cargo clippy --workspace --all-targets --locked
+      - name: Unit tests
+        run: cargo test --workspace --locked
+      - name: Builds for the phone's CPU (arm64, musl like Nura)
+        run: cargo check --workspace --locked --target aarch64-unknown-linux-musl
+
+  licenses:
+    name: Licences and known vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  scripts:
+    name: Shell scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck image/*.sh tools/*.sh

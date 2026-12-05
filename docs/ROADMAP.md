@@ -1,0 +1,131 @@
+# Roadmap: Yaser + AI agents
+
+This replaces the 1,000-developer roadmap (M0 to M6) in the build plan. The
+team is now Yaser plus AI agents, so the goal is **a great everyday phone
+first**, then growing toward the full vision over time.
+
+Month 0 is December 2026. Dates are estimates; a phase ends when its **"done
+when"** list is true, not when the calendar says so.
+
+## The short version
+
+| Phase | What it gives you | Needs a phone? | Rough timing |
+|---|---|---|---|
+| 0. Groundwork | Code skeleton, tests, build recipe, virtual phone | No | Months 0 to 2 |
+| 1. Phone day one | Know exactly what works on the real phone | Yes | 2 to 4 weeks after it arrives |
+| 2. Our own base | Our system on the phone, with safe updates | Yes | Months 2 to 6 |
+| 3. Usable every day | Calls, messages, data, battery, camera, key apps | Yes | Months 4 to 12 |
+| 4. Our own shell | Our home screen, keyboard, lock screen, all swappable | Mostly no | Months 8 to 18 |
+| 5. Standout features | Privacy dashboard, desktop mode, PC link, on-device AI | Partly | Months 12 to 24 |
+| 6. Public beta | Others can install it | Yes | Months 20 to 30 |
+| Later | The parts that need partners or money | Yes | When people or funding join |
+
+Phases overlap: the agents can build the shell (phase 4) on the virtual phone
+while phase 3 waits on hardware tests.
+
+## Phase 0: Groundwork (no phone needed)
+
+- Repository, Rust workspace, CI, contributor rules. *(done)*
+- Role model and component manager (RFC-0001). *(code done, RFC in draft)*
+- A/B update logic, hardware probe, Arabic helpers. *(done, tested without hardware)*
+- Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5. *(written, first run pending)*
+- First build of the virtual-phone image in CI; fix whatever the first run finds.
+- A first experiment with Smithay (the Rust toolkit for our future screen
+  manager) on the virtual phone.
+
+**Done when:** CI is green; the virtual phone boots our image to the interim
+shell with our services installed; RFC-0001 is accepted.
+
+## Phase 1: Phone day one
+
+Follow [the hardware checklist](hardware/phase0-checklist.md): test the stock
+system with a Kuwaiti SIM, then LineageOS, then Nura, then our image.
+
+**Done when:** every checklist line has a result, and we have answered the big
+question: **do calls work over VoLTE in Kuwait on the mainline Linux path?** If
+not, we use the Halium fallback (Android's hardware drivers under our system)
+for calls, and keep mainline as the long-term goal.
+
+## Phase 2: Our own base
+
+- Our image on the phone, built by CI and signed with our key.
+- Safe A/B updates over the internet (`phoneos-otad` using `phoneos-abupdate`
+  and `qbootctl`), published from GitHub Releases.
+- Read-only system partition. Privacy defaults: no telemetry, per-app network
+  off switch.
+- Arabic fonts, Arabic keyboard layout and right-to-left layouts working in the
+  interim shell.
+
+**Done when:** 20 updates in a row install over the air, and a deliberately
+broken update rolls back by itself.
+
+## Phase 3: Usable every day
+
+- Calls, SMS and mobile data reliable on Zain, Ooredoo or stc.
+- Battery: the phone sleeps properly; target under 10% loss overnight with no use.
+- Camera good enough for everyday photos.
+- Must-have Android apps through an Android container (Waydroid) with microG,
+  turned on only if you choose ("compromise by choice").
+- Encrypted backup to a computer or your own storage.
+
+**Done when:** Yaser uses it as the main phone for 30 days in a row.
+
+## Phase 4: Our own shell
+
+- Our screen manager (compositor) in Rust with Smithay, replacing Phosh.
+- Screens in QML: home and gestures, launcher, lock screen, notifications and
+  quick settings, Arabic-English keyboard.
+- The component manager runs these as swappable roles, with crash fallback.
+- Screenshot tests in Arabic and English on every change.
+
+**Done when:** Phosh is gone; every role passes its test suite; the whole
+interface mirrors correctly in Arabic.
+
+## Phase 5: Standout features
+
+In order: privacy dashboard and firewall, desktop mode over USB-C (if the phone
+supports video out), PC integration (KDE Connect protocol), private on-device
+AI assistant, profiles (work/personal), battery and repair care, scam
+protection.
+
+**Done when:** each feature has passed 2 weeks of daily use; the first four are
+the minimum for the public beta.
+
+## Phase 6: Public beta
+
+- Install guide and installer, simple website, issue tracker, release notes.
+- Monthly releases from then on.
+- An outside security review if we can fund one.
+
+**Done when:** 50 people outside the project use it and the crash and battery
+numbers hold.
+
+## Later: needs partners, people or money
+
+These stay in the long-term vision but cannot be done by one person and AI
+agents alone:
+
+- Our own VoLTE/IMS stack accepted by operators (needs operator lab access).
+- Tap-to-pay wallet with KNET and card networks (needs certification).
+- Netflix-quality video (Widevine L1 licence).
+- Android Auto-compatible car projection at scale.
+- Our own reference phone (needs a hardware partner).
+
+## How we work each week
+
+- **Agents:** write code, tests and docs in small pull requests; review each
+  other's work; keep CI green; build the image weekly.
+- **Yaser:** picks priorities, approves sensitive changes (security, user data,
+  boot and updates, interfaces), tests on the phone, and talks to people
+  (SHIFT, operators, testers).
+- **Every week:** a short written summary of what merged, what broke, what is next.
+- **Every month (from phase 2):** a release you can install.
+
+## Biggest risks
+
+| Risk | What we do about it |
+|---|---|
+| Calls (VoLTE) do not work on mainline Linux in Kuwait | Test on day one; Halium fallback ready |
+| No phone for a long time | Keep building on the virtual phone; phases 0 and 4 do not need one |
+| Review becomes the bottleneck (one person) | Agents review agents; Yaser reviews only sensitive changes |
+| Scope creep | A phase ends only when its "done when" list is true |

@@ -1,0 +1,5 @@
+NAME="phone-os"
+ID=phoneos
+VERSION="0.1.0 (phase 1, interim shell)"
+HOME_URL="https://github.com/yasserlhmd/phone-os"
+PRIVACY="No telemetry. Nothing leaves the phone unless you turn it on."

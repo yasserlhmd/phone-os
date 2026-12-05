@@ -1,0 +1,36 @@
+# Maintainer: phone-os project <https://github.com/yasserlhmd/phone-os>
+#
+# Our Rust system services. image/build.sh builds this from the local checkout
+# (pmbootstrap build --src), so the source line below is only used for
+# tagged releases.
+pkgname=phoneos-services
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="phone-os system services: component manager, A/B updater, hardware probe"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+makedepends="cargo cargo-auditable"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+options="net" # cargo fetch needs the network
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --frozen --release
+}
+
+check() {
+	cargo test --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/phoneos-hwprobe -t "$pkgdir"/usr/bin/
+	install -Dm755 target/release/phoneos-compd -t "$pkgdir"/usr/bin/
+}
+
+sha512sums="SKIP"
