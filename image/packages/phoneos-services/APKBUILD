@@ -25,7 +25,8 @@ build() {
 }
 
 check() {
-	cargo test --frozen --release
+	# Doctests are skipped: rustdoc cannot find dependencies in the cross build.
+	cargo test --frozen --release --lib --bins --tests
 }
 
 package() {
