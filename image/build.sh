@@ -72,18 +72,20 @@ is_default_channel = False
 CFGEOF
 [ -n "${KERNEL:-}" ] && echo "kernel = $KERNEL" >> "$CFG"
 
-pmb() { python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y "$@"; }
+pmb() {
+	python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y "$@" || {
+		echo "pmbootstrap $1 failed; last lines of its log:" >&2
+		tail -n 80 "$WORK/pmb-work/log.txt" >&2
+		exit 1
+	}
+}
 
 echo ">> 4. initialising pmbootstrap (accepts the answers from the config above)"
 # init asks questions; pressing Enter keeps the value already in the config.
 yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 
 echo ">> 5. building our services from this checkout and installing"
-pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services || {
-	echo "build failed; last lines of the pmbootstrap log:" >&2
-	tail -n 80 "$WORK/pmb-work/log.txt" >&2
-	exit 1
-}
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"

@@ -23,4 +23,6 @@ package() {
 	install -Dm644 "$srcdir"/phoneos-release "$pkgdir"/etc/phoneos-release
 }
 
-sha512sums="SKIP"
+sha512sums="
+50da6934e921e336567739e19224629125b436b4dff5d1eb59461ecd716fd696d6daf2aa6b6727ef74915f271aab4f1b0f27e19e4224a0a3241505d6e95cea8c  phoneos-release
+"
