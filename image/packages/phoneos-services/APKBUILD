@@ -38,7 +38,12 @@ package() {
 	local bin f
 	for bin in phoneos-hwprobe phoneos-compd; do
 		f=$(find "$_target" -path "*/release/$bin" -type f | head -n 1)
-		[ -n "$f" ] || die "$bin not found under $_target"
+		if [ -z "$f" ]; then
+			echo "== $bin not found under $_target; where cargo put things:" >&2
+			ls -la "$_target" "$_target"/* 2>&1 | head -n 40 >&2
+			find / -xdev -name "$bin" -type f 2>/dev/null | head -n 10 >&2
+			die "$bin not found"
+		fi
 		install -Dm755 "$f" -t "$pkgdir"/usr/bin/
 	done
 }
