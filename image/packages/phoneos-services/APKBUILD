@@ -25,7 +25,8 @@ prepare() {
 _target="$srcdir/cargo-target"
 
 build() {
-	cargo auditable build --frozen --release --bins --target-dir "$_target"
+	cargo auditable build --frozen --release --target-dir "$_target" \
+		-p phoneos-hwprobe -p phoneos-compd
 	# Copy the binaries out right away. Cross builds put them in
 	# <target>/<triple>/release, native builds in <target>/release.
 	mkdir -p "$srcdir"/bin
@@ -44,7 +45,8 @@ build() {
 
 check() {
 	# Doctests are skipped: rustdoc cannot find dependencies in the cross build.
-	cargo test --frozen --release --lib --bins --tests --target-dir "$_target"
+	cargo test --frozen --release --lib --bins --tests --target-dir "$_target" \
+		-p phoneos-roles -p phoneos-compd -p phoneos-abupdate -p phoneos-hwprobe -p phoneos-locale
 }
 
 package() {
