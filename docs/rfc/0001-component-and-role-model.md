@@ -1,6 +1,6 @@
 # RFC-0001: Component and role model
 
-- Status: Draft (code in `crates/roles` and `crates/compd`)
+- Status: Accepted 2026-12-05 by Yaser (code in `crates/roles` and `crates/compd`)
 - Author: Claude, for Yaser
 - Date: 2026-12-05
 

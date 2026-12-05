@@ -26,11 +26,12 @@ while phase 3 waits on hardware tests.
 ## Phase 0: Groundwork (no phone needed)
 
 - Repository, Rust workspace, CI, contributor rules. *(done)*
-- Role model and component manager (RFC-0001). *(code done, RFC in draft)*
+- Role model and component manager (RFC-0001). *(done, RFC accepted)*
 - A/B update logic, hardware probe, Arabic helpers. *(done, tested without hardware)*
 - Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5. *(written)*
 - First build of the virtual-phone image in CI. *(done 2026-12-05: builds with our services and the interim shell; booting it is the next check)*
-- Boot the virtual phone automatically in CI and check our services start (`image/boot-test.sh`).
+- Boot the virtual phone automatically in CI and check our services start. *(done: `image/boot-test.sh`, boots in about a minute)*
+- Switch the image from OpenRC to systemd, which the architecture assumes (the boot test found OpenRC).
 - A first experiment with Smithay (the Rust toolkit for our future screen
   manager). *(started: `crates/shell` runs in a desktop window; next is
   running it on the virtual phone)*
