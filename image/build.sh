@@ -84,6 +84,10 @@ echo ">> 4. initialising pmbootstrap (accepts the answers from the config above)
 # init asks questions; pressing Enter keeps the value already in the config.
 yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 
+# init can drop settings it does not ask about, so set these again after it.
+pmb config systemd always
+echo "service manager setting: $(pmb config systemd)"
+
 echo ">> 5. building our services from this checkout and installing"
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 pmb install --password "$PASSWORD"
