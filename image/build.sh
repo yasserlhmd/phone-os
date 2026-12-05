@@ -74,11 +74,15 @@ CFGEOF
 
 pmb() { python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y "$@"; }
 
-echo ">> 4. building our services from this checkout and installing"
+echo ">> 4. initialising pmbootstrap (accepts the answers from the config above)"
+# init asks questions; pressing Enter keeps the value already in the config.
+yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
+
+echo ">> 5. building our services from this checkout and installing"
 pmb build --force --src "$REPO" phoneos-services
 pmb install --password "$PASSWORD"
 
-echo ">> 5. exporting to $OUT"
+echo ">> 6. exporting to $OUT"
 pmb export "$OUT"
 echo "done: $OUT"
 case $FLASH in
