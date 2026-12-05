@@ -19,14 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - name: Tools for building arm64 images on an x86 runner
-        run: sudo apt-get update && sudo apt-get install -y qemu-user-static binfmt-support
+      - uses: actions/checkout@v5
+      # pmbootstrap sets up arm64 emulation (binfmt + qemu) by itself.
       - name: Build image
         env:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
         run: image/build.sh "${{ inputs.target || 'qemu-aarch64' }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: phoneos-${{ inputs.target || 'qemu-aarch64' }}
           path: image/out/
