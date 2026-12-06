@@ -11,7 +11,7 @@ Type=simple
 User=%i
 # A real login session on seat0, so libseat (through logind) can hand us the
 # graphics card and input devices without running as root.
-PAMName=login
+PAMName=phoneos-shell
 TTYPath=/dev/tty7
 TTYReset=yes
 TTYVHangup=yes

@@ -7,7 +7,7 @@
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-shell
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="phone-os screen manager (experiment, opt-in session)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
@@ -55,6 +55,8 @@ package() {
 	install -Dm755 "$srcdir"/bin/phoneos-shell -t "$pkgdir"/usr/bin/
 	install -Dm644 "$builddir"/image/packages/phoneos-shell/phoneos-shell@.service \
 		-t "$pkgdir"/usr/lib/systemd/system/
+	install -Dm644 "$builddir"/image/packages/phoneos-shell/phoneos-shell.pam \
+		"$pkgdir"/etc/pam.d/phoneos-shell
 }
 
 sha512sums="SKIP"
