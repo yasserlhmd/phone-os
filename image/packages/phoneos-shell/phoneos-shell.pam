@@ -1,0 +1,9 @@
+#%PAM-1.0
+# PAM rules for the opt-in phoneos-shell session (phoneos-shell@.service).
+# systemd only runs the account and session steps here: nobody types a
+# password, the service already names the user. Kept minimal on purpose: the
+# general "login" rules also start extras such as the GNOME keyring, which
+# held up our session start in the boot test.
+account   required   pam_unix.so
+session   required   pam_unix.so
+session   optional   pam_systemd.so

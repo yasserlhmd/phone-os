@@ -29,9 +29,17 @@ jobs:
         if: ${{ (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
         env:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
+          PHONEOS_QEMU_DISPLAY: sdl
         run: |
-          sudo apt-get update && sudo apt-get install -y sshpass
-          image/boot-test.sh
+          sudo apt-get update && sudo apt-get install -y sshpass xvfb imagemagick expect
+          xvfb-run -a -s "-screen 0 1280x1024x24" image/boot-test.sh
+      - name: Upload boot-test results and screenshot
+        if: ${{ always() && (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: boot-test
+          path: image/out/boot-test/
+          retention-days: 30
       - uses: actions/upload-artifact@v5
         if: ${{ always() }}
         with:

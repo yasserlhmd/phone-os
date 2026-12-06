@@ -24,9 +24,19 @@ mkdir -p "$OUT"
 
 command -v sshpass >/dev/null || { echo "needs sshpass (apt install sshpass)" >&2; exit 2; }
 
-echo ">> starting the virtual phone (no display)"
+echo ">> starting the virtual phone (display: ${PHONEOS_QEMU_DISPLAY:-none})"
+# With --display none QEMU adds no graphics card, so the shell cannot start.
+# In CI we run under a virtual X screen (xvfb-run) and use --display sdl.
+# pmbootstrap always gives an arm64 virtual phone a 3D graphics card
+# (virtio-gpu-gl), which needs OpenGL on the host; under Xvfb, Mesa's
+# software renderer provides it. Without a display we turn GL off.
+DISPLAY_MODE=${PHONEOS_QEMU_DISPLAY:-none}
+GL_FLAG=""
+[ "$DISPLAY_MODE" = none ] && GL_FLAG="--no-gl"
+export LIBGL_ALWAYS_SOFTWARE=1
+# shellcheck disable=SC2086 # GL_FLAG is empty or one word
 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$WORK/pmbootstrap_v3.cfg" qemu \
-	--display none --no-gl --memory 2048 --image-size 6G --port "$PORT" \
+	--display "$DISPLAY_MODE" $GL_FLAG --memory 2048 --image-size 6G --port "$PORT" \
 	> "$OUT/qemu.log" 2>&1 &
 QEMU_PID=$!
 
@@ -76,7 +86,54 @@ check "phoneos-hwprobe runs" "phoneos-hwprobe"
 check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
 check "systemd is the service manager" "test -d /run/systemd/system"
-check "interim shell (Phosh) is running" "for i in \$(seq 1 30); do pgrep -x phosh >/dev/null && exit 0; sleep 5; done; exit 1"
+# The home screen is slow to start on a fully emulated CPU: allow 8 minutes.
+check "interim shell (Phosh) is running" "for i in \$(seq 1 96); do pgrep -f /phosh >/dev/null && exit 0; sleep 5; done; ps -o pid,args | grep -iE 'phoc|phosh|gnome-session' | grep -v grep; exit 1"
+# Evidence for why the shell did or did not start (saved with the artifact).
+phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
+	> "$OUT/shell-diagnostics.txt" 2>&1 || true
+# A screenshot of the virtual phone's screen, when running under a virtual X screen.
+if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
+	sleep 20
+	import -window root "$OUT/screen.png" && echo "screenshot saved: $OUT/screen.png"
+fi
+echo "--- shell diagnostics (first lines) ---"
+head -n 40 "$OUT/shell-diagnostics.txt"
+
+# Phase 4: start our own screen manager in place of Phosh (opt-in session)
+# and check that it takes the screen and shows an app (the foot terminal).
+as_root() { # command, run with doas (or sudo) on the phone; answers both password prompts
+	PHONE_PW="$PASSWORD" PHONE_PORT="$PORT" PHONE_CMD="$1" expect <<'EXP'
+set timeout 180
+log_user 1
+spawn ssh -tt -p $env(PHONE_PORT) -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR user@localhost "\$(command -v doas || command -v sudo) sh -c '$env(PHONE_CMD)'"
+expect {
+	-re "assword" { send "$env(PHONE_PW)\r"; exp_continue }
+	eof
+}
+catch wait result
+exit [lindex $result 3]
+EXP
+}
+if command -v expect >/dev/null; then
+	if as_root "systemctl start phoneos-shell@user.service" > "$OUT/our-shell-start.txt" 2>&1; then
+		echo "PASS  asked systemd to start our screen manager"
+	else
+		echo "FAIL  could not start our screen manager"
+		sed 's/^/      /' "$OUT/our-shell-start.txt"
+		fail=1
+	fi
+	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -f /usr/bin/phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
+	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(systemctl show -p MainPID --value phoneos-shell@user.service); echo main pid \$p; cat /proc/\$p/comm; grep -E \"^(State|PPid)\" /proc/\$p/status; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; ps -o pid,ppid,stat,comm,args | grep -vE \"\\[|grep\"; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
+		> "$OUT/our-shell-journal.txt" 2>&1 || true
+	echo "--- our screen manager log (last lines) ---"
+	tail -n 80 "$OUT/our-shell-journal.txt"
+	if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
+		sleep 20
+		import -window root "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"
+	fi
+else
+	echo "SKIP  our screen manager (install 'expect' on this computer to run this check)"
+fi
 
 phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
 phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true

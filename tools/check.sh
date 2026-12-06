@@ -5,7 +5,8 @@ cd "$(dirname "$0")/.."
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
-cargo check --workspace --locked --target aarch64-unknown-linux-musl
+# The shell links system graphics libraries, so it is only cross-built inside the image build.
+cargo check --workspace --exclude phoneos-shell --locked --target aarch64-unknown-linux-musl
 if command -v cargo-deny >/dev/null 2>&1; then cargo deny check; else echo "(cargo-deny not installed: skipped licence check)"; fi
 if command -v shellcheck >/dev/null 2>&1; then shellcheck image/*.sh tools/*.sh; else echo "(shellcheck not installed: skipped)"; fi
 python3 tools/dashboard_data.py --check
