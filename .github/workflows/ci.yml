@@ -49,3 +49,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: shellcheck
         run: shellcheck image/*.sh tools/*.sh
+      - name: Roadmap progress file (docs/progress.json)
+        run: |
+          python3 tools/dashboard_data.py --check
+          python3 -m unittest discover -s tools
