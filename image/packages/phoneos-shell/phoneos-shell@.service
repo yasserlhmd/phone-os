@@ -1,0 +1,29 @@
+# Our own screen manager as a full-screen session for the user named after
+# the @ (for example phoneos-shell@user). Opt-in: nothing starts it by default.
+# Starting it stops the interim shell (Phosh) because both need the screen.
+[Unit]
+Description=phone-os screen manager (experiment) for %i
+After=systemd-user-sessions.service plymouth-quit-wait.service
+Conflicts=tinydm.service greetd.service phosh.service display-manager.service getty@tty7.service
+
+[Service]
+Type=simple
+User=%i
+# A real login session on seat0, so libseat (through logind) can hand us the
+# graphics card and input devices without running as root.
+PAMName=login
+TTYPath=/dev/tty7
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty7
+UtmpMode=user
+Environment=XDG_SESSION_TYPE=wayland
+Environment=RUST_LOG=info
+# Bring tty7 to the front so our session is the active one (runs as root).
+ExecStartPre=+-/bin/chvt 7
+ExecStart=/usr/bin/phoneos-shell --backend screen --command foot
+Restart=no

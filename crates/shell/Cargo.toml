@@ -10,13 +10,24 @@ publish.workspace = true
 
 [dependencies]
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+tracing = "0.1.37"
 bitflags = "2.2.1"
 phoneos-locale = { path = "../locale" }
 
 [dependencies.smithay]
 version = "0.7.0"
 default-features = false
-features = ["backend_winit", "wayland_frontend", "desktop"]
+features = [
+    "backend_winit",
+    "wayland_frontend",
+    "desktop",
+    "backend_drm",
+    "backend_gbm",
+    "backend_libinput",
+    "backend_udev",
+    "backend_session_libseat",
+    "renderer_gl",
+]
 
 # Started from Smithay's "smallvil" example, which uses unwrap() freely.
 # Stricter workspace lints apply once this grows past the experiment stage.

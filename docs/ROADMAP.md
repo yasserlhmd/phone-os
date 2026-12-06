@@ -83,6 +83,13 @@ broken update rolls back by itself.
 - The component manager runs these as swappable roles, with crash fallback.
 - Screenshot tests in Arabic and English on every change.
 
+**Progress:**
+
+- 2026-12-06: the screen manager can take the real screen (graphics card,
+  touch and keys through libseat, no root). It ships in the image as an
+  opt-in session next to Phosh (`doas systemctl start phoneos-shell@user`),
+  and the weekly boot test starts it and takes a screenshot.
+
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
 
