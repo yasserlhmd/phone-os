@@ -24,7 +24,7 @@ mkdir -p "$OUT"
 
 command -v sshpass >/dev/null || { echo "needs sshpass (apt install sshpass)" >&2; exit 2; }
 
-echo ">> starting the virtual phone (no display)"
+echo ">> starting the virtual phone (display: ${PHONEOS_QEMU_DISPLAY:-none})"
 # With --display none QEMU adds no graphics card, so the shell cannot start.
 # In CI we run under a virtual X screen (xvfb-run) and use --display sdl.
 DISPLAY_MODE=${PHONEOS_QEMU_DISPLAY:-none}

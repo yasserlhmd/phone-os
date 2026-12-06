@@ -5,7 +5,7 @@
 # Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -19,7 +19,9 @@ depends="
 source="phoneos-release"
 # Our design relies on systemd. pmbootstrap 3.x reads these options: with
 # pmb:support-systemd and no pmb:support-openrc, it always picks systemd.
-options="!check pmb:gpu-accel pmb:support-systemd pmb:default-systemd"
+# No pmb:gpu-accel: it makes the virtual phone need OpenGL on the host,
+# which CI machines do not have.
+options="!check pmb:support-systemd pmb:default-systemd"
 
 package() {
 	install -Dm644 "$srcdir"/phoneos-release "$pkgdir"/etc/phoneos-release
