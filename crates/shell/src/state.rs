@@ -45,6 +45,10 @@ pub struct ShellState {
 
     /// Our status bar and gesture handle.
     pub bars: crate::bars::Bars,
+    /// Open apps and which one is on screen.
+    pub apps: crate::apps::Apps<Window>,
+    /// The finger following a bottom-edge gesture, if any.
+    pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
 }
 
 impl ShellState {
@@ -72,6 +76,8 @@ impl ShellState {
         // Notify clients that we have a pointer (mouse)
         // Here we assume that there is always pointer plugged in
         seat.add_pointer();
+        // Touchscreen (phones, and the virtual phone's tablet device).
+        seat.add_touch();
 
         // A space represents a two-dimensional plane. Windows and Outputs can be mapped onto it.
         //
@@ -101,6 +107,8 @@ impl ShellState {
             popups,
             seat,
             bars: crate::bars::Bars::new(),
+            apps: Default::default(),
+            gestures: Default::default(),
         }
     }
 
@@ -173,4 +181,61 @@ pub struct ClientState {
 impl ClientData for ClientState {
     fn initialized(&self, _client_id: ClientId) {}
     fn disconnected(&self, _client_id: ClientId, _reason: DisconnectReason) {}
+}
+
+impl ShellState {
+    /// Size of the (first) screen in logical pixels.
+    pub fn screen_size(&self) -> Option<(i32, i32)> {
+        let o = self.space.outputs().next()?;
+        let g = self.space.output_geometry(o)?;
+        Some((g.size.w, g.size.h))
+    }
+
+    /// Carry out an app switch: take one app off screen, put another on
+    /// (filling the app area) and give it the keyboard.
+    pub fn apply_switch(&mut self, sw: crate::apps::Switch<Window>) {
+        if let Some(w) = sw.hide {
+            w.set_activated(false);
+            if let Some(t) = w.toplevel() {
+                t.send_pending_configure();
+            }
+            self.space.unmap_elem(&w);
+        }
+        let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+        let keyboard = self.seat.get_keyboard();
+        match sw.show {
+            Some(w) => {
+                let (x, y) = self
+                    .screen_size()
+                    .map(|(sw, sh)| {
+                        let a = crate::layout::app_area(sw, sh);
+                        (a.x, a.y)
+                    })
+                    .unwrap_or((0, 0));
+                self.space.map_element(w.clone(), (x, y), true);
+                if let (Some(k), Some(t)) = (keyboard, w.toplevel()) {
+                    k.set_focus(self, Some(t.wl_surface().clone()), serial);
+                    t.send_pending_configure();
+                }
+            }
+            None if self.apps.current().is_none() => {
+                if let Some(k) = keyboard {
+                    k.set_focus(self, Option::<WlSurface>::None, serial);
+                }
+            }
+            None => {}
+        }
+    }
+
+    /// Act on a finished bottom-edge gesture.
+    pub fn run_gesture(&mut self, g: crate::gestures::Gesture) {
+        use crate::gestures::Gesture;
+        tracing::info!(?g, "gesture");
+        let sw = match g {
+            Gesture::Home => self.apps.home(),
+            Gesture::PreviousApp => self.apps.previous(),
+            Gesture::NextApp => self.apps.next(),
+        };
+        self.apply_switch(sw);
+    }
 }

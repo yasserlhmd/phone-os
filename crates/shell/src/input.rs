@@ -1,11 +1,12 @@
 use smithay::{
     backend::input::{
         AbsolutePositionEvent, Axis, AxisSource, ButtonState, Event, InputBackend, InputEvent,
-        KeyboardKeyEvent, PointerAxisEvent, PointerButtonEvent,
+        KeyboardKeyEvent, PointerAxisEvent, PointerButtonEvent, TouchEvent,
     },
     input::{
         keyboard::FilterResult,
         pointer::{AxisFrame, ButtonEvent, MotionEvent},
+        touch::{DownEvent, MotionEvent as TouchMotion, UpEvent},
     },
     reexports::wayland_server::protocol::wl_surface::WlSurface,
     utils::SERIAL_COUNTER,
@@ -28,6 +29,87 @@ impl ShellState {
                     time,
                     |_, _, _| FilterResult::Forward,
                 );
+            }
+            InputEvent::TouchDown { event } => {
+                let Some((w, h)) = self.screen_size() else {
+                    return;
+                };
+                let pos = event.position_transformed((w, h).into());
+                if self.gestures.down(event.slot(), (pos.x, pos.y), h) {
+                    return; // the shell keeps this finger
+                }
+                let Some(touch) = self.seat.get_touch() else {
+                    return;
+                };
+                let serial = SERIAL_COUNTER.next_serial();
+                let under = self.surface_under(pos);
+                touch.down(
+                    self,
+                    under,
+                    &DownEvent {
+                        slot: event.slot(),
+                        location: pos,
+                        serial,
+                        time: event.time_msec(),
+                    },
+                );
+            }
+            InputEvent::TouchMotion { event } => {
+                let Some((w, h)) = self.screen_size() else {
+                    return;
+                };
+                let pos = event.position_transformed((w, h).into());
+                if self.gestures.motion(event.slot(), (pos.x, pos.y)) {
+                    return;
+                }
+                let Some(touch) = self.seat.get_touch() else {
+                    return;
+                };
+                let under = self.surface_under(pos);
+                touch.motion(
+                    self,
+                    under,
+                    &TouchMotion {
+                        slot: event.slot(),
+                        location: pos,
+                        time: event.time_msec(),
+                    },
+                );
+            }
+            InputEvent::TouchUp { event } => {
+                let Some((w, h)) = self.screen_size() else {
+                    return;
+                };
+                let dir = self.bars.lang().dir;
+                if let Some(result) = self.gestures.up(event.slot(), w, h, dir) {
+                    if let Some(g) = result {
+                        self.run_gesture(g);
+                    }
+                    return;
+                }
+                let Some(touch) = self.seat.get_touch() else {
+                    return;
+                };
+                let serial = SERIAL_COUNTER.next_serial();
+                touch.up(
+                    self,
+                    &UpEvent {
+                        slot: event.slot(),
+                        serial,
+                        time: event.time_msec(),
+                    },
+                );
+            }
+            InputEvent::TouchFrame { .. } => {
+                if let Some(touch) = self.seat.get_touch() {
+                    touch.frame(self);
+                }
+            }
+            InputEvent::TouchCancel { .. } => {
+                self.gestures.cancel();
+                if let Some(touch) = self.seat.get_touch() {
+                    touch.cancel(self);
+                }
             }
             InputEvent::PointerMotion { .. } => {}
             InputEvent::PointerMotionAbsolute { event, .. } => {

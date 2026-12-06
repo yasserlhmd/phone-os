@@ -54,7 +54,17 @@ impl XdgShellHandler for ShellState {
             None => (0, 0),
         };
         let window = Window::new_wayland_window(surface);
-        self.space.map_element(window, position, true);
+        self.space.map_element(window.clone(), position, true);
+        let sw = self.apps.open(window);
+        self.apply_switch(sw);
+    }
+
+    fn toplevel_destroyed(&mut self, surface: ToplevelSurface) {
+        let closed = self.apps.find(|w| w.toplevel() == Some(&surface)).cloned();
+        if let Some(w) = closed {
+            let sw = self.apps.close(&w);
+            self.apply_switch(sw);
+        }
     }
 
     fn new_popup(&mut self, surface: PopupSurface, _positioner: PositionerState) {

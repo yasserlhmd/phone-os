@@ -96,6 +96,9 @@ broken update rolls back by itself.
 - Our screen manager draws its own status bar (clock) and gesture handle. In
   Arabic the clock moves to the right and uses Arabic digits. Switching to it
   now also ends the Phosh session instead of leaving it running hidden.
+- Touch reaches apps, and the bottom edge has phone gestures: swipe up to go
+  home, swipe sideways for the previous or next app (mirrored in Arabic).
+  One app on screen at a time, in the order they were opened.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

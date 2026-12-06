@@ -11,7 +11,9 @@
 //! `phoneos-shell --backend screen --command foot`.
 #![allow(irrefutable_let_patterns)]
 
+mod apps;
 mod bars;
+mod gestures;
 mod handlers;
 mod layout;
 mod text;
