@@ -36,7 +36,6 @@ pub fn app_area(screen_w: i32, screen_h: i32) -> Rect {
 
 /// Mirror a rectangle for right-to-left layouts (Arabic). Elements placed
 /// from the left in English are placed from the right in Arabic.
-#[cfg_attr(not(test), allow(dead_code))] // used once the shell draws its own bars
 pub fn mirror(rect: Rect, screen_w: i32, dir: Direction) -> Rect {
     match dir {
         Direction::Ltr => rect,

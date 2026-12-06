@@ -1,0 +1,12 @@
+#!/bin/sh
+# Before our screen manager starts, end every other login session on seat0
+# (for example Phosh started by tinydm). Stopping tinydm.service alone is not
+# enough: its compositor lives on in its own login session and keeps running
+# in the background. SSH sessions have no seat and are left alone.
+loginctl list-sessions --no-legend | while read -r id _uid _user seat _rest; do
+	if [ "$seat" = "seat0" ]; then
+		echo "ending login session $id on seat0"
+		loginctl terminate-session "$id" || true
+	fi
+done
+exit 0

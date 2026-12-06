@@ -23,6 +23,8 @@ UtmpIdentifier=tty7
 UtmpMode=user
 Environment=XDG_SESSION_TYPE=wayland
 Environment=RUST_LOG=info
+# End the other screen session (Phosh) so it doesn't keep running hidden.
+ExecStartPre=+/usr/libexec/phoneos/phoneos-stop-seat-sessions
 # Bring tty7 to the front so our session is the active one (runs as root).
 ExecStartPre=+-/bin/chvt 7
 ExecStart=/usr/bin/phoneos-shell --backend screen --command foot

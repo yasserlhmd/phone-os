@@ -42,12 +42,19 @@ use smithay::{
     utils::DeviceFd,
 };
 
-use crate::{CalloopData, ShellState};
+use crate::{bars::BarElement, CalloopData, ShellState};
 
 type Allocator = GbmAllocator<DrmDeviceFd>;
 type Exporter = GbmFramebufferExporter<DrmDeviceFd>;
 type Out = DrmOutput<Allocator, Exporter, (), DrmDeviceFd>;
-type Elem = SpaceRenderElements<GlesRenderer, WaylandSurfaceRenderElement<GlesRenderer>>;
+type Elem = ShellElement;
+
+smithay::backend::renderer::element::render_elements! {
+    /// What one frame is made of: our bars on top, then apps.
+    pub ShellElement<=GlesRenderer>;
+    Bar=BarElement<GlesRenderer>,
+    Space=SpaceRenderElements<GlesRenderer, WaylandSurfaceRenderElement<GlesRenderer>>,
+}
 
 /// Background colour behind apps (dark grey, same as the winit mode).
 const CLEAR: [f32; 4] = [0.1, 0.1, 0.1, 1.0];
@@ -271,14 +278,22 @@ fn render(data: &mut CalloopData) {
     }
     let state = &mut data.state;
 
-    let elements: Vec<Elem> =
-        match space_render_elements(&mut udev.renderer, [&state.space], &udev.output, 1.0) {
-            Ok(e) => e,
-            Err(e) => {
-                tracing::warn!("no screen mode: {e:?}");
-                return;
-            }
-        };
+    let Some(mode) = udev.output.current_mode() else {
+        return;
+    };
+    let mut elements: Vec<Elem> = state
+        .bars
+        .elements(&mut udev.renderer, mode.size.w, mode.size.h)
+        .into_iter()
+        .map(ShellElement::Bar)
+        .collect();
+    match space_render_elements(&mut udev.renderer, [&state.space], &udev.output, 1.0) {
+        Ok(e) => elements.extend(e.into_iter().map(ShellElement::Space)),
+        Err(e) => {
+            tracing::warn!("no screen mode: {e:?}");
+            return;
+        }
+    }
 
     let mut queued = false;
     match udev.drm_output.render_frame(
