@@ -77,6 +77,11 @@ check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
 check "systemd is the service manager" "test -d /run/systemd/system"
 check "interim shell (Phosh) is running" "for i in \$(seq 1 30); do pgrep -x phosh >/dev/null && exit 0; sleep 5; done; exit 1"
+# Evidence for why the shell did or did not start (saved with the artifact).
+phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
+	> "$OUT/shell-diagnostics.txt" 2>&1 || true
+echo "--- shell diagnostics (first lines) ---"
+head -n 40 "$OUT/shell-diagnostics.txt"
 
 phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
 phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true
