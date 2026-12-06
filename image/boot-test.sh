@@ -7,6 +7,7 @@
 #   - our programs phoneos-hwprobe and phoneos-compd are installed and run
 #   - an Arabic font is installed
 #   - systemd (not OpenRC) runs the system
+#   - the interim shell (Phosh) starts
 # Also saves phoneos-hwprobe's JSON report to image/out/boot-test/.
 #
 # On a computer with no KVM (like GitHub's runners) the phone CPU is fully
@@ -75,6 +76,7 @@ check "phoneos-hwprobe runs" "phoneos-hwprobe"
 check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
 check "systemd is the service manager" "test -d /run/systemd/system"
+check "interim shell (Phosh) is running" "for i in \$(seq 1 30); do pgrep -x phosh >/dev/null && exit 0; sleep 5; done; exit 1"
 
 phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
 phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true
