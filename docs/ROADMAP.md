@@ -7,6 +7,10 @@ first**, then growing toward the full vision over time.
 Month 0 is December 2026. Dates are estimates; a phase ends when its **"done
 when"** list is true, not when the calendar says so.
 
+Progress is also kept in [`progress.json`](progress.json), which feeds the
+live progress dashboard. When you change an item's status here, change it there
+in the same pull request (CI checks the file is valid).
+
 ## The short version
 
 | Phase | What it gives you | Needs a phone? | Rough timing |

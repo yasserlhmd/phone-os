@@ -3,3 +3,4 @@
 /image/work
 *.swp
 .DS_Store
+__pycache__/

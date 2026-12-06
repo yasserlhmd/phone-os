@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "updated": "2026-12-06T00:45:00Z",
+  "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
+  "current_phase": 0,
+  "headline": "Phase 0 almost done: the virtual phone boots our systemd image in CI. Last check: the interim shell (Phosh) starts.",
+  "next_steps": [
+    "Confirm the interim shell starts in the CI boot test",
+    "Run the Smithay shell experiment on the virtual phone",
+    "Order the phone for phase 1"
+  ],
+  "phases": [
+    {
+      "id": 0,
+      "name": "Groundwork",
+      "gives": "Code skeleton, tests, build recipe, virtual phone",
+      "needs_phone": "No",
+      "timing": "Months 0 to 2",
+      "status": "active",
+      "items": [
+        {"text": "Repository, Rust workspace, CI, contributor rules", "status": "done"},
+        {"text": "Role model and component manager (RFC-0001)", "status": "done", "note": "RFC accepted 2026-12-05"},
+        {"text": "A/B update logic, hardware probe, Arabic helpers", "status": "done", "note": "Tested without hardware"},
+        {"text": "Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5", "status": "done", "note": "Written"},
+        {"text": "First build of the virtual-phone image in CI", "status": "done", "date": "2026-12-05"},
+        {"text": "Boot the virtual phone automatically in CI and check our services start", "status": "done", "note": "image/boot-test.sh, boots in about a minute"},
+        {"text": "Switch the image from OpenRC to systemd", "status": "done", "note": "Boots with systemd, no failed services"},
+        {"text": "First Smithay experiment (our future screen manager)", "status": "active", "note": "Runs in a desktop window; next is the virtual phone"}
+      ],
+      "done_when": [
+        {"text": "CI is green", "done": true},
+        {"text": "The virtual phone boots our image to the interim shell with our services installed", "done": false, "note": "Shell start check pending"},
+        {"text": "RFC-0001 is accepted", "done": true}
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Phone day one",
+      "gives": "Know exactly what works on the real phone",
+      "needs_phone": "Yes",
+      "timing": "2 to 4 weeks after it arrives",
+      "status": "waiting",
+      "waiting_on": "The phone",
+      "items": [
+        {"text": "Stock system with a Kuwaiti SIM", "status": "todo"},
+        {"text": "LineageOS", "status": "todo"},
+        {"text": "Nura", "status": "todo"},
+        {"text": "Our image", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "Every hardware checklist line has a result", "done": false},
+        {"text": "We know whether VoLTE calls work in Kuwait on mainline Linux", "done": false}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Our own base",
+      "gives": "Our system on the phone, with safe updates",
+      "needs_phone": "Yes",
+      "timing": "Months 2 to 6",
+      "status": "next",
+      "items": [
+        {"text": "Our image on the phone, built by CI and signed with our key", "status": "todo"},
+        {"text": "Safe A/B updates over the internet from GitHub Releases", "status": "todo"},
+        {"text": "Read-only system partition, privacy defaults", "status": "todo"},
+        {"text": "Arabic fonts, keyboard layout and right-to-left in the interim shell", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "20 updates in a row install over the air", "done": false},
+        {"text": "A deliberately broken update rolls back by itself", "done": false}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Usable every day",
+      "gives": "Calls, messages, data, battery, camera, key apps",
+      "needs_phone": "Yes",
+      "timing": "Months 4 to 12",
+      "status": "later",
+      "items": [
+        {"text": "Calls, SMS and data reliable on Zain, Ooredoo or stc", "status": "todo"},
+        {"text": "Battery: under 10% loss overnight", "status": "todo"},
+        {"text": "Camera good enough for everyday photos", "status": "todo"},
+        {"text": "Must-have Android apps through Waydroid with microG, opt-in", "status": "todo"},
+        {"text": "Encrypted backup", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "Yaser uses it as the main phone for 30 days in a row", "done": false}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Our own shell",
+      "gives": "Our home screen, keyboard, lock screen, all swappable",
+      "needs_phone": "Mostly no",
+      "timing": "Months 8 to 18",
+      "status": "later",
+      "items": [
+        {"text": "Rust compositor with Smithay, replacing Phosh", "status": "active", "note": "Early experiment in crates/shell"},
+        {"text": "QML screens: home, launcher, lock screen, notifications, keyboard", "status": "todo"},
+        {"text": "Roles run as swappable components with crash fallback", "status": "todo"},
+        {"text": "Screenshot tests in Arabic and English", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "Phosh is gone", "done": false},
+        {"text": "Every role passes its test suite", "done": false},
+        {"text": "The whole interface mirrors correctly in Arabic", "done": false}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Standout features",
+      "gives": "Privacy dashboard, desktop mode, PC link, on-device AI",
+      "needs_phone": "Partly",
+      "timing": "Months 12 to 24",
+      "status": "later",
+      "items": [
+        {"text": "Privacy dashboard and firewall", "status": "todo"},
+        {"text": "Desktop mode over USB-C", "status": "todo"},
+        {"text": "PC integration (KDE Connect protocol)", "status": "todo"},
+        {"text": "Private on-device AI assistant", "status": "todo"},
+        {"text": "Profiles, battery and repair care, scam protection", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "Each feature passes 2 weeks of daily use", "done": false},
+        {"text": "The first four are ready for the public beta", "done": false}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Public beta",
+      "gives": "Others can install it",
+      "needs_phone": "Yes",
+      "timing": "Months 20 to 30",
+      "status": "later",
+      "items": [
+        {"text": "Install guide, installer, website, issue tracker, release notes", "status": "todo"},
+        {"text": "Monthly releases", "status": "todo"},
+        {"text": "Outside security review, if funded", "status": "todo"}
+      ],
+      "done_when": [
+        {"text": "50 people outside the project use it", "done": false},
+        {"text": "Crash and battery numbers hold", "done": false}
+      ]
+    }
+  ],
+  "later": [
+    "Own VoLTE/IMS stack accepted by operators",
+    "Tap-to-pay wallet with KNET and card networks",
+    "Netflix-quality video (Widevine L1)",
+    "Android Auto-compatible car projection",
+    "Our own reference phone"
+  ]
+}
