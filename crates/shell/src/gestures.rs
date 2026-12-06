@@ -1,0 +1,196 @@
+//! Phone gestures on the bottom edge, kept free of Smithay so they can be
+//! unit tested.
+//!
+//! - Swipe up from the gesture area: go home.
+//! - Swipe sideways along the gesture area: previous or next app. The
+//!   direction mirrors in right-to-left languages, like the rest of the screen.
+//!
+//! A touch that starts anywhere else goes to the app as usual.
+
+use phoneos_locale::Direction;
+
+use crate::layout::GESTURE_AREA;
+
+/// Extra pixels above the gesture area that still start a gesture, so a
+/// thumb doesn't have to hit the thin strip exactly.
+pub const EDGE_SLOP: i32 = 12;
+
+/// What a finished gesture asks for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Gesture {
+    /// Hide apps and show the home screen.
+    Home,
+    /// The app opened before the current one.
+    PreviousApp,
+    /// The app opened after the current one.
+    NextApp,
+}
+
+/// Follows one finger that started on the bottom edge. `S` identifies the
+/// finger (the touch slot).
+#[derive(Debug, Default)]
+pub struct Tracker<S> {
+    active: Option<Track<S>>,
+}
+
+#[derive(Debug)]
+struct Track<S> {
+    slot: S,
+    start: (f64, f64),
+    last: (f64, f64),
+}
+
+/// True when a touch at height `y` on a screen `screen_h` tall starts a gesture.
+pub fn starts_gesture(y: f64, screen_h: i32) -> bool {
+    y >= f64::from(screen_h - GESTURE_AREA - EDGE_SLOP)
+}
+
+/// Decide what a finger movement from `start` to `end` means.
+pub fn classify(
+    start: (f64, f64),
+    end: (f64, f64),
+    screen_w: i32,
+    screen_h: i32,
+    dir: Direction,
+) -> Option<Gesture> {
+    let up = start.1 - end.1;
+    let dx = end.0 - start.0;
+    let min_up = (f64::from(screen_h) * 0.12).max(60.0);
+    let min_side = (f64::from(screen_w) * 0.2).max(60.0);
+    if up >= min_up && up >= dx.abs() {
+        return Some(Gesture::Home);
+    }
+    if dx.abs() >= min_side && dx.abs() > up {
+        // Left to right: a swipe to the right brings back the previous app.
+        // Right to left: mirrored.
+        let rightward = dx > 0.0;
+        let previous = match dir {
+            Direction::Ltr => rightward,
+            Direction::Rtl => !rightward,
+        };
+        return Some(if previous {
+            Gesture::PreviousApp
+        } else {
+            Gesture::NextApp
+        });
+    }
+    None
+}
+
+impl<S: Copy + PartialEq> Tracker<S> {
+    /// A finger touched down. Returns true when the shell takes this finger
+    /// (it started on the bottom edge), so the app must not get it.
+    pub fn down(&mut self, slot: S, pos: (f64, f64), screen_h: i32) -> bool {
+        if self.active.is_some() || !starts_gesture(pos.1, screen_h) {
+            return false;
+        }
+        self.active = Some(Track {
+            slot,
+            start: pos,
+            last: pos,
+        });
+        true
+    }
+
+    /// A finger moved. Returns true when it is the finger we follow.
+    pub fn motion(&mut self, slot: S, pos: (f64, f64)) -> bool {
+        match &mut self.active {
+            Some(t) if t.slot == slot => {
+                t.last = pos;
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// A finger lifted. Returns `Some(result)` when it was our finger, where
+    /// the result is the gesture it made (if any).
+    pub fn up(
+        &mut self,
+        slot: S,
+        screen_w: i32,
+        screen_h: i32,
+        dir: Direction,
+    ) -> Option<Option<Gesture>> {
+        match &self.active {
+            Some(t) if t.slot == slot => {
+                let g = classify(t.start, t.last, screen_w, screen_h, dir);
+                self.active = None;
+                Some(g)
+            }
+            _ => None,
+        }
+    }
+
+    /// The touch was cancelled (for example the screen turned off).
+    pub fn cancel(&mut self) {
+        self.active = None;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const W: i32 = 360;
+    const H: i32 = 720;
+
+    #[test]
+    fn only_the_bottom_edge_starts_a_gesture() {
+        assert!(starts_gesture(f64::from(H - 1), H));
+        assert!(starts_gesture(f64::from(H - GESTURE_AREA - EDGE_SLOP), H));
+        assert!(!starts_gesture(f64::from(H / 2), H));
+    }
+
+    #[test]
+    fn swipe_up_goes_home() {
+        let g = classify((180.0, 715.0), (185.0, 500.0), W, H, Direction::Ltr);
+        assert_eq!(g, Some(Gesture::Home));
+    }
+
+    #[test]
+    fn short_moves_are_taps() {
+        assert_eq!(
+            classify((180.0, 715.0), (190.0, 700.0), W, H, Direction::Ltr),
+            None
+        );
+    }
+
+    #[test]
+    fn sideways_swipes_switch_apps_and_mirror_in_arabic() {
+        let right = ((60.0, 712.0), (300.0, 708.0));
+        assert_eq!(
+            classify(right.0, right.1, W, H, Direction::Ltr),
+            Some(Gesture::PreviousApp)
+        );
+        assert_eq!(
+            classify(right.0, right.1, W, H, Direction::Rtl),
+            Some(Gesture::NextApp)
+        );
+        let left = ((300.0, 712.0), (60.0, 708.0));
+        assert_eq!(
+            classify(left.0, left.1, W, H, Direction::Ltr),
+            Some(Gesture::NextApp)
+        );
+        assert_eq!(
+            classify(left.0, left.1, W, H, Direction::Rtl),
+            Some(Gesture::PreviousApp)
+        );
+    }
+
+    #[test]
+    fn tracker_follows_one_finger() {
+        let mut t = Tracker::default();
+        assert!(
+            !t.down(1, (100.0, 300.0), H),
+            "middle of screen goes to the app"
+        );
+        assert!(t.down(2, (180.0, 715.0), H));
+        assert!(!t.down(3, (100.0, 715.0), H), "second finger is not taken");
+        assert!(!t.motion(3, (100.0, 600.0)));
+        assert!(t.motion(2, (180.0, 450.0)));
+        assert_eq!(t.up(3, W, H, Direction::Ltr), None);
+        assert_eq!(t.up(2, W, H, Direction::Ltr), Some(Some(Gesture::Home)));
+        assert_eq!(t.up(2, W, H, Direction::Ltr), None, "already finished");
+    }
+}

@@ -1,13 +1,12 @@
 {
   "schema": 1,
-  "updated": "2026-12-06T19:00:00Z",
+  "updated": "2026-12-06T19:50:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
   "current_phase": 4,
-  "headline": "Phase 0 done. Phase 4 started without a phone: our own screen manager now takes over the virtual phone's screen as an opt-in session next to Phosh.",
+  "headline": "Phase 4 under way without a phone: our screen manager runs the virtual phone's screen with its own status bar and swipe gestures, mirrored for Arabic.",
   "next_steps": [
-    "Our own status bar and gesture handle, mirrored for Arabic",
-    "Swipe-up home screen and app switching",
-    "First QML screen (home) drawn by our toolkit",
+    "Home screen with an app grid",
+    "First QML screen drawn by our toolkit",
     "Order the phone for phase 1"
   ],
   "phases": [
@@ -195,7 +194,7 @@
         {
           "text": "Rust compositor with Smithay, replacing Phosh",
           "status": "active",
-          "note": "Runs on the virtual phone screen as an opt-in session (PR 2, 2026-12-06)"
+          "note": "Runs on the virtual phone; own status bar, touch, swipe-up home and app switching"
         },
         {
           "text": "QML screens: home, launcher, lock screen, notifications, keyboard",

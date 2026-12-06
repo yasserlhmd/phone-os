@@ -122,6 +122,11 @@ impl Bars {
         }
     }
 
+    /// The language the bars (and gestures) follow.
+    pub fn lang(&self) -> Lang {
+        self.lang
+    }
+
     fn update_clock(&mut self) {
         // Local time from the system time zone (/etc/localtime).
         let now = jiff::Zoned::now();
