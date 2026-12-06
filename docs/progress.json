@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-06T00:45:00Z",
+  "updated": "2026-12-06T19:00:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
-  "current_phase": 0,
-  "headline": "Phase 0 almost done: the virtual phone boots our systemd image in CI. Last check: the interim shell (Phosh) starts.",
+  "current_phase": 4,
+  "headline": "Phase 0 done. Phase 4 started without a phone: our own screen manager now takes over the virtual phone's screen as an opt-in session next to Phosh.",
   "next_steps": [
-    "Confirm the interim shell starts in the CI boot test",
-    "Run the Smithay shell experiment on the virtual phone",
+    "Our own status bar and gesture handle, mirrored for Arabic",
+    "Swipe-up home screen and app switching",
+    "First QML screen (home) drawn by our toolkit",
     "Order the phone for phase 1"
   ],
   "phases": [
@@ -16,21 +17,62 @@
       "gives": "Code skeleton, tests, build recipe, virtual phone",
       "needs_phone": "No",
       "timing": "Months 0 to 2",
-      "status": "active",
+      "status": "done",
       "items": [
-        {"text": "Repository, Rust workspace, CI, contributor rules", "status": "done"},
-        {"text": "Role model and component manager (RFC-0001)", "status": "done", "note": "RFC accepted 2026-12-05"},
-        {"text": "A/B update logic, hardware probe, Arabic helpers", "status": "done", "note": "Tested without hardware"},
-        {"text": "Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5", "status": "done", "note": "Written"},
-        {"text": "First build of the virtual-phone image in CI", "status": "done", "date": "2026-12-05"},
-        {"text": "Boot the virtual phone automatically in CI and check our services start", "status": "done", "note": "image/boot-test.sh, boots in about a minute"},
-        {"text": "Switch the image from OpenRC to systemd", "status": "done", "note": "Boots with systemd, no failed services"},
-        {"text": "First Smithay experiment (our future screen manager)", "status": "active", "note": "Runs in a desktop window; next is the virtual phone"}
+        {
+          "text": "Repository, Rust workspace, CI, contributor rules",
+          "status": "done"
+        },
+        {
+          "text": "Role model and component manager (RFC-0001)",
+          "status": "done",
+          "note": "RFC accepted 2026-12-05"
+        },
+        {
+          "text": "A/B update logic, hardware probe, Arabic helpers",
+          "status": "done",
+          "note": "Tested without hardware"
+        },
+        {
+          "text": "Image recipe for the virtual phone, SHIFTphone 8.1 and Fairphone 5",
+          "status": "done",
+          "note": "Written"
+        },
+        {
+          "text": "First build of the virtual-phone image in CI",
+          "status": "done",
+          "date": "2026-12-05"
+        },
+        {
+          "text": "Boot the virtual phone automatically in CI and check our services start",
+          "status": "done",
+          "note": "image/boot-test.sh, boots in about a minute"
+        },
+        {
+          "text": "Switch the image from OpenRC to systemd",
+          "status": "done",
+          "note": "Boots with systemd, no failed services"
+        },
+        {
+          "text": "First Smithay experiment (our future screen manager)",
+          "status": "done",
+          "note": "Grew into phase 4 work"
+        }
       ],
       "done_when": [
-        {"text": "CI is green", "done": true},
-        {"text": "The virtual phone boots our image to the interim shell with our services installed", "done": false, "note": "Shell start check pending"},
-        {"text": "RFC-0001 is accepted", "done": true}
+        {
+          "text": "CI is green",
+          "done": true
+        },
+        {
+          "text": "The virtual phone boots our image to the interim shell with our services installed",
+          "done": true,
+          "note": "Phosh starts in the CI boot test (2026-12-06)"
+        },
+        {
+          "text": "RFC-0001 is accepted",
+          "done": true
+        }
       ]
     },
     {
@@ -42,14 +84,32 @@
       "status": "waiting",
       "waiting_on": "The phone",
       "items": [
-        {"text": "Stock system with a Kuwaiti SIM", "status": "todo"},
-        {"text": "LineageOS", "status": "todo"},
-        {"text": "Nura", "status": "todo"},
-        {"text": "Our image", "status": "todo"}
+        {
+          "text": "Stock system with a Kuwaiti SIM",
+          "status": "todo"
+        },
+        {
+          "text": "LineageOS",
+          "status": "todo"
+        },
+        {
+          "text": "Nura",
+          "status": "todo"
+        },
+        {
+          "text": "Our image",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "Every hardware checklist line has a result", "done": false},
-        {"text": "We know whether VoLTE calls work in Kuwait on mainline Linux", "done": false}
+        {
+          "text": "Every hardware checklist line has a result",
+          "done": false
+        },
+        {
+          "text": "We know whether VoLTE calls work in Kuwait on mainline Linux",
+          "done": false
+        }
       ]
     },
     {
@@ -60,14 +120,32 @@
       "timing": "Months 2 to 6",
       "status": "next",
       "items": [
-        {"text": "Our image on the phone, built by CI and signed with our key", "status": "todo"},
-        {"text": "Safe A/B updates over the internet from GitHub Releases", "status": "todo"},
-        {"text": "Read-only system partition, privacy defaults", "status": "todo"},
-        {"text": "Arabic fonts, keyboard layout and right-to-left in the interim shell", "status": "todo"}
+        {
+          "text": "Our image on the phone, built by CI and signed with our key",
+          "status": "todo"
+        },
+        {
+          "text": "Safe A/B updates over the internet from GitHub Releases",
+          "status": "todo"
+        },
+        {
+          "text": "Read-only system partition, privacy defaults",
+          "status": "todo"
+        },
+        {
+          "text": "Arabic fonts, keyboard layout and right-to-left in the interim shell",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "20 updates in a row install over the air", "done": false},
-        {"text": "A deliberately broken update rolls back by itself", "done": false}
+        {
+          "text": "20 updates in a row install over the air",
+          "done": false
+        },
+        {
+          "text": "A deliberately broken update rolls back by itself",
+          "done": false
+        }
       ]
     },
     {
@@ -78,14 +156,32 @@
       "timing": "Months 4 to 12",
       "status": "later",
       "items": [
-        {"text": "Calls, SMS and data reliable on Zain, Ooredoo or stc", "status": "todo"},
-        {"text": "Battery: under 10% loss overnight", "status": "todo"},
-        {"text": "Camera good enough for everyday photos", "status": "todo"},
-        {"text": "Must-have Android apps through Waydroid with microG, opt-in", "status": "todo"},
-        {"text": "Encrypted backup", "status": "todo"}
+        {
+          "text": "Calls, SMS and data reliable on Zain, Ooredoo or stc",
+          "status": "todo"
+        },
+        {
+          "text": "Battery: under 10% loss overnight",
+          "status": "todo"
+        },
+        {
+          "text": "Camera good enough for everyday photos",
+          "status": "todo"
+        },
+        {
+          "text": "Must-have Android apps through Waydroid with microG, opt-in",
+          "status": "todo"
+        },
+        {
+          "text": "Encrypted backup",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "Yaser uses it as the main phone for 30 days in a row", "done": false}
+        {
+          "text": "Yaser uses it as the main phone for 30 days in a row",
+          "done": false
+        }
       ]
     },
     {
@@ -94,17 +190,39 @@
       "gives": "Our home screen, keyboard, lock screen, all swappable",
       "needs_phone": "Mostly no",
       "timing": "Months 8 to 18",
-      "status": "later",
+      "status": "active",
       "items": [
-        {"text": "Rust compositor with Smithay, replacing Phosh", "status": "active", "note": "Early experiment in crates/shell"},
-        {"text": "QML screens: home, launcher, lock screen, notifications, keyboard", "status": "todo"},
-        {"text": "Roles run as swappable components with crash fallback", "status": "todo"},
-        {"text": "Screenshot tests in Arabic and English", "status": "todo"}
+        {
+          "text": "Rust compositor with Smithay, replacing Phosh",
+          "status": "active",
+          "note": "Runs on the virtual phone screen as an opt-in session (PR 2, 2026-12-06)"
+        },
+        {
+          "text": "QML screens: home, launcher, lock screen, notifications, keyboard",
+          "status": "todo"
+        },
+        {
+          "text": "Roles run as swappable components with crash fallback",
+          "status": "todo"
+        },
+        {
+          "text": "Screenshot tests in Arabic and English",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "Phosh is gone", "done": false},
-        {"text": "Every role passes its test suite", "done": false},
-        {"text": "The whole interface mirrors correctly in Arabic", "done": false}
+        {
+          "text": "Phosh is gone",
+          "done": false
+        },
+        {
+          "text": "Every role passes its test suite",
+          "done": false
+        },
+        {
+          "text": "The whole interface mirrors correctly in Arabic",
+          "done": false
+        }
       ]
     },
     {
@@ -115,15 +233,36 @@
       "timing": "Months 12 to 24",
       "status": "later",
       "items": [
-        {"text": "Privacy dashboard and firewall", "status": "todo"},
-        {"text": "Desktop mode over USB-C", "status": "todo"},
-        {"text": "PC integration (KDE Connect protocol)", "status": "todo"},
-        {"text": "Private on-device AI assistant", "status": "todo"},
-        {"text": "Profiles, battery and repair care, scam protection", "status": "todo"}
+        {
+          "text": "Privacy dashboard and firewall",
+          "status": "todo"
+        },
+        {
+          "text": "Desktop mode over USB-C",
+          "status": "todo"
+        },
+        {
+          "text": "PC integration (KDE Connect protocol)",
+          "status": "todo"
+        },
+        {
+          "text": "Private on-device AI assistant",
+          "status": "todo"
+        },
+        {
+          "text": "Profiles, battery and repair care, scam protection",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "Each feature passes 2 weeks of daily use", "done": false},
-        {"text": "The first four are ready for the public beta", "done": false}
+        {
+          "text": "Each feature passes 2 weeks of daily use",
+          "done": false
+        },
+        {
+          "text": "The first four are ready for the public beta",
+          "done": false
+        }
       ]
     },
     {
@@ -134,13 +273,28 @@
       "timing": "Months 20 to 30",
       "status": "later",
       "items": [
-        {"text": "Install guide, installer, website, issue tracker, release notes", "status": "todo"},
-        {"text": "Monthly releases", "status": "todo"},
-        {"text": "Outside security review, if funded", "status": "todo"}
+        {
+          "text": "Install guide, installer, website, issue tracker, release notes",
+          "status": "todo"
+        },
+        {
+          "text": "Monthly releases",
+          "status": "todo"
+        },
+        {
+          "text": "Outside security review, if funded",
+          "status": "todo"
+        }
       ],
       "done_when": [
-        {"text": "50 people outside the project use it", "done": false},
-        {"text": "Crash and battery numbers hold", "done": false}
+        {
+          "text": "50 people outside the project use it",
+          "done": false
+        },
+        {
+          "text": "Crash and battery numbers hold",
+          "done": false
+        }
       ]
     }
   ],
