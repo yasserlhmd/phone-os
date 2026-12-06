@@ -123,10 +123,10 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -x phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
-	as_root "journalctl -b --no-pager -u phoneos-shell@user.service; systemctl status --no-pager phoneos-shell@user.service" \
+	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(pgrep -x phoneos-shell); echo pid \$p; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
 		> "$OUT/our-shell-journal.txt" 2>&1 || true
 	echo "--- our screen manager log (last lines) ---"
-	tail -n 40 "$OUT/our-shell-journal.txt"
+	tail -n 80 "$OUT/our-shell-journal.txt"
 	if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
 		sleep 20
 		import -window root "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"

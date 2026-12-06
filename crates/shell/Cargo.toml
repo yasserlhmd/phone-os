@@ -11,6 +11,7 @@ publish.workspace = true
 [dependencies]
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
 tracing = "0.1.37"
+libseat = "0.2.4"
 bitflags = "2.2.1"
 phoneos-locale = { path = "../locale" }
 

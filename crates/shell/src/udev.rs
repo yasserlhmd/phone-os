@@ -70,9 +70,14 @@ pub fn init_udev(
     event_loop: &mut EventLoop<'static, CalloopData>,
     data: &mut CalloopData,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    // Let libseat explain itself in our log (which seat backend it picked,
+    // and why it waits or fails).
+    libseat::set_log_level(libseat::LogLevel::Debug);
+    tracing::info!("opening a seat session");
     let (mut session, session_notifier) =
         LibSeatSession::new().map_err(|e| format!("could not open a seat session: {e}"))?;
     let seat_name = session.seat();
+    tracing::info!(seat = %seat_name, active = session.is_active(), "seat session opened");
 
     // Which graphics card to use: PHONEOS_DRM_DEVICE wins, else the seat's
     // primary card, else the first card we find.
@@ -96,6 +101,7 @@ pub fn init_udev(
     let (drm, drm_notifier) = DrmDevice::new(fd.clone(), true)?;
     let gbm = GbmDevice::new(fd)?;
 
+    tracing::info!("graphics card opened; starting OpenGL ES");
     let mut renderer = make_renderer(&gbm)?;
     let render_node = DrmNode::from_file(drm.device_fd())
         .ok()
@@ -173,6 +179,7 @@ pub fn init_udev(
         )
         .map_err(|e| format!("could not set up the screen: {e}"))?;
 
+    tracing::info!(?mode, "screen set up");
     // Touch, keys and mouse.
     let mut libinput =
         Libinput::new_with_udev::<LibinputSessionInterface<LibSeatSession>>(session.clone().into());
