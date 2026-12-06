@@ -133,6 +133,51 @@ if command -v expect >/dev/null; then
 		sleep 20
 		import -window root "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"
 	fi
+
+	# Pretend to be a finger: swipe up to go home, then tap the first app.
+	shot() { # name
+		if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
+			sleep 10
+			import -window root "$OUT/$1.png" && echo "screenshot saved: $OUT/$1.png"
+		fi
+	}
+	shell_log() { # our shell's own log lines (stdout lands in the journal under its name)
+		as_root "journalctl -b --no-pager -o cat SYSLOG_IDENTIFIER=phoneos-shell" 2>/dev/null | tr -d '\r'
+	}
+	size=$(phone "cat /sys/class/drm/card*-*/modes 2>/dev/null | head -n 1" | tr -d '\r')
+	w=${size%x*}
+	h=${size#*x}
+	echo "screen size: ${w}x${h}"
+	sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o LogLevel=ERROR "$HERE/fake-touch.py" user@localhost:/tmp/fake-touch.py
+	as_root "modprobe uinput 2>/dev/null; python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" \
+		> "$OUT/touch-swipe.txt" 2>&1 || true
+	sleep 3
+	if shell_log | grep -q "gesture.*Home"; then
+		echo "PASS  swipe up from the bottom goes home"
+	else
+		echo "FAIL  swipe up from the bottom goes home"
+		sed 's/^/      /' "$OUT/touch-swipe.txt"
+		fail=1
+	fi
+	shot screen-home
+	# Arabic: the first app is top right. Cell width is a quarter of the screen;
+	# the tile starts 10 px into the app area, below the 32 px status bar.
+	tap_x=$((w - w / 8))
+	tap_y=$((32 + 10 + 32))
+	as_root "python3 /tmp/fake-touch.py $w $h tap $tap_x $tap_y" > "$OUT/touch-tap.txt" 2>&1 || true
+	sleep 3
+	if shell_log | grep -q "launching app"; then
+		echo "PASS  tapping an app on the home screen starts it"
+	else
+		echo "FAIL  tapping an app on the home screen starts it"
+		sed 's/^/      /' "$OUT/touch-tap.txt"
+		fail=1
+	fi
+	shot screen-app
+	shell_log > "$OUT/our-shell-log.txt" || true
+	echo "--- our screen manager's own log (first lines) ---"
+	head -n 40 "$OUT/our-shell-log.txt"
 else
 	echo "SKIP  our screen manager (install 'expect' on this computer to run this check)"
 fi

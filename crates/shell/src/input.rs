@@ -38,6 +38,12 @@ impl ShellState {
                 if self.gestures.down(event.slot(), (pos.x, pos.y), h) {
                     return; // the shell keeps this finger
                 }
+                if self.at_home() {
+                    if let Some(app) = self.home.hit(pos.x, pos.y, w, h).cloned() {
+                        self.home_press = Some((event.slot(), app));
+                    }
+                    return;
+                }
                 let Some(touch) = self.seat.get_touch() else {
                     return;
                 };
@@ -86,6 +92,13 @@ impl ShellState {
                         self.run_gesture(g);
                     }
                     return;
+                }
+                if let Some((slot, app)) = self.home_press.take() {
+                    if slot == event.slot() {
+                        self.launch(&app);
+                        return;
+                    }
+                    self.home_press = Some((slot, app));
                 }
                 let Some(touch) = self.seat.get_touch() else {
                     return;
@@ -146,6 +159,14 @@ impl ShellState {
 
                 let button_state = event.state();
 
+                if ButtonState::Pressed == button_state && self.at_home() {
+                    let p = pointer.current_location();
+                    if let Some((w, h)) = self.screen_size() {
+                        if let Some(app) = self.home.hit(p.x, p.y, w, h).cloned() {
+                            self.launch(&app);
+                        }
+                    }
+                }
                 if ButtonState::Pressed == button_state && !pointer.is_grabbed() {
                     if let Some((window, _loc)) = self
                         .space

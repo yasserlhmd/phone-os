@@ -15,6 +15,8 @@ mod apps;
 mod bars;
 mod gestures;
 mod handlers;
+mod home;
+mod launcher;
 mod layout;
 mod text;
 
@@ -65,10 +67,15 @@ impl Options {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Colours only on a terminal; plain text in the journal.
+    let ansi = std::io::IsTerminal::is_terminal(&std::io::stdout());
     if let Ok(env_filter) = tracing_subscriber::EnvFilter::try_from_default_env() {
-        tracing_subscriber::fmt().with_env_filter(env_filter).init();
+        tracing_subscriber::fmt()
+            .with_env_filter(env_filter)
+            .with_ansi(ansi)
+            .init();
     } else {
-        tracing_subscriber::fmt().init();
+        tracing_subscriber::fmt().with_ansi(ansi).init();
     }
 
     let mut event_loop: EventLoop<'static, CalloopData> = EventLoop::try_new()?;

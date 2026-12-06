@@ -47,6 +47,13 @@ pub struct ShellState {
     pub bars: crate::bars::Bars,
     /// Open apps and which one is on screen.
     pub apps: crate::apps::Apps<Window>,
+    /// The home screen (app grid), shown when no app is on screen.
+    pub home: crate::home::Home,
+    /// A finger pressing an app tile on the home screen: (finger, app).
+    pub home_press: Option<(
+        smithay::backend::input::TouchSlot,
+        crate::launcher::AppEntry,
+    )>,
     /// The finger following a bottom-edge gesture, if any.
     pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
 }
@@ -107,6 +114,14 @@ impl ShellState {
             popups,
             seat,
             bars: crate::bars::Bars::new(),
+            home: {
+                let tag = crate::bars::env_tag();
+                crate::home::Home::new(
+                    crate::bars::Lang::from_tag(&tag),
+                    crate::bars::lang_code(&tag),
+                )
+            },
+            home_press: None,
             apps: Default::default(),
             gestures: Default::default(),
         }
@@ -225,6 +240,21 @@ impl ShellState {
             }
             None => {}
         }
+    }
+
+    /// Start an app from the home screen.
+    pub fn launch(&mut self, app: &crate::launcher::AppEntry) {
+        tracing::info!(name = %app.name, cmd = ?app.exec, "launching app");
+        if let Some((cmd, args)) = app.exec.split_first() {
+            if let Err(e) = std::process::Command::new(cmd).args(args).spawn() {
+                tracing::warn!("could not start {}: {e}", app.name);
+            }
+        }
+    }
+
+    /// Whether the home screen is showing (no app on screen).
+    pub fn at_home(&self) -> bool {
+        self.apps.current().is_none()
     }
 
     /// Act on a finished bottom-edge gesture.

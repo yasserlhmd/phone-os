@@ -49,7 +49,7 @@ pub struct Lang {
 impl Lang {
     /// From a language tag such as "ar_KW.UTF-8", "ar" or "en_US".
     pub fn from_tag(tag: &str) -> Self {
-        let lang = tag.split(['_', '.', '-', '@']).next().unwrap_or("en");
+        let lang = lang_code(tag);
         let dir = direction_for_language(lang);
         let digits = if lang.eq_ignore_ascii_case("ar") {
             Digits::ArabicIndic
@@ -61,11 +61,20 @@ impl Lang {
 
     /// From `PHONEOS_LANG`, else `LANG`, else English.
     pub fn from_env() -> Self {
-        let tag = std::env::var("PHONEOS_LANG")
-            .or_else(|_| std::env::var("LANG"))
-            .unwrap_or_else(|_| "en".into());
-        Self::from_tag(&tag)
+        Self::from_tag(&env_tag())
     }
+}
+
+/// The language tag from `PHONEOS_LANG`, else `LANG`, else "en".
+pub fn env_tag() -> String {
+    std::env::var("PHONEOS_LANG")
+        .or_else(|_| std::env::var("LANG"))
+        .unwrap_or_else(|_| "en".into())
+}
+
+/// Just the language code ("ar" from "ar_KW.UTF-8").
+pub fn lang_code(tag: &str) -> &str {
+    tag.split(['_', '.', '-', '@']).next().unwrap_or("en")
 }
 
 /// Where the clock goes on a screen `screen_w` wide, for text `text_w` wide.

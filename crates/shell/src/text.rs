@@ -1,7 +1,8 @@
 //! Tiny text drawing for the shell's own bars (clock and so on).
 //!
-//! Short strings only (no line breaking, no Arabic letter joining yet), which
-//! is enough for times and numbers in both Western and Arabic-Indic digits.
+//! Short strings only (no line breaking). `draw` places characters one by
+//! one (enough for times and digits); `draw_shaped` runs the text through a
+//! shaping engine (harfrust, from the HarfBuzz project) so Arabic letters join and run right to left.
 //! Real screens will be drawn by the QML toolkit; this keeps the compositor
 //! able to show a clock without it.
 
@@ -100,7 +101,82 @@ impl Fonts {
     }
 }
 
+impl Fonts {
+    /// Draw a label with proper shaping (Arabic letters joined, right to
+    /// left order). Uses the first font that has every character; falls back
+    /// to `draw` when none does.
+    pub fn draw_shaped(&self, text: &str, px: f32, height: usize) -> Coverage {
+        let Some(font) = self.fonts.iter().find(|f| {
+            text.chars()
+                .filter(|c| !c.is_whitespace())
+                .all(|c| f.glyph_id(c).0 != 0)
+        }) else {
+            return self.draw(text, px, height);
+        };
+        let Ok(face) = harfrust::FontRef::from_index(font.as_slice(), 0) else {
+            return self.draw(text, px, height);
+        };
+        let data = harfrust::ShaperData::new(&face);
+        let shaper = data.shaper(&face).build();
+        let mut buf = harfrust::UnicodeBuffer::new();
+        buf.push_str(text);
+        buf.guess_segment_properties();
+        let shaped = shaper.shape(buf, &[]);
+
+        let scale = PxScale::from(px);
+        let sf = font.as_scaled(scale);
+        let k = sf.h_scale_factor();
+        let (ascent, descent) = (sf.ascent(), sf.descent());
+        let total: f32 = shaped
+            .glyph_positions()
+            .iter()
+            .map(|p| p.x_advance as f32 * k)
+            .sum();
+        let w = total.ceil().max(0.0) as usize;
+        let mut data = vec![0u8; w * height];
+        let baseline = ((height as f32 - (ascent - descent)) / 2.0 + ascent).round();
+        let mut x = 0.0f32;
+        for (info, pos) in shaped.glyph_infos().iter().zip(shaped.glyph_positions()) {
+            let gid = ab_glyph::GlyphId(info.glyph_id as u16);
+            let gx = x + pos.x_offset as f32 * k;
+            let gy = baseline - pos.y_offset as f32 * k;
+            let g = gid.with_scale_and_position(scale, point(gx, gy));
+            if let Some(outline) = font.outline_glyph(g) {
+                let b = outline.px_bounds();
+                outline.draw(|ox, oy, cov| {
+                    let px_x = b.min.x as i32 + ox as i32;
+                    let px_y = b.min.y as i32 + oy as i32;
+                    if px_x >= 0 && px_y >= 0 && (px_x as usize) < w && (px_y as usize) < height {
+                        let i = px_y as usize * w + px_x as usize;
+                        let v = (cov.clamp(0.0, 1.0) * 255.0).round() as u8;
+                        data[i] = data[i].max(v);
+                    }
+                });
+            }
+            x += pos.x_advance as f32 * k;
+        }
+        Coverage { w, h: height, data }
+    }
+}
+
 impl Coverage {
+    /// Keep at most `max_w` pixels of width, cut evenly from both sides.
+    pub fn crop_width(self, max_w: usize) -> Coverage {
+        if self.w <= max_w {
+            return self;
+        }
+        let start = (self.w - max_w) / 2;
+        let mut data = Vec::with_capacity(max_w * self.h);
+        for row in self.data.chunks(self.w) {
+            data.extend_from_slice(&row[start..start + max_w]);
+        }
+        Coverage {
+            w: max_w,
+            h: self.h,
+            data,
+        }
+    }
+
     /// Convert to ARGB8888 pixels (bytes B, G, R, A in memory) in one colour,
     /// with premultiplied alpha as the renderer expects.
     pub fn to_argb(&self, rgb: [u8; 3]) -> Vec<u8> {
@@ -136,6 +212,32 @@ mod tests {
             assert!(c.w > 20, "{s} too narrow: {}", c.w);
             assert!(c.data.iter().any(|&v| v > 200), "{s} drew nothing");
         }
+    }
+
+    #[test]
+    fn shapes_arabic_labels() {
+        let Some(fonts) = fonts_or_skip() else { return };
+        let joined = fonts.draw_shaped("مرحبا", 18.0, 24);
+        assert!(joined.w > 10 && joined.data.iter().any(|&v| v > 200));
+        let latin = fonts.draw_shaped("Files", 18.0, 24);
+        assert!(latin.w > 10);
+    }
+
+    #[test]
+    fn crop_keeps_the_middle() {
+        let c = Coverage {
+            w: 4,
+            h: 2,
+            data: vec![1, 2, 3, 4, 5, 6, 7, 8],
+        };
+        assert_eq!(
+            c.crop_width(2),
+            Coverage {
+                w: 2,
+                h: 2,
+                data: vec![2, 3, 6, 7]
+            }
+        );
     }
 
     #[test]
