@@ -25,7 +25,7 @@ jobs:
           targets: aarch64-unknown-linux-musl
       - uses: Swatinem/rust-cache@v2
       - name: System libraries for the shell experiment
-        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libudev-dev libinput-dev libseat-dev libgbm-dev libdrm-dev
       - name: Formatting
         run: cargo fmt --all --check
       - name: Lint (clippy)
@@ -33,7 +33,7 @@ jobs:
       - name: Unit tests
         run: cargo test --workspace --locked
       - name: Builds for the phone's CPU (arm64, musl like Nura)
-        run: cargo check --workspace --locked --target aarch64-unknown-linux-musl
+        run: cargo check --workspace --exclude phoneos-shell --locked --target aarch64-unknown-linux-musl
 
   licenses:
     name: Licences and known vulnerabilities

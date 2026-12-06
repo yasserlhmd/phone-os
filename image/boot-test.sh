@@ -99,6 +99,42 @@ fi
 echo "--- shell diagnostics (first lines) ---"
 head -n 40 "$OUT/shell-diagnostics.txt"
 
+# Phase 4: start our own screen manager in place of Phosh (opt-in session)
+# and check that it takes the screen and shows an app (the foot terminal).
+as_root() { # command, run with doas (or sudo) on the phone; answers both password prompts
+	PHONE_PW="$PASSWORD" PHONE_PORT="$PORT" PHONE_CMD="$1" expect <<'EXP'
+set timeout 180
+log_user 1
+spawn ssh -tt -p $env(PHONE_PORT) -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR user@localhost "\$(command -v doas || command -v sudo) sh -c '$env(PHONE_CMD)'"
+expect {
+	-re "assword" { send "$env(PHONE_PW)\r"; exp_continue }
+	eof
+}
+catch wait result
+exit [lindex $result 3]
+EXP
+}
+if command -v expect >/dev/null; then
+	if as_root "systemctl start phoneos-shell@user.service" > "$OUT/our-shell-start.txt" 2>&1; then
+		echo "PASS  asked systemd to start our screen manager"
+	else
+		echo "FAIL  could not start our screen manager"
+		sed 's/^/      /' "$OUT/our-shell-start.txt"
+		fail=1
+	fi
+	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -f /usr/bin/phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
+	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(systemctl show -p MainPID --value phoneos-shell@user.service); echo main pid \$p; cat /proc/\$p/comm; grep -E \"^(State|PPid)\" /proc/\$p/status; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; ps -o pid,ppid,stat,comm,args | grep -vE \"\\[|grep\"; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
+		> "$OUT/our-shell-journal.txt" 2>&1 || true
+	echo "--- our screen manager log (last lines) ---"
+	tail -n 80 "$OUT/our-shell-journal.txt"
+	if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
+		sleep 20
+		import -window root "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"
+	fi
+else
+	echo "SKIP  our screen manager (install 'expect' on this computer to run this check)"
+fi
+
 phone "phoneos-hwprobe --json" > "$OUT/hwprobe.json" 2>/dev/null || true
 phone "systemctl is-system-running" > "$OUT/system-state.txt" 2>&1 || true
 echo "system state: $(cat "$OUT/system-state.txt")  (informational)"

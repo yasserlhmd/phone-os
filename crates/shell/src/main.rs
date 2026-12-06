@@ -1,11 +1,14 @@
 //! phoneos-shell: experiment for our future screen manager (Wayland compositor).
 //!
 //! Started from Smithay's "smallvil" example (MIT licence, Copyright (c) the
-//! Smithay contributors). It runs inside a window on a Linux desktop for now.
+//! Smithay contributors). It runs inside a window on a Linux desktop, or straight on the screen
+//! of a phone or the virtual phone (see `udev.rs`).
 //! Phone changes so far: apps fill the screen between the status bar and the
 //! gesture area (see `layout.rs`).
 //!
-//! Run: `cargo run -p phoneos-shell -- --command foot` (any Wayland app).
+//! Run in a desktop window: `cargo run -p phoneos-shell -- --command foot`.
+//! Run on the real screen (from a text console or as a session):
+//! `phoneos-shell --backend screen --command foot`.
 #![allow(irrefutable_let_patterns)]
 
 mod handlers;
@@ -14,6 +17,7 @@ mod layout;
 mod grabs;
 mod input;
 mod state;
+mod udev;
 mod winit;
 
 use smithay::reexports::{
@@ -25,6 +29,35 @@ pub use state::ShellState;
 pub struct CalloopData {
     state: ShellState,
     display_handle: DisplayHandle,
+    /// Set only in real-screen mode.
+    udev: Option<udev::UdevData>,
+}
+
+/// Command-line options.
+#[derive(Default)]
+struct Options {
+    /// "window" (inside a desktop) or "screen" (real screen). Auto when unset.
+    backend: Option<String>,
+    /// App to start once the shell is up.
+    command: Option<String>,
+}
+
+impl Options {
+    fn parse(mut args: impl Iterator<Item = String>) -> Result<Self, String> {
+        let mut o = Options::default();
+        while let Some(a) = args.next() {
+            match a.as_str() {
+                "-c" | "--command" => {
+                    o.command = Some(args.next().ok_or("--command needs a value")?)
+                }
+                "-b" | "--backend" => {
+                    o.backend = Some(args.next().ok_or("--backend needs a value")?)
+                }
+                other => return Err(format!("unknown option {other:?}")),
+            }
+        }
+        Ok(o)
+    }
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -34,7 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         tracing_subscriber::fmt().init();
     }
 
-    let mut event_loop: EventLoop<CalloopData> = EventLoop::try_new()?;
+    let mut event_loop: EventLoop<'static, CalloopData> = EventLoop::try_new()?;
 
     let display: Display<ShellState> = Display::new()?;
     let display_handle = display.handle();
@@ -43,21 +76,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut data = CalloopData {
         state,
         display_handle,
+        udev: None,
     };
 
-    crate::winit::init_winit(&mut event_loop, &mut data)?;
-
-    let mut args = std::env::args().skip(1);
-    let flag = args.next();
-    let arg = args.next();
-
-    match (flag.as_deref(), arg) {
-        (Some("-c") | Some("--command"), Some(command)) => {
-            std::process::Command::new(command).spawn().ok();
+    let opts = Options::parse(std::env::args().skip(1))?;
+    let use_window = match opts.backend.as_deref() {
+        Some("window") | Some("winit") => true,
+        Some("screen") | Some("udev") => false,
+        Some(other) => {
+            return Err(format!("unknown backend {other:?} (use window or screen)").into())
         }
-        _ => {
-            std::process::Command::new("weston-terminal").spawn().ok();
+        // Inside a desktop session, open a window; otherwise take the screen.
+        None => {
+            std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("DISPLAY").is_some()
         }
+    };
+    if use_window {
+        crate::winit::init_winit(&mut event_loop, &mut data)?;
+    } else {
+        crate::udev::init_udev(&mut event_loop, &mut data)?;
+    }
+    tracing::info!(socket = ?data.state.socket_name, window = use_window, "shell started");
+
+    if let Some(command) = opts.command {
+        std::process::Command::new(command).spawn().ok();
+    } else if use_window {
+        std::process::Command::new("weston-terminal").spawn().ok();
     }
 
     event_loop.run(None, &mut data, move |_| {

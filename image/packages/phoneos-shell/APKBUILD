@@ -1,0 +1,62 @@
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
+#
+# Our own screen manager (Wayland compositor), still an experiment. It is
+# installed next to the interim shell (Phosh) but not started by default.
+# Start it with:  doas systemctl start phoneos-shell@user
+# (this stops Phosh; reboot to get Phosh back).
+# image/build.sh builds this from the local checkout (pmbootstrap build --src).
+pkgname=phoneos-shell
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="phone-os screen manager (experiment, opt-in session)"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+depends="foot"
+makedepends="
+	cargo
+	cargo-auditable
+	libdrm-dev
+	libinput-dev
+	libseat-dev
+	libxkbcommon-dev
+	mesa-dev
+	"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+options="net" # cargo fetch needs the network
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+_target="$srcdir/cargo-target"
+
+build() {
+	cargo auditable build --frozen --release --target-dir "$_target" -p phoneos-shell
+	mkdir -p "$srcdir"/bin
+	local dir
+	for dir in "$_target"/*/release "$_target"/release; do
+		if [ -f "$dir/phoneos-shell" ]; then
+			cp "$dir/phoneos-shell" "$srcdir"/bin/
+			break
+		fi
+	done
+	[ -f "$srcdir"/bin/phoneos-shell ] || die "phoneos-shell binary not found"
+}
+
+check() {
+	# Doctests are skipped: rustdoc cannot find dependencies in the cross build.
+	cargo test --frozen --release --bins --target-dir "$_target" -p phoneos-shell
+}
+
+package() {
+	install -Dm755 "$srcdir"/bin/phoneos-shell -t "$pkgdir"/usr/bin/
+	install -Dm644 "$builddir"/image/packages/phoneos-shell/phoneos-shell@.service \
+		-t "$pkgdir"/usr/lib/systemd/system/
+	install -Dm644 "$builddir"/image/packages/phoneos-shell/phoneos-shell.pam \
+		"$pkgdir"/etc/pam.d/phoneos-shell
+}
+
+sha512sums="SKIP"
