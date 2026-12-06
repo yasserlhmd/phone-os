@@ -27,9 +27,16 @@ command -v sshpass >/dev/null || { echo "needs sshpass (apt install sshpass)" >&
 echo ">> starting the virtual phone (display: ${PHONEOS_QEMU_DISPLAY:-none})"
 # With --display none QEMU adds no graphics card, so the shell cannot start.
 # In CI we run under a virtual X screen (xvfb-run) and use --display sdl.
+# pmbootstrap always gives an arm64 virtual phone a 3D graphics card
+# (virtio-gpu-gl), which needs OpenGL on the host; under Xvfb, Mesa's
+# software renderer provides it. Without a display we turn GL off.
 DISPLAY_MODE=${PHONEOS_QEMU_DISPLAY:-none}
+GL_FLAG=""
+[ "$DISPLAY_MODE" = none ] && GL_FLAG="--no-gl"
+export LIBGL_ALWAYS_SOFTWARE=1
+# shellcheck disable=SC2086 # GL_FLAG is empty or one word
 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$WORK/pmbootstrap_v3.cfg" qemu \
-	--display "$DISPLAY_MODE" --no-gl --memory 2048 --image-size 6G --port "$PORT" \
+	--display "$DISPLAY_MODE" $GL_FLAG --memory 2048 --image-size 6G --port "$PORT" \
 	> "$OUT/qemu.log" 2>&1 &
 QEMU_PID=$!
 
