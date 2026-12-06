@@ -86,7 +86,8 @@ check "phoneos-hwprobe runs" "phoneos-hwprobe"
 check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
 check "systemd is the service manager" "test -d /run/systemd/system"
-check "interim shell (Phosh) is running" "for i in \$(seq 1 30); do pgrep -x phosh >/dev/null && exit 0; sleep 5; done; exit 1"
+# The home screen is slow to start on a fully emulated CPU: allow 8 minutes.
+check "interim shell (Phosh) is running" "for i in \$(seq 1 96); do pgrep -f /phosh >/dev/null && exit 0; sleep 5; done; ps -o pid,args | grep -iE 'phoc|phosh|gnome-session' | grep -v grep; exit 1"
 # Evidence for why the shell did or did not start (saved with the artifact).
 phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
 	> "$OUT/shell-diagnostics.txt" 2>&1 || true
