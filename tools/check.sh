@@ -8,11 +8,7 @@ cargo test --workspace --locked
 # The shell links system graphics libraries, so it is only cross-built inside the image build.
 cargo check --workspace --exclude phoneos-shell --locked --target aarch64-unknown-linux-musl
 if command -v cargo-deny >/dev/null 2>&1; then cargo deny check; else echo "(cargo-deny not installed: skipped licence check)"; fi
-<<<<<<< HEAD
 if command -v shellcheck >/dev/null 2>&1; then shellcheck image/*.sh tools/*.sh image/packages/phoneos-shell/phoneos-stop-seat-sessions; else echo "(shellcheck not installed: skipped)"; fi
-=======
-if command -v shellcheck >/dev/null 2>&1; then shellcheck image/*.sh tools/*.sh; else echo "(shellcheck not installed: skipped)"; fi
 python3 tools/dashboard_data.py --check
 python3 -m unittest discover -s tools
->>>>>>> origin/main
 echo "all checks passed"
