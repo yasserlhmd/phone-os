@@ -11,7 +11,7 @@ when"** list is true, not when the calendar says so.
 
 | Phase | What it gives you | Needs a phone? | Rough timing |
 |---|---|---|---|
-| 0. Groundwork | Code skeleton, tests, build recipe, virtual phone | No | Months 0 to 2 |
+| 0. Groundwork ✅ | Code skeleton, tests, build recipe, virtual phone | No | Done (Dec 2026) |
 | 1. Phone day one | Know exactly what works on the real phone | Yes | 2 to 4 weeks after it arrives |
 | 2. Our own base | Our system on the phone, with safe updates | Yes | Months 2 to 6 |
 | 3. Usable every day | Calls, messages, data, battery, camera, key apps | Yes | Months 4 to 12 |
@@ -38,6 +38,8 @@ while phase 3 waits on hardware tests.
 
 **Done when:** CI is green; the virtual phone boots our image to the interim
 shell with our services installed; RFC-0001 is accepted.
+**Status: all met on 2026-12-06.** The weekly boot test checks it with a
+screenshot. Running our own Smithay shell on the virtual phone moves to phase 4.
 
 ## Phase 1: Phone day one
 
