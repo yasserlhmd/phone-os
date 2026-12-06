@@ -25,8 +25,11 @@ mkdir -p "$OUT"
 command -v sshpass >/dev/null || { echo "needs sshpass (apt install sshpass)" >&2; exit 2; }
 
 echo ">> starting the virtual phone (no display)"
+# With --display none QEMU adds no graphics card, so the shell cannot start.
+# In CI we run under a virtual X screen (xvfb-run) and use --display sdl.
+DISPLAY_MODE=${PHONEOS_QEMU_DISPLAY:-none}
 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$WORK/pmbootstrap_v3.cfg" qemu \
-	--display none --no-gl --memory 2048 --image-size 6G --port "$PORT" \
+	--display "$DISPLAY_MODE" --no-gl --memory 2048 --image-size 6G --port "$PORT" \
 	> "$OUT/qemu.log" 2>&1 &
 QEMU_PID=$!
 
@@ -80,6 +83,11 @@ check "interim shell (Phosh) is running" "for i in \$(seq 1 30); do pgrep -x pho
 # Evidence for why the shell did or did not start (saved with the artifact).
 phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
 	> "$OUT/shell-diagnostics.txt" 2>&1 || true
+# A screenshot of the virtual phone's screen, when running under a virtual X screen.
+if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
+	sleep 20
+	import -window root "$OUT/screen.png" && echo "screenshot saved: $OUT/screen.png"
+fi
 echo "--- shell diagnostics (first lines) ---"
 head -n 40 "$OUT/shell-diagnostics.txt"
 
