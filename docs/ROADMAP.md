@@ -93,6 +93,9 @@ broken update rolls back by itself.
   touch and keys through libseat, no root). It ships in the image as an
   opt-in session next to Phosh (`doas systemctl start phoneos-shell@user`),
   and the weekly boot test starts it and takes a screenshot.
+- Our screen manager draws its own status bar (clock) and gesture handle. In
+  Arabic the clock moves to the right and uses Arabic digits. Switching to it
+  now also ends the Phosh session instead of leaving it running hidden.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: shellcheck
-        run: shellcheck image/*.sh tools/*.sh
+        run: shellcheck image/*.sh tools/*.sh image/packages/phoneos-shell/phoneos-stop-seat-sessions
       - name: Roadmap progress file (docs/progress.json)
         run: |
           python3 tools/dashboard_data.py --check

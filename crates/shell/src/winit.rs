@@ -2,10 +2,7 @@ use std::time::Duration;
 
 use smithay::{
     backend::{
-        renderer::{
-            damage::OutputDamageTracker, element::surface::WaylandSurfaceRenderElement,
-            gles::GlesRenderer,
-        },
+        renderer::{damage::OutputDamageTracker, gles::GlesRenderer},
         winit::{self, WinitEvent},
     },
     output::{Mode, Output, PhysicalProperties, Subpixel},
@@ -78,9 +75,10 @@ pub fn init_winit(
 
                     {
                         let (renderer, mut framebuffer) = backend.bind().unwrap();
+                        let bars = state.bars.elements(renderer, size.w, size.h);
                         smithay::desktop::space::render_output::<
                             _,
-                            WaylandSurfaceRenderElement<GlesRenderer>,
+                            crate::bars::BarElement<GlesRenderer>,
                             _,
                             _,
                         >(
@@ -90,7 +88,7 @@ pub fn init_winit(
                             1.0,
                             0,
                             [&state.space],
-                            &[],
+                            &bars,
                             &mut damage_tracker,
                             [0.1, 0.1, 0.1, 1.0],
                         )

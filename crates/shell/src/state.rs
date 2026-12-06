@@ -42,6 +42,9 @@ pub struct ShellState {
     pub popups: PopupManager,
 
     pub seat: Seat<Self>,
+
+    /// Our status bar and gesture handle.
+    pub bars: crate::bars::Bars,
 }
 
 impl ShellState {
@@ -97,6 +100,7 @@ impl ShellState {
             data_device_state,
             popups,
             seat,
+            bars: crate::bars::Bars::new(),
         }
     }
 
