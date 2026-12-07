@@ -247,6 +247,8 @@ pub fn init_udev(
         handle: handle.clone(),
     });
     std::env::set_var("WAYLAND_DISPLAY", &data.state.socket_name);
+    std::env::set_var("XDG_CURRENT_DESKTOP", "phoneos");
+    share_session_env();
 
     // Draw the first frame; after that, each finished frame (VBlank) asks
     // for the next one.
@@ -337,5 +339,24 @@ fn render(data: &mut CalloopData) {
             render(data);
             TimeoutAction::Drop
         });
+    }
+}
+
+/// Tell D-Bus and the user's service manager where our screen is, so apps
+/// they start for us (D-Bus activated apps such as Calculator) open on our
+/// screen instead of looking for the previous one.
+fn share_session_env() {
+    let res = std::process::Command::new("dbus-update-activation-environment")
+        .args([
+            "--systemd",
+            "WAYLAND_DISPLAY",
+            "XDG_SESSION_TYPE",
+            "XDG_CURRENT_DESKTOP",
+        ])
+        .status();
+    match res {
+        Ok(s) if s.success() => tracing::info!("shared WAYLAND_DISPLAY with D-Bus and systemd"),
+        Ok(s) => tracing::warn!("dbus-update-activation-environment failed: {s}"),
+        Err(e) => tracing::warn!("could not run dbus-update-activation-environment: {e}"),
     }
 }

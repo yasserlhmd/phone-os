@@ -61,7 +61,6 @@ impl Fonts {
     /// `height` pixels tall, vertically centred. Characters no font has are
     /// skipped.
     pub fn draw(&self, text: &str, px: f32, height: usize) -> Coverage {
-        let scale = PxScale::from(px);
         // Lay out the glyphs on one baseline.
         let mut x = 0.0f32;
         let mut glyphs = Vec::new();
@@ -71,6 +70,7 @@ impl Fonts {
             let Some(font) = self.font_for(c) else {
                 continue;
             };
+            let scale = em_scale(font, px);
             let sf = font.as_scaled(scale);
             ascent = ascent.max(sf.ascent());
             descent = descent.min(sf.descent());
@@ -123,7 +123,7 @@ impl Fonts {
         buf.guess_segment_properties();
         let shaped = shaper.shape(buf, &[]);
 
-        let scale = PxScale::from(px);
+        let scale = em_scale(font, px);
         let sf = font.as_scaled(scale);
         let k = sf.h_scale_factor();
         let (ascent, descent) = (sf.ascent(), sf.descent());
@@ -157,6 +157,18 @@ impl Fonts {
         }
         Coverage { w, h: height, data }
     }
+}
+
+/// Noto Sans' line height (ascent + descent) per em.
+const LATIN_LINE_PER_EM: f32 = 1.362;
+
+/// The scale that gives every font the same letter size: `px` is the line
+/// height Noto Sans would have. Scaling each font by its own line height made
+/// Arabic letters small, because Arabic fonts keep tall lines for stacked marks.
+fn em_scale(font: &FontVec, px: f32) -> PxScale {
+    // pt_to_px_scale assumes 96 dpi: one pt is 4/3 px per em.
+    font.pt_to_px_scale(px / LATIN_LINE_PER_EM * 0.75)
+        .unwrap_or(PxScale::from(px))
 }
 
 impl Coverage {
