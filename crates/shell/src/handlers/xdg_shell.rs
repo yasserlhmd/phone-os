@@ -35,6 +35,7 @@ impl XdgShellHandler for ShellState {
     }
 
     fn new_toplevel(&mut self, surface: ToplevelSurface) {
+        tracing::info!("app window opened");
         // Phone behaviour: every app fills the area between the status bar
         // and the gesture area, and is told it is maximized.
         let area = self

@@ -200,20 +200,38 @@ if command -v expect >/dev/null; then
 		shell_log | grep "home screen" | sed 's/^/      /'
 		fail=1
 	fi
-	# Arabic: the first app is top right. Cell width is a quarter of the screen;
-	# the tile starts 10 px into the app area, below the 32 px status bar.
-	tap_x=$((w - w / 8))
-	tap_y=$((32 + 10 + 32))
+	# Tap Calculator: in Arabic it is the third app from the right on the third
+	# row (apps are sorted by name). Cells are a quarter of the screen wide and
+	# 110 px tall; the tile starts 10 px into a cell, below the 32 px status bar.
+	# (Not the first app, Chats: Phosh left it running in the background, so a
+	# tap only wakes the old copy and no window opens on our screen.)
+	windows_before=$(shell_log | grep -c "app window opened" || true)
+	tap_x=$((w - 2 * w / 4 - w / 8))
+	tap_y=$((32 + 2 * 110 + 10 + 32))
 	as_root "python3 /tmp/fake-touch.py $w $h tap $tap_x $tap_y" > "$OUT/touch-tap.txt" 2>&1 || true
 	sleep 3
 	if shell_log | grep -q "launching app"; then
-		echo "PASS  tapping an app on the home screen starts it"
+		echo "PASS  tapping an app on the home screen starts it ($(shell_log | grep "launching app" | tail -n 1 | sed 's/.*name=//'))"
 	else
 		echo "FAIL  tapping an app on the home screen starts it"
 		sed 's/^/      /' "$OUT/touch-tap.txt"
 		fail=1
 	fi
-	sleep 30 # apps start slowly on an emulated CPU
+	check_window() {
+		for _ in $(seq 1 18); do
+			[ "$(shell_log | grep -c "app window opened" || true)" -gt "$windows_before" ] && return 0
+			sleep 5
+		done
+		return 1
+	}
+	if check_window; then
+		echo "PASS  the tapped app opened a window on our screen"
+	else
+		echo "FAIL  the tapped app opened a window on our screen"
+		shell_log | grep -iE "launching|could not|window|dbus" | tail -n 10 | sed 's/^/      /'
+		fail=1
+	fi
+	sleep 5
 	shot screen-app
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
