@@ -91,10 +91,29 @@ check "interim shell (Phosh) is running" "for i in \$(seq 1 96); do pgrep -f /ph
 # Evidence for why the shell did or did not start (saved with the artifact).
 phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
 	> "$OUT/shell-diagnostics.txt" 2>&1 || true
+# Screenshots and recordings: only the virtual phone's own window, not the
+# whole virtual X screen (the window does not sit at the screen's corner).
+phone_area() { # prints WxH+X+Y of the virtual phone's window, if found
+	command -v xwininfo >/dev/null || return 1
+	xwininfo -root -tree | awk '/QEMU/ {
+		for (i = 1; i < NF; i++) if ($i ~ /^[0-9]+x[0-9]+[+-]/) {
+			split($i, g, /[+-]/); a = $(i + 1); sub(/^[+]/, "", a); split(a, o, /[+]/)
+			if (g[1] ~ /^[0-9]+x[0-9]+$/ && o[2] != "") { print g[1] "+" o[1] "+" o[2]; exit }
+		}
+	}'
+}
+grab() { # file: save a picture of the virtual phone's screen
+	area=$(phone_area || true)
+	if [ -n "$area" ]; then
+		import -window root -crop "$area" +repage "$1"
+	else
+		import -window root "$1"
+	fi
+}
 # A screenshot of the virtual phone's screen, when running under a virtual X screen.
 if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
 	sleep 20
-	import -window root "$OUT/screen.png" && echo "screenshot saved: $OUT/screen.png"
+	grab "$OUT/screen.png" && echo "screenshot saved: $OUT/screen.png"
 fi
 echo "--- shell diagnostics (first lines) ---"
 head -n 40 "$OUT/shell-diagnostics.txt"
@@ -131,14 +150,14 @@ if command -v expect >/dev/null; then
 	tail -n 80 "$OUT/our-shell-journal.txt"
 	if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
 		sleep 20
-		import -window root "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"
+		grab "$OUT/screen-ours.png" && echo "screenshot saved: $OUT/screen-ours.png"
 	fi
 
 	# Pretend to be a finger: swipe up to go home, then tap the first app.
 	shot() { # name
 		if [ -n "${DISPLAY:-}" ] && command -v import >/dev/null; then
 			sleep 10
-			import -window root "$OUT/$1.png" && echo "screenshot saved: $OUT/$1.png"
+			grab "$OUT/$1.png" && echo "screenshot saved: $OUT/$1.png"
 		fi
 	}
 	shell_log() { # our shell's own log lines (stdout lands in the journal under its name)
@@ -153,9 +172,15 @@ if command -v expect >/dev/null; then
 	# Record the screen while the fake finger works (a short video for people to watch).
 	rec_pid=
 	if [ -n "${DISPLAY:-}" ] && command -v ffmpeg >/dev/null; then
-		ffmpeg -nostdin -loglevel error -y -f x11grab -framerate 10 -video_size 1280x1024 -i "$DISPLAY" \
-			-t 180 -pix_fmt yuv420p "$OUT/gestures.mp4" &
+		area=$(phone_area || true)
+		[ -n "$area" ] || area=1280x1024+0+0
+		rsize=${area%%+*}
+		pos=${area#*+}
+		echo "recording the phone window: $area"
+		ffmpeg -nostdin -loglevel error -y -f x11grab -framerate 10 -video_size "$rsize" -i "$DISPLAY+${pos%%+*},${pos#*+}" \
+			-t 300 -pix_fmt yuv420p "$OUT/gestures.mp4" &
 		rec_pid=$!
+		sleep 4 # let the recording start before the finger moves
 	fi
 	as_root "modprobe uinput 2>/dev/null; python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" \
 		> "$OUT/touch-swipe.txt" 2>&1 || true
@@ -188,6 +213,7 @@ if command -v expect >/dev/null; then
 		sed 's/^/      /' "$OUT/touch-tap.txt"
 		fail=1
 	fi
+	sleep 30 # apps start slowly on an emulated CPU
 	shot screen-app
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
