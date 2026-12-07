@@ -73,7 +73,9 @@ CFGEOF
 [ -n "${KERNEL:-}" ] && echo "kernel = $KERNEL" >> "$CFG"
 
 pmb() {
-	python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y "$@" || {
+	# -t: the Rust shell compiles under an emulated aarch64 CPU and can be silent
+	# for more than pmbootstrap's default 15 minutes; allow an hour.
+	python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" -y -t 3600 "$@" || {
 		echo "pmbootstrap $1 failed; last lines of its log:" >&2
 		tail -n 80 "$WORK/pmb-work/log.txt" >&2
 		exit 1
