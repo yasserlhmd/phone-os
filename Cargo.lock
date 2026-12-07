@@ -1381,6 +1381,7 @@ dependencies = [
  "tempfile",
  "tracing",
  "tracing-subscriber",
+ "unicode-bidi",
 ]
 
 [[package]]
