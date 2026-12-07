@@ -13,6 +13,7 @@ tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
 tracing = "0.1.37"
 libseat = "0.2.4"
 ab_glyph = "0.2"
+harfrust = "0.4"
 jiff = "0.2"
 bitflags = "2.2.1"
 phoneos-locale = { path = "../locale" }

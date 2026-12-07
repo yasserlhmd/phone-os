@@ -287,6 +287,12 @@ fn render(data: &mut CalloopData) {
         .into_iter()
         .map(ShellElement::Bar)
         .collect();
+    if state.at_home() {
+        let home = state
+            .home
+            .elements(&mut udev.renderer, mode.size.w, mode.size.h);
+        elements.extend(home.into_iter().map(ShellElement::Bar));
+    }
     match space_render_elements(&mut udev.renderer, [&state.space], &udev.output, 1.0) {
         Ok(e) => elements.extend(e.into_iter().map(ShellElement::Space)),
         Err(e) => {

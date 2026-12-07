@@ -75,7 +75,10 @@ pub fn init_winit(
 
                     {
                         let (renderer, mut framebuffer) = backend.bind().unwrap();
-                        let bars = state.bars.elements(renderer, size.w, size.h);
+                        let mut bars = state.bars.elements(renderer, size.w, size.h);
+                        if state.at_home() {
+                            bars.extend(state.home.elements(renderer, size.w, size.h));
+                        }
                         smithay::desktop::space::render_output::<
                             _,
                             crate::bars::BarElement<GlesRenderer>,
