@@ -18,6 +18,8 @@ pub struct AppEntry {
     pub name: String,
     /// Command line to start it, with desktop-file placeholders removed.
     pub exec: Vec<String>,
+    /// Icon name (looked up in the icon theme) or absolute path.
+    pub icon: Option<String>,
 }
 
 /// Read one `.desktop` file's text. Returns `None` for entries that should
@@ -27,6 +29,7 @@ pub fn parse_desktop(text: &str, lang: &str) -> Option<AppEntry> {
     let mut name = None;
     let mut local_name = None;
     let mut exec = None;
+    let mut icon = None;
     let mut is_app = false;
     let local_key = format!("Name[{lang}]");
     for line in text.lines() {
@@ -46,6 +49,7 @@ pub fn parse_desktop(text: &str, lang: &str) -> Option<AppEntry> {
             "Type" => is_app = v == "Application",
             "Name" => name = Some(v.to_string()),
             "Exec" => exec = Some(v.to_string()),
+            "Icon" => icon = Some(v.to_string()),
             "NoDisplay" | "Hidden" | "Terminal" if v.eq_ignore_ascii_case("true") => return None,
             _ if k == local_key => local_name = Some(v.to_string()),
             _ => {}
@@ -61,6 +65,7 @@ pub fn parse_desktop(text: &str, lang: &str) -> Option<AppEntry> {
     Some(AppEntry {
         name: local_name.or(name)?,
         exec,
+        icon,
     })
 }
 
@@ -175,13 +180,14 @@ pub fn hit(
 mod tests {
     use super::*;
 
-    const FOOT: &str = "[Desktop Entry]\nType=Application\nName=Foot\nName[ar]=فوت\nExec=foot %U\n\n[Desktop Action new]\nName=New window\nExec=foot --new\n";
+    const FOOT: &str = "[Desktop Entry]\nType=Application\nName=Foot\nName[ar]=فوت\nExec=foot %U\nIcon=foot\n\n[Desktop Action new]\nName=New window\nExec=foot --new\n";
 
     #[test]
     fn reads_name_and_command() {
         let e = parse_desktop(FOOT, "en").expect("entry");
         assert_eq!(e.name, "Foot");
         assert_eq!(e.exec, vec!["foot"]);
+        assert_eq!(e.icon.as_deref(), Some("foot"));
         assert_eq!(parse_desktop(FOOT, "ar").expect("entry").name, "فوت");
     }
 

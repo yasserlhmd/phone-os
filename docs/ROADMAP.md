@@ -102,6 +102,7 @@ broken update rolls back by itself.
 - Home screen: a grid of the installed apps (from their .desktop files) with
   Arabic names joined and laid out right to left; tap to open. The boot test
   now plays a fake finger (swipe up, then tap) and checks both work.
+- App icons on the home screen, from the installed icon themes (SVG and PNG).
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

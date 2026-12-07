@@ -161,6 +161,13 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	shot screen-home
+	if shell_log | grep -qE "home screen drawn.*icons=[1-9]"; then
+		echo "PASS  home screen shows app icons"
+	else
+		echo "FAIL  home screen shows app icons"
+		shell_log | grep "home screen" | sed 's/^/      /'
+		fail=1
+	fi
 	# Arabic: the first app is top right. Cell width is a quarter of the screen;
 	# the tile starts 10 px into the app area, below the 32 px status bar.
 	tap_x=$((w - w / 8))

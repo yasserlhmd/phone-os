@@ -1,6 +1,6 @@
 //! The home screen: a grid of app tiles with names, shown when no app is on
-//! screen. Tiles are coloured squares with the app's first letter until we
-//! draw real icons.
+//! screen. Each app shows its icon from the installed icon theme, or a
+//! coloured square with its first letter when it has none.
 
 use std::path::Path;
 
@@ -35,6 +35,7 @@ const PALETTE: [[f32; 4]; 6] = [
 const WHITE: [u8; 3] = [255, 255, 255];
 
 struct Drawn {
+    icon: Option<MemoryRenderBuffer>,
     letter: Option<(MemoryRenderBuffer, i32, i32)>,
     label: Option<(MemoryRenderBuffer, i32, i32)>,
     tile: SolidColorBuffer,
@@ -110,9 +111,25 @@ impl Home {
                         .draw_shaped(&a.name, 14.0, launcher::LABEL_H as usize)
                         .crop_width((cell_w - 8).max(1) as usize),
                 );
+                let icon = a
+                    .icon
+                    .as_deref()
+                    .and_then(|n| crate::icons::find_icon(Path::new("/"), n))
+                    .and_then(|p| crate::icons::load_icon(&p, launcher::TILE as u32))
+                    .map(|px| {
+                        MemoryRenderBuffer::from_slice(
+                            &px,
+                            Fourcc::Argb8888,
+                            (launcher::TILE, launcher::TILE),
+                            1,
+                            Transform::Normal,
+                            None,
+                        )
+                    });
                 let mut tile = SolidColorBuffer::default();
                 tile.update((launcher::TILE, launcher::TILE), colour_for(&a.name));
                 Drawn {
+                    icon,
                     letter,
                     label,
                     tile,
@@ -120,6 +137,8 @@ impl Home {
             })
             .collect();
         self.drawn_for = screen_w;
+        let icons = self.drawn.iter().filter(|d| d.icon.is_some()).count();
+        tracing::info!(apps = self.drawn.len(), icons, "home screen drawn");
     }
 
     /// Render elements for the home screen, front to back.
@@ -159,8 +178,22 @@ impl Home {
                     }
                 }
             };
-            text(&d.letter, t.x + t.w / 2, t.y);
             text(&d.label, cell.x + cell.w / 2, t.y + t.h + 4);
+            if let Some(icon) = &d.icon {
+                if let Ok(e) = MemoryRenderBufferRenderElement::from_buffer(
+                    renderer,
+                    (f64::from(t.x), f64::from(t.y)),
+                    icon,
+                    None,
+                    None,
+                    None,
+                    Kind::Unspecified,
+                ) {
+                    out.push(BarElement::Text(e));
+                }
+                continue;
+            }
+            text(&d.letter, t.x + t.w / 2, t.y);
             tiles.push(BarElement::Solid(SolidColorRenderElement::from_buffer(
                 &d.tile,
                 (t.x, t.y),
