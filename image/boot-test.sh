@@ -231,7 +231,7 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "launching|could not|window|dbus" | tail -n 10 | sed 's/^/      /'
 		fail=1
 	fi
-	sleep 5
+	sleep 20 # let the app draw its first frame
 	shot screen-app
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
@@ -249,6 +249,10 @@ if command -v expect >/dev/null; then
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	shot screen-home-en
 	shell_log > "$OUT/our-shell-log.txt" || true
+	# Everything the phone user's programs logged (apps started from the home
+	# screen write their errors here), for finding why an app shows nothing.
+	as_root "journalctl -b --no-pager -o short-monotonic _UID=\$(id -u user)" 2>/dev/null | tr -d '\r' | tail -n 400 \
+		> "$OUT/user-journal.txt" || true
 	echo "--- our screen manager's own log (first lines) ---"
 	head -n 40 "$OUT/our-shell-log.txt"
 else

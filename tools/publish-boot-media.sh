@@ -7,7 +7,7 @@ SRC=${1:?usage: publish-boot-media.sh DIR}
 RUN=${RUN:-local}
 SRC_BRANCH=${SRC_BRANCH:-unknown}
 BRANCH=boot-test-media
-files=$(find "$SRC" -maxdepth 1 \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' \) | sort)
+files=$(find "$SRC" -maxdepth 1 \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name our-shell-log.txt -o -name user-journal.txt \) | sort)
 if [ -z "$files" ]; then
 	echo "no screenshots to publish"
 	exit 0
@@ -38,7 +38,7 @@ done
 	for f in $files; do
 		n=$(basename "$f")
 		case $n in
-		*.mp4) echo "- [$n](latest/$n)" ;;
+		*.mp4 | *.txt) echo "- [$n](latest/$n)" ;;
 		*) printf -- '- %s\n\n  ![%s](latest/%s)\n' "$n" "$n" "$n" ;;
 		esac
 	done
