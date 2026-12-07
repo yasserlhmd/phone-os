@@ -34,7 +34,7 @@ jobs:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
           PHONEOS_QEMU_DISPLAY: sdl
         run: |
-          sudo apt-get update && sudo apt-get install -y sshpass xvfb imagemagick expect ffmpeg
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends sshpass xvfb imagemagick expect ffmpeg
           xvfb-run -a -s "-screen 0 1280x1024x24" image/boot-test.sh
       - name: Upload boot-test results and screenshot
         if: ${{ always() && (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
