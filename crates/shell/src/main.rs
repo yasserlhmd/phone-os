@@ -16,6 +16,7 @@ mod bars;
 mod gestures;
 mod handlers;
 mod home;
+mod icons;
 mod launcher;
 mod layout;
 mod text;

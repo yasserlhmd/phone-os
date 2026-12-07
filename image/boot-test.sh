@@ -150,6 +150,13 @@ if command -v expect >/dev/null; then
 	echo "screen size: ${w}x${h}"
 	sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
 		-o LogLevel=ERROR "$HERE/fake-touch.py" user@localhost:/tmp/fake-touch.py
+	# Record the screen while the fake finger works (a short video for people to watch).
+	rec_pid=
+	if [ -n "${DISPLAY:-}" ] && command -v ffmpeg >/dev/null; then
+		ffmpeg -nostdin -loglevel error -y -f x11grab -framerate 10 -video_size 1280x1024 -i "$DISPLAY" \
+			-t 180 -pix_fmt yuv420p "$OUT/gestures.mp4" &
+		rec_pid=$!
+	fi
 	as_root "modprobe uinput 2>/dev/null; python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" \
 		> "$OUT/touch-swipe.txt" 2>&1 || true
 	sleep 3
@@ -161,6 +168,13 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	shot screen-home
+	if shell_log | grep -qE "home screen drawn.*icons=[1-9]"; then
+		echo "PASS  home screen shows app icons"
+	else
+		echo "FAIL  home screen shows app icons"
+		shell_log | grep "home screen" | sed 's/^/      /'
+		fail=1
+	fi
 	# Arabic: the first app is top right. Cell width is a quarter of the screen;
 	# the tile starts 10 px into the app area, below the 32 px status bar.
 	tap_x=$((w - w / 8))
@@ -175,6 +189,21 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	shot screen-app
+	# Swipe up again to go home from the app, then stop the recording.
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
+	sleep 5
+	if [ -n "$rec_pid" ]; then
+		kill -TERM "$rec_pid" 2>/dev/null || true
+		wait "$rec_pid" 2>/dev/null || true
+		# A small animated picture that opens anywhere.
+		ffmpeg -nostdin -loglevel error -y -i "$OUT/gestures.mp4" -vf "fps=6,scale=640:-1:flags=lanczos" "$OUT/gestures.gif" \
+			&& echo "recording saved: $OUT/gestures.mp4 and gestures.gif"
+	fi
+	# The same home screen in English, for comparison.
+	as_root "systemctl set-environment PHONEOS_LANG=en; systemctl restart phoneos-shell@user.service" >/dev/null 2>&1 || true
+	sleep 30
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
+	shot screen-home-en
 	shell_log > "$OUT/our-shell-log.txt" || true
 	echo "--- our screen manager's own log (first lines) ---"
 	head -n 40 "$OUT/our-shell-log.txt"
