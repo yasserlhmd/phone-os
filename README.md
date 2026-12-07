@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 47883720508 (branch claude/phase4-icons), 2026-12-07 18:50 UTC.
+Latest run: 47904421568 (branch claude/phase4-capture), 2026-12-07 20:42 UTC.
 
 - gestures.gif
 
