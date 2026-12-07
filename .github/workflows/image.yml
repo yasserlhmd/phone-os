@@ -17,6 +17,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # Only to push screenshots to the boot-test-media branch (see the last steps).
+      contents: write
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
@@ -31,7 +34,7 @@ jobs:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
           PHONEOS_QEMU_DISPLAY: sdl
         run: |
-          sudo apt-get update && sudo apt-get install -y sshpass xvfb imagemagick expect
+          sudo apt-get update && sudo apt-get install -y sshpass xvfb imagemagick expect ffmpeg
           xvfb-run -a -s "-screen 0 1280x1024x24" image/boot-test.sh
       - name: Upload boot-test results and screenshot
         if: ${{ always() && (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
@@ -40,6 +43,14 @@ jobs:
           name: boot-test
           path: image/out/boot-test/
           retention-days: 30
+      # Also publish the screenshots and recording to the boot-test-media branch,
+      # so they can be viewed straight from GitHub without downloading a zip.
+      - name: Publish screenshots and recording
+        if: ${{ always() && (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
+        env:
+          RUN: ${{ github.run_id }}
+          SRC_BRANCH: ${{ github.ref_name }}
+        run: tools/publish-boot-media.sh image/out/boot-test
       - uses: actions/upload-artifact@v5
         if: ${{ always() }}
         with:
