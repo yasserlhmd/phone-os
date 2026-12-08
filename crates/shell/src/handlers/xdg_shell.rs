@@ -54,13 +54,44 @@ impl XdgShellHandler for ShellState {
             }
             None => (0, 0),
         };
+        let pid = surface
+            .wl_surface()
+            .client()
+            .and_then(|c| c.get_credentials(&self.display_handle).ok())
+            .map(|c| c.pid);
         let window = Window::new_wayland_window(surface);
         self.space.map_element(window.clone(), position, true);
+        if pid.is_some_and(|p| self.lock.owns_pid(p)) {
+            // The lock screen: on top of everything, not one of the apps.
+            tracing::info!("lock screen showing");
+            self.lock.set_window(window);
+            self.raise_lock();
+            return;
+        }
         let sw = self.apps.open(window);
         self.apply_switch(sw);
     }
 
     fn toplevel_destroyed(&mut self, surface: ToplevelSurface) {
+        let lock = self
+            .lock
+            .window()
+            .filter(|w| w.toplevel() == Some(&surface))
+            .cloned();
+        if let Some(w) = lock {
+            self.space.unmap_elem(&w);
+            if self.lock.window_closed(&w) {
+                tracing::info!("unlocked");
+            }
+            // Back to whatever was on screen before (an app, or home).
+            let current = self.apps.current().cloned();
+            let sw = crate::apps::Switch {
+                hide: None,
+                show: current,
+            };
+            self.apply_switch(sw);
+            return;
+        }
         let closed = self.apps.find(|w| w.toplevel() == Some(&surface)).cloned();
         if let Some(w) = closed {
             let sw = self.apps.close(&w);

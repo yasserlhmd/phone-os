@@ -60,6 +60,8 @@ pub struct ShellState {
     )>,
     /// The finger following a bottom-edge gesture, if any.
     pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
+    /// The lock screen, while the phone is locked.
+    pub lock: crate::lock::Lock<Window>,
 }
 
 impl ShellState {
@@ -130,6 +132,7 @@ impl ShellState {
             home_press: None,
             apps: Default::default(),
             gestures: Default::default(),
+            lock: crate::lock::Lock::new(),
         }
     }
 
@@ -246,6 +249,19 @@ impl ShellState {
             }
             None => {}
         }
+        self.raise_lock();
+    }
+
+    /// Keep the lock screen above every app and give it the keyboard.
+    pub fn raise_lock(&mut self) {
+        let Some(lock) = self.lock.window().cloned() else {
+            return;
+        };
+        self.space.raise_element(&lock, true);
+        if let (Some(k), Some(t)) = (self.seat.get_keyboard(), lock.toplevel()) {
+            let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+            k.set_focus(self, Some(t.wl_surface().clone()), serial);
+        }
     }
 
     /// Start an app from the home screen.
@@ -260,7 +276,7 @@ impl ShellState {
 
     /// Whether the home screen is showing (no app on screen).
     pub fn at_home(&self) -> bool {
-        self.apps.current().is_none()
+        self.apps.current().is_none() && !self.lock.is_locked()
     }
 
     /// Act on a finished bottom-edge gesture.

@@ -35,7 +35,8 @@ impl ShellState {
                     return;
                 };
                 let pos = event.position_transformed((w, h).into());
-                if self.gestures.down(event.slot(), (pos.x, pos.y), h) {
+                // While locked, every touch goes to the lock screen.
+                if !self.lock.is_locked() && self.gestures.down(event.slot(), (pos.x, pos.y), h) {
                     return; // the shell keeps this finger
                 }
                 if self.at_home() {
