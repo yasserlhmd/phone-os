@@ -119,15 +119,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Some(lock) = opts.lock_command.as_deref() {
         data.state.lock.start(lock);
     }
-    // Notice a lock screen that exits without closing its window first.
+    // Watch the lock screen: unlock when it accepts the PIN, start it again
+    // if it ends any other way.
     event_loop.handle().insert_source(
-        smithay::reexports::calloop::timer::Timer::from_duration(std::time::Duration::from_secs(1)),
+        smithay::reexports::calloop::timer::Timer::from_duration(std::time::Duration::from_millis(
+            250,
+        )),
         |_, _, data| {
-            if data.state.lock.poll_exit() {
-                tracing::warn!("lock screen exited before showing; unlocked");
-            }
+            data.state.check_lock();
             smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
-                std::time::Duration::from_secs(1),
+                std::time::Duration::from_millis(250),
             )
         },
     )?;

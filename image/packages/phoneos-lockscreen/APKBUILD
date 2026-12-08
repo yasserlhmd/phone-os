@@ -1,19 +1,21 @@
 # Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
 # The lock screen: our first screen drawn with QML (Qt Quick), with its logic
-# in Rust (CXX-Qt). Only a screen for now, not a security boundary.
+# in Rust (CXX-Qt). The PIN is checked with PAM (/etc/pam.d/phoneos-lock);
+# the shell unlocks only when this app exits with success.
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-lockscreen
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="phone-os lock screen (QML)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
 license="MIT OR Apache-2.0"
-depends="qt6-qtdeclarative qt6-qtwayland"
+depends="linux-pam qt6-qtdeclarative qt6-qtwayland"
 makedepends="
 	cargo
 	cargo-auditable
+	linux-pam-dev
 	qt6-qtbase-dev
 	qt6-qtdeclarative-dev
 	"
@@ -50,6 +52,8 @@ build() {
 
 package() {
 	install -Dm755 "$srcdir"/bin/phoneos-lockscreen -t "$pkgdir"/usr/bin/
+	install -Dm644 "$builddir"/image/packages/phoneos-lockscreen/phoneos-lock.pam \
+		"$pkgdir"/etc/pam.d/phoneos-lock
 }
 
 sha512sums="SKIP"

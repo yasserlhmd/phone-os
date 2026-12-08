@@ -118,6 +118,50 @@ pub fn unlock_hint(lang: Lang) -> &'static str {
     }
 }
 
+/// Title over the PIN pad.
+pub fn pin_prompt(lang: Lang) -> &'static str {
+    if lang.arabic {
+        "أدخل الرمز"
+    } else {
+        "Enter PIN"
+    }
+}
+
+/// Shown after a wrong PIN.
+pub fn wrong_pin(lang: Lang) -> &'static str {
+    if lang.arabic {
+        "رمز خاطئ"
+    } else {
+        "Wrong PIN"
+    }
+}
+
+/// Shown while too many wrong PINs make the phone wait.
+pub fn wait_text(seconds: u64, lang: Lang) -> String {
+    if lang.arabic {
+        convert_digits(&format!("حاول مرة أخرى بعد {seconds} ثانية"), lang.digits)
+    } else {
+        format!("Try again in {seconds} s")
+    }
+}
+
+/// A digit (0 to 9) as the user reads it, for the PIN pad keys.
+pub fn digit(n: u8, lang: Lang) -> String {
+    convert_digits(&(n % 10).to_string(), lang.digits)
+}
+
+/// The PIN with Arabic-Indic or Persian digits turned into 0-9, other
+/// characters kept (the password is checked exactly as typed otherwise).
+pub fn western_digits(pin: &str) -> String {
+    pin.chars()
+        .map(|c| match c {
+            '\u{0660}'..='\u{0669}' => char::from(b'0' + (c as u32 - 0x0660) as u8),
+            '\u{06F0}'..='\u{06F9}' => char::from(b'0' + (c as u32 - 0x06F0) as u8),
+            _ => c,
+        })
+        .collect()
+}
+
 /// Time and date for a moment, in local time.
 pub fn now_texts(now: &jiff::Zoned, lang: Lang) -> (String, String) {
     let weekday = now.weekday().to_monday_zero_offset() as usize;
@@ -171,5 +215,17 @@ mod tests {
         let (time, date) = now_texts(&t, Lang::from_tag("en"));
         assert_eq!(time, "09:07");
         assert_eq!(date, "Tuesday 8 December");
+    }
+    #[test]
+    fn pin_words_and_digits() {
+        let ar = Lang::from_tag("ar");
+        let en = Lang::from_tag("en");
+        assert_eq!(digit(7, ar), "٧");
+        assert_eq!(digit(7, en), "7");
+        assert_eq!(wait_text(30, ar), "حاول مرة أخرى بعد ٣٠ ثانية");
+        assert_eq!(wait_text(30, en), "Try again in 30 s");
+        assert_eq!(western_digits("١٤٧۱x9"), "1471x9");
+        assert_ne!(pin_prompt(ar), pin_prompt(en));
+        assert_ne!(wrong_pin(ar), wrong_pin(en));
     }
 }
