@@ -19,6 +19,7 @@ mod home;
 mod icons;
 mod launcher;
 mod layout;
+mod lock;
 mod text;
 
 mod grabs;
@@ -47,6 +48,8 @@ struct Options {
     backend: Option<String>,
     /// App to start once the shell is up.
     command: Option<String>,
+    /// Lock screen app to show first (the phone starts locked).
+    lock_command: Option<String>,
 }
 
 impl Options {
@@ -56,6 +59,9 @@ impl Options {
             match a.as_str() {
                 "-c" | "--command" => {
                     o.command = Some(args.next().ok_or("--command needs a value")?)
+                }
+                "-l" | "--lock-command" => {
+                    o.lock_command = Some(args.next().ok_or("--lock-command needs a value")?)
                 }
                 "-b" | "--backend" => {
                     o.backend = Some(args.next().ok_or("--backend needs a value")?)
@@ -109,6 +115,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         crate::udev::init_udev(&mut event_loop, &mut data)?;
     }
     tracing::info!(socket = ?data.state.socket_name, window = use_window, "shell started");
+
+    if let Some(lock) = opts.lock_command.as_deref() {
+        data.state.lock.start(lock);
+    }
+    // Notice a lock screen that exits without closing its window first.
+    event_loop.handle().insert_source(
+        smithay::reexports::calloop::timer::Timer::from_duration(std::time::Duration::from_secs(1)),
+        |_, _, data| {
+            if data.state.lock.poll_exit() {
+                tracing::warn!("lock screen exited before showing; unlocked");
+            }
+            smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
+                std::time::Duration::from_secs(1),
+            )
+        },
+    )?;
 
     if let Some(command) = opts.command {
         std::process::Command::new(command).spawn().ok();
