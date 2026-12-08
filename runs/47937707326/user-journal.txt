@@ -1,0 +1,400 @@
+[  545.698338] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.707113] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.712942] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.718692] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.724343] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.728802] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.733315] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.737661] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.742365] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.747864] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.751934] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.755886] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.760719] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.768038] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.773700] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.779720] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.787286] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.796534] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.802697] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.808481] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.814320] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.820212] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.825702] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.831590] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Settings as a last-resort fallback
+[  545.831724] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.841658] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.846909] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.851192] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.861640] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.866685] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.871759] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.877355] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.881085] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.884991] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+[  545.887920] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.896447] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.901913] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.907328] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.916430] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.921612] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.929910] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.937930] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.942091] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.947489] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.948115] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+[  545.951685] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.956610] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.962123] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.966613] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.970615] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.974615] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.981508] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.988526] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.991957] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  545.997590] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.002563] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+[  546.002979] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.007894] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.012016] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.017822] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.022317] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.027461] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.033059] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.038564] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.043532] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.048463] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+[  546.049047] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.055042] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.060758] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.065547] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.071499] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.076520] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.080113] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.093459] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.098936] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.105497] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.109553] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+[  546.110646] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.117116] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.122654] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.127821] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.132501] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.137201] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.142377] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.147255] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.151734] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.156202] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.161013] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.166510] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.166830] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+[  546.171894] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.176884] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.184556] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.191233] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.199687] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.205726] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.210920] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.216037] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.221844] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.227775] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.233769] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.239449] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.245251] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.251436] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.257200] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.261701] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.267551] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.272763] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.277369] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.282272] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.287911] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.292831] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.298319] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.304083] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.309319] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.318635] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.325650] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.330927] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.337451] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.342585] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.350040] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.355942] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.360887] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.365676] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.370849] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.375992] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.380698] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.391883] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.399657] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.405222] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.410554] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.411922] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Wallpaper as a last-resort fallback
+[  546.415548] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.420524] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.425122] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.428976] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.433458] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.437794] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.441219] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.447398] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.451663] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.457390] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.464120] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.470844] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.477204] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.481845] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.489532] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.491482] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+[  546.494346] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.499722] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.505334] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.511060] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.516017] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.520956] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.525868] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.532465] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.537630] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.542377] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.547403] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.552266] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.556044] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.558291] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+[  546.561783] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.567878] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.570885] phoneos phoc[1757]: [backend/drm/atomic.c:81] connector Virtual-1: Atomic commit failed: Permission denied
+[  546.631507] phoneos udiskie[2198]: Error reading events from display: Broken pipe
+[  546.748974] phoneos phosh-osk-stevia[2407]: cannot open display: :0
+[  546.885214] phoneos systemd[1807]: udiskie.service: Main process exited, code=exited, status=1/FAILURE
+[  546.903831] phoneos systemd[1807]: udiskie.service: Failed with result 'exit-code'.
+[  546.921955] phoneos systemd[1807]: udiskie.service: Consumed 14.747s CPU time, 28.2M memory peak.
+[  546.928902] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  546.935329] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  546.941184] phoneos /usr/libexec/xdg-desktop-portal[2674]: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+[  546.945841] phoneos systemd[1807]: mobi.phosh.OSK.service: Consumed 1.436s CPU time, 3.8M memory peak.
+[  546.958512] phoneos systemd[1807]: mobi.phosh.Shell.service: State 'stop-sigterm' timed out. Killing.
+[  546.959436] phoneos systemd[1807]: mobi.phosh.Shell.service: Killing process 2256 (phosh) with signal SIGKILL.
+[  546.971338] phoneos systemd[1807]: mobi.phosh.Shell.service: Killing process 2260 ([pango] fontcon) with signal SIGKILL.
+[  546.976412] phoneos systemd[1807]: mobi.phosh.Shell.service: Killing process 2262 (gmain) with signal SIGKILL.
+[  547.053313] phoneos dbus-daemon[1851]: [session uid=10000 pid=1851 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+[  547.062311] phoneos systemd[1807]: Started Portal service.
+[  547.066753] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 1.
+[  547.121861] phoneos systemd[1807]: Started Stevia, a user friendly on screen keyboard.
+[  547.270394] phoneos systemd[1807]: mobi.phosh.Shell.service: Main process exited, code=killed, status=9/KILL
+[  547.280447] phoneos systemd[1807]: mobi.phosh.Shell.service: Failed with result 'timeout'.
+[  547.294689] phoneos systemd[1807]: Stopped Phosh, a shell for mobile phones.
+[  547.295234] phoneos systemd[1807]: mobi.phosh.Shell.service: Consumed 53.354s CPU time, 153.9M memory peak.
+[  547.295386] phoneos systemd[1807]: mobi.phosh.Shell.service: Triggering OnFailure= dependencies.
+[  547.305391] phoneos systemd[1807]: Stopped target GNOME Session Manager is ready.
+[  547.328240] phoneos systemd[1807]: Stopping GNOME Session Manager (session: phosh)...
+[  547.416989] phoneos gnome-calculator[2661]: Failed to read portal settings: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Portal operation not allowed: Unable to open /proc/2661/root
+[  548.375837] phoneos sshd-session.pam[2787]: Received disconnect from 10.0.2.2 port 52320:11: disconnected by user
+[  548.394355] phoneos sshd-session.pam[2787]: Disconnected from user user 10.0.2.2 port 52320
+[  548.652913] phoneos systemd[1807]: Stopped GNOME Session Manager (session: phosh).
+[  548.658704] phoneos systemd[1807]: gnome-session-manager@phosh.service: Consumed 3.257s CPU time, 4.5M memory peak.
+[  548.675780] phoneos systemd[1807]: Stopped target Tasks to be run before GNOME Session starts.
+[  548.678243] phoneos systemd[1807]: Stopped target Session services which should run early before the graphical session is brought up.
+[  548.683965] phoneos systemd[1807]: Reached target Shutdown running GNOME Session.
+[  548.755558] phoneos systemd[1807]: Starting Restart DBus after GNOME Session shutdown...
+[  548.770777] phoneos systemd[1807]: Stopped target Shutdown running GNOME Session.
+[  548.972779] phoneos systemd[1807]: Started Restart DBus after GNOME Session shutdown.
+[  549.157849] phoneos systemd[1807]: Stopping Multimedia Service Session Manager...
+[  549.165411] phoneos systemd[1807]: Stopping Portal service...
+[  549.181000] phoneos systemd[1807]: Stopping flatpak document portal service...
+[  549.195097] phoneos systemd[1807]: Stopping sandboxed app permission store...
+[  549.402938] phoneos systemd[1807]: Stopped sandboxed app permission store.
+[  549.502796] phoneos systemd[1807]: Stopped Portal service.
+[  549.503465] phoneos systemd[1807]: xdg-desktop-portal.service: Consumed 1.608s CPU time, 4.5M memory peak.
+[  549.806627] phoneos systemd[1807]: Stopped Multimedia Service Session Manager.
+[  549.817625] phoneos systemd[1807]: wireplumber.service: Consumed 2.962s CPU time, 14.3M memory peak.
+[  549.854555] phoneos systemd[1807]: Stopping PipeWire Multimedia Service...
+[  549.937837] phoneos dbus-daemon[1851]: [session uid=10000 pid=1851 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.40' (uid=10000 pid=2661 comm="gnome-calculator")
+[  549.959463] phoneos systemd[1807]: Stopped PipeWire Multimedia Service.
+[  549.960031] phoneos systemd[1807]: pipewire.service: Consumed 1.015s CPU time, 4M memory peak.
+[  549.987273] phoneos systemd[1807]: Stopped flatpak document portal service.
+[  549.987860] phoneos systemd[1807]: xdg-document-portal.service: Consumed 5.732s CPU time, 2.3M memory peak.
+[  550.010473] phoneos dbus-daemon[1851]: [session uid=10000 pid=1851 pidfd=5] Activation via systemd failed for unit 'xdg-desktop-portal.service': Refusing activation, D-Bus is shutting down.
+[  550.051447] phoneos systemd[1807]: Stopping D-Bus User Message Bus...
+[  550.130584] phoneos mmsdtng[1856]: Lost Dbus Connection! Exiting....
+[  550.331904] phoneos systemd[1807]: mmsd-tng.service: Main process exited, code=exited, status=1/FAILURE
+[  550.347418] phoneos systemd[1807]: mmsd-tng.service: Failed with result 'exit-code'.
+[  550.392975] phoneos systemd[1807]: mmsd-tng.service: Consumed 1.099s CPU time, 18.9M memory peak.
+[  550.493595] phoneos systemd[1807]: gnome-keyring-daemon.service: Consumed 1.505s CPU time, 5.7M memory peak.
+[  550.568591] phoneos gvfsd[2726]: A connection to the bus can't be made
+[  550.638585] phoneos systemd[1807]: xdg-desktop-portal-gtk.service: Consumed 3.439s CPU time, 7.7M memory peak.
+[  550.678745] phoneos systemd[1807]: Stopped D-Bus User Message Bus.
+[  550.692852] phoneos systemd[1807]: dbus.service: Consumed 21.149s CPU time, 189.4M memory peak.
+[  550.775006] phoneos systemd[1807]: mmsd-tng.service: Scheduled restart job, restart counter is at 1.
+[  550.854451] phoneos systemd[1807]: Started Multimedia Messaging Service Daemon.
+[  551.001003] phoneos systemd[1807]: Starting D-Bus User Message Bus...
+[  551.209095] phoneos systemd[1807]: Started D-Bus User Message Bus.
+[  551.258601] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Activating systemd to hand-off: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.0' (uid=10000 pid=2771 comm="/usr/bin/phosh-osk-stevia --allow-replacement")
+[  551.325369] phoneos mmsdtng[2829]: MMSD-TNG version 2.6.4, git version: 2.6.4
+[  551.334735] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Successfully activated service 'org.freedesktop.systemd1'
+[  551.420079] phoneos systemd[1807]: Starting Accessibility services bus...
+[  551.783028] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[  551.788051] phoneos systemd[1807]: Started Accessibility services bus.
+[  551.849405] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  551.882898] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  551.884996] phoneos phosh-osk-stevia[2771]: Error creating proxy: Error calling StartServiceByName for org.gtk.vfs.Daemon: The connection is closed (g-io-error-quark, 18)
+[  552.500550] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  552.500997] phoneos phosh-osk-stevia[2771]: Error while sending GetNameOwner() message: The connection is closed
+[  552.501558] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  552.511401] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  552.511779] phoneos phosh-osk-stevia[2771]: Error while sending GetNameOwner() message: The connection is closed
+[  552.512060] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  552.512486] phoneos phosh-osk-stevia[2771]: Error while sending AddMatch() message: The connection is closed
+[  552.515790] phoneos phosh-osk-stevia[2771]: Failed to acquire DBus name 'sm.puri.OSK0'
+[  552.537281] phoneos at-spi-bus-launcher[2842]: dbus-daemon[2842]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=10000 pid=2771 comm="/usr/bin/phosh-osk-stevia --allow-replacement")
+[  552.569258] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  552.578902] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  552.612482] phoneos systemd[1807]: mobi.phosh.OSK.service: Consumed 2.429s CPU time, 5.8M memory peak.
+[  552.681439] phoneos at-spi-bus-launcher[2842]: dbus-daemon[2842]: Successfully activated service 'org.a11y.atspi.Registry'
+[  552.688299] phoneos at-spi-bus-launcher[2844]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[  552.765624] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 2.
+[  552.789691] phoneos systemd[1807]: Started Stevia, a user friendly on screen keyboard.
+[  553.141659] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Activating service name='org.sigxcpu.Feedback' requested by ':1.6' (uid=10000 pid=2849 comm="/usr/bin/phosh-osk-stevia --allow-replacement")
+[  553.281099] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.7' (uid=10000 pid=2857 comm="/usr/libexec/feedbackd")
+[  553.302330] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Successfully activated service 'org.sigxcpu.Feedback'
+[  553.346558] phoneos systemd[1807]: Starting User preferences database...
+[  553.350644] phoneos phosh-osk-stevia[2849]: cannot open display: :0
+[  553.392752] phoneos gnome-calculator[2661]: Unable to acquire the address of the accessibility bus: The connection is closed. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+[  553.468960] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  553.492312] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  553.607460] phoneos dbus-daemon[2830]: [session uid=10000 pid=2830 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+[  553.610268] phoneos systemd[1807]: Started User preferences database.
+[  553.622822] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 3.
+[  553.657310] phoneos systemd[1807]: Started Stevia, a user friendly on screen keyboard.
+[  554.109369] phoneos phosh-osk-stevia[2871]: cannot open display: :0
+[  554.148749] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  554.160758] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  554.266895] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 4.
+[  554.309352] phoneos systemd[1807]: Started Stevia, a user friendly on screen keyboard.
+[  554.352492] phoneos gnome-calculator[2661]: imf-provider.vala:100: Failed to read exchange rates: Failed to open file “/home/user/.cache/gnome-calculator/rms_five.xls”: No such file or directory
+[  554.356439] phoneos gnome-calculator[2661]: currency-provider.vala:105: Cannot use United Nations Treasury rates as we don't have USD rate yet, retrying
+[  554.357390] phoneos gnome-calculator[2661]: currency-provider.vala:105: Cannot use European Central Bank rates as we don't have EUR rate yet, retrying
+[  554.358474] phoneos gnome-calculator[2661]: currency-provider.vala:105: Cannot use Bank of Canada rates as we don't have CAD rate yet, retrying
+[  554.956652] phoneos phosh-osk-stevia[2879]: cannot open display: :0
+[  554.993601] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  555.007596] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  555.208957] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 5.
+[  555.237443] phoneos systemd[1807]: Started GNOME Keyring daemon.
+[  555.280975] phoneos systemd[1807]: Started Stevia, a user friendly on screen keyboard.
+[  555.383245] phoneos gnome-keyring-daemon[2890]: gnome-keyring-daemon: no process capabilities, insecure memory might get used
+[  555.432481] phoneos gnome-keyring-daemon[2890]: GNOME_KEYRING_CONTROL=/run/user/10000/keyring
+[  555.725423] phoneos phosh-osk-stevia[2891]: cannot open display: :0
+[  555.768553] phoneos systemd[1807]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  555.778685] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  555.883056] phoneos sshd-session.pam[2898]: Received disconnect from 10.0.2.2 port 52632:11: disconnected by user
+[  555.892770] phoneos sshd-session.pam[2898]: Disconnected from user user 10.0.2.2 port 52632
+[  556.016730] phoneos systemd[1807]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 6.
+[  556.022020] phoneos systemd[1807]: mobi.phosh.OSK.service: Start request repeated too quickly.
+[  556.022836] phoneos systemd[1807]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  556.025719] phoneos systemd[1807]: Failed to start Stevia, a user friendly on screen keyboard.
+[  556.876934] phoneos gnome-calculator[2661]: Creating a portal monitor failed: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Portal operation not allowed: Unable to open /proc/2661/root
+[  562.012915] phoneos sshd-session.pam[2918]: Received disconnect from 10.0.2.2 port 38832:11: disconnected by user
+[  562.018987] phoneos sshd-session.pam[2918]: Disconnected from user user 10.0.2.2 port 38832
+[  568.165864] phoneos sshd-session.pam[2933]: Received disconnect from 10.0.2.2 port 60354:11: disconnected by user
+[  568.172310] phoneos sshd-session.pam[2933]: Disconnected from user user 10.0.2.2 port 60354
+[  574.329956] phoneos sshd-session.pam[2948]: Received disconnect from 10.0.2.2 port 60370:11: disconnected by user
+[  574.338617] phoneos sshd-session.pam[2948]: Disconnected from user user 10.0.2.2 port 60370
+[  580.473932] phoneos sshd-session.pam[2963]: Received disconnect from 10.0.2.2 port 40190:11: disconnected by user
+[  580.481362] phoneos sshd-session.pam[2963]: Disconnected from user user 10.0.2.2 port 40190
+[  586.619690] phoneos sshd-session.pam[2978]: Received disconnect from 10.0.2.2 port 40198:11: disconnected by user
+[  586.625824] phoneos sshd-session.pam[2978]: Disconnected from user user 10.0.2.2 port 40198
+[  592.748397] phoneos sshd-session.pam[2993]: Received disconnect from 10.0.2.2 port 39568:11: disconnected by user
+[  592.754716] phoneos sshd-session.pam[2993]: Disconnected from user user 10.0.2.2 port 39568
+[  598.902193] phoneos sshd-session.pam[3008]: Received disconnect from 10.0.2.2 port 39008:11: disconnected by user
+[  598.909738] phoneos sshd-session.pam[3008]: Disconnected from user user 10.0.2.2 port 39008
+[  605.057474] phoneos sshd-session.pam[3023]: Received disconnect from 10.0.2.2 port 39018:11: disconnected by user
+[  605.065921] phoneos sshd-session.pam[3023]: Disconnected from user user 10.0.2.2 port 39018
+[  611.179584] phoneos sshd-session.pam[3038]: Received disconnect from 10.0.2.2 port 52992:11: disconnected by user
+[  611.187706] phoneos sshd-session.pam[3038]: Disconnected from user user 10.0.2.2 port 52992
+[  617.211443] phoneos sshd-session.pam[3050]: Received disconnect from 10.0.2.2 port 53000:11: disconnected by user
+[  617.216442] phoneos sshd-session.pam[3050]: Disconnected from user user 10.0.2.2 port 53000
+[  623.302771] phoneos sshd-session.pam[3065]: Received disconnect from 10.0.2.2 port 55292:11: disconnected by user
+[  623.308725] phoneos sshd-session.pam[3065]: Disconnected from user user 10.0.2.2 port 55292
+[  629.408199] phoneos sshd-session.pam[3080]: Received disconnect from 10.0.2.2 port 45694:11: disconnected by user
+[  629.413488] phoneos sshd-session.pam[3080]: Disconnected from user user 10.0.2.2 port 45694
+[  635.498843] phoneos sshd-session.pam[3095]: Received disconnect from 10.0.2.2 port 45700:11: disconnected by user
+[  635.503775] phoneos sshd-session.pam[3095]: Disconnected from user user 10.0.2.2 port 45700
+[  641.596832] phoneos sshd-session.pam[3110]: Received disconnect from 10.0.2.2 port 53092:11: disconnected by user
+[  641.604286] phoneos sshd-session.pam[3110]: Disconnected from user user 10.0.2.2 port 53092
+[  647.637351] phoneos sshd-session.pam[3125]: Received disconnect from 10.0.2.2 port 53108:11: disconnected by user
+[  647.642906] phoneos sshd-session.pam[3125]: Disconnected from user user 10.0.2.2 port 53108
+[  653.705380] phoneos sshd-session.pam[3140]: Received disconnect from 10.0.2.2 port 42088:11: disconnected by user
+[  653.712035] phoneos sshd-session.pam[3140]: Disconnected from user user 10.0.2.2 port 42088
+[  659.760329] phoneos sshd-session.pam[3155]: Received disconnect from 10.0.2.2 port 45182:11: disconnected by user
+[  659.769670] phoneos sshd-session.pam[3155]: Disconnected from user user 10.0.2.2 port 45182
+[  691.380370] phoneos phoneos-shell[2428]: 2026-12-08T00:09:10.942097Z  INFO smithay::backend::libinput: New device "event3"
+[  693.346411] phoneos phoneos-shell[2428]: 2026-12-08T00:09:12.907964Z  INFO phoneos_shell::state: gesture g=Home
+[  693.876931] phoneos phoneos-shell[2428]: 2026-12-08T00:09:13.433727Z  INFO smithay::backend::libinput: Removed device "event3"
+[  693.934041] phoneos sshd-session.pam[3192]: Received disconnect from 10.0.2.2 port 52168:11: disconnected by user
+[  693.940763] phoneos sshd-session.pam[3192]: Disconnected from user user 10.0.2.2 port 52168
+[  703.726354] phoneos phoneos-shell[2471]:  err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+[  703.744427] phoneos phoneos-shell[2471]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  703.744427] phoneos phoneos-shell[2471]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  703.779699] phoneos phoneos-shell[2471]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  703.899822] phoneos phoneos-shell[2471]: warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+[  703.948524] phoneos phoneos-shell[2471]:  err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+[  704.722496] phoneos sshd-session.pam[3224]: Received disconnect from 10.0.2.2 port 40748:11: disconnected by user
+[  704.730404] phoneos sshd-session.pam[3224]: Disconnected from user user 10.0.2.2 port 40748
+[  705.363972] phoneos phoneos-shell[3244]: 2026-12-08T00:09:24.925804Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+[  705.439212] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.001076Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+[  705.454841] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.016897Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+[  705.456301] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.017287Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+[  705.518478] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.080516Z  INFO phoneos_shell::home: home screen apps count=28
+[  705.523359] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.085491Z  INFO phoneos_shell::udev: opening a seat session
+[  705.524222] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.086101Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+[  705.524222] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.086284Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+[  705.567941] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.129825Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+[  705.569439] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.130970Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+[  705.590611] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.152728Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+[  705.599808] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.161512Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+[  705.599808] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.161875Z  INFO smithay::backend::drm::device: DrmDevice initializing
+[  705.919709] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.481687Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+[  705.925293] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.487250Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+[  705.944521] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.506635Z  INFO smithay::backend::egl::display: EGL Initialized
+[  705.944521] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.506741Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+[  705.946336] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.506993Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+[  705.963574] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.525668Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}: smithay::backend::egl::context: EGL context created priority=None
+[  705.971534] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.533667Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+[  705.971534] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.533782Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+[  705.971534] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.533853Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+[  705.973447] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.533908Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+[  705.974016] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.533966Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473725607760}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+[  706.300580] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.862536Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+[  706.300580] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.862788Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+[  706.302409] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.864572Z  INFO phoneos_shell::udev: offering GPU buffers to apps formats=45
+[  706.303570] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.865670Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+[  706.305643] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.866951Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+[  706.384299] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.945966Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+[  706.384299] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.946194Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+[  706.384299] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.946645Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+[  706.420610] phoneos phoneos-shell[3244]: 2026-12-08T00:09:25.982610Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+[  706.625630] phoneos phoneos-shell[3244]: 2026-12-08T00:09:26.186886Z  INFO smithay::backend::libinput: Initializing a libinput backend
+[  706.652033] phoneos phoneos-shell[3244]: 2026-12-08T00:09:26.213828Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+[  706.660649] phoneos systemd[1807]: Created slice User Background Tasks Slice.
+[  706.687772] phoneos systemd[1807]: Starting Cleanup of User's Temporary Files and Directories...
+[  706.837513] phoneos systemd[1807]: Finished Cleanup of User's Temporary Files and Directories.
+[  707.151498] phoneos phoneos-shell[3244]: 2026-12-08T00:09:26.713285Z  WARN resvg::image: Images decoding was disabled by a build feature.
+[  707.478862] phoneos phoneos-shell[3244]: 2026-12-08T00:09:27.040097Z  INFO phoneos_shell::home: home screen drawn apps=28 icons=28
+[  707.627315] phoneos phoneos-shell[3244]: 2026-12-08T00:09:27.188979Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+[  707.952493] phoneos phoneos-shell[3256]: warn: wayland.c:1777: compositor does not implement the primary selection interface
+[  707.952493] phoneos phoneos-shell[3256]: warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+[  707.952493] phoneos phoneos-shell[3256]: warn: wayland.c:1786: compositor does not implement fractional scaling
+[  707.956895] phoneos phoneos-shell[3256]: warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+[  707.956895] phoneos phoneos-shell[3256]: warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+[  707.956895] phoneos phoneos-shell[3256]: warn: wayland.c:1799: text input interface not implemented by compositor; IME will be disabled
+[  707.980766] phoneos phoneos-shell[3256]: warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+[  708.098758] phoneos phoneos-shell[3244]: 2026-12-08T00:09:27.660801Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  736.018910] phoneos phoneos-shell[3244]: 2026-12-08T00:09:55.580284Z  INFO smithay::backend::libinput: New device "event0"
+[  736.018910] phoneos phoneos-shell[3244]: 2026-12-08T00:09:55.580804Z  INFO smithay::backend::libinput: New device "event1"
+[  736.018910] phoneos phoneos-shell[3244]: 2026-12-08T00:09:55.580891Z  INFO smithay::backend::libinput: New device "event2"
+[  736.185643] phoneos phoneos-shell[3244]: 2026-12-08T00:09:55.747578Z  INFO smithay::backend::libinput: New device "event3"
+[  738.145468] phoneos phoneos-shell[3244]: 2026-12-08T00:09:57.706885Z  INFO phoneos_shell::state: gesture g=Home
+[  738.689530] phoneos phoneos-shell[3244]: 2026-12-08T00:09:58.251039Z  INFO smithay::backend::libinput: Removed device "event3"
+[  738.730034] phoneos sshd-session.pam[3296]: Received disconnect from 10.0.2.2 port 44156:11: disconnected by user
+[  738.738627] phoneos sshd-session.pam[3296]: Disconnected from user user 10.0.2.2 port 44156
+[  749.922306] phoneos sshd-session.pam[3327]: Received disconnect from 10.0.2.2 port 41080:11: disconnected by user
+[  749.928194] phoneos sshd-session.pam[3327]: Disconnected from user user 10.0.2.2 port 41080
