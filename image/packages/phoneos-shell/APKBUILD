@@ -12,7 +12,7 @@ pkgdesc="phone-os screen manager (experiment, opt-in session)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
 license="MIT OR Apache-2.0"
-depends="foot phoneos-lockscreen"
+depends="foot" # the lock screen comes with postmarketos-ui-phoneos; the shell runs without it
 makedepends="
 	cargo
 	cargo-auditable
