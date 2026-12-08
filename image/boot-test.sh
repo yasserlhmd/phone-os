@@ -266,13 +266,19 @@ if command -v expect >/dev/null; then
 	done
 	sock=$(shell_log | grep "shell started" | tail -n 1 | sed -n 's/.*socket="\([^"]*\)".*/\1/p')
 	windows_before=$(shell_log | grep -c "app window opened" || true)
-	phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) WAYLAND_DISPLAY=${sock:-wayland-1} QT_QPA_PLATFORM=wayland PHONEOS_LANG=en \
-		nohup phoneos-lockscreen < /dev/null > /tmp/lockscreen.log 2>&1 &" || true
+	# Start it under the user's service manager (systemd-run), so it outlives
+	# this SSH login (logind ends a login's processes when it closes).
+	phone "export XDG_RUNTIME_DIR=/run/user/\$(id -u); systemd-run --user --collect --unit=phoneos-lock-test \
+		--setenv=WAYLAND_DISPLAY=${sock:-wayland-1} --setenv=QT_QPA_PLATFORM=wayland --setenv=PHONEOS_LANG=ar \
+		/usr/bin/phoneos-lockscreen" > "$OUT/lock-start.txt" 2>&1 || true
+	lock_opened=no
 	if check_window; then
+		lock_opened=yes
 		echo "PASS  lock screen opens on our screen"
 	else
 		echo "FAIL  lock screen opens on our screen"
-		phone "tail -n 20 /tmp/lockscreen.log" 2>&1 | sed 's/^/      /'
+		sed 's/^/      /' "$OUT/lock-start.txt"
+		phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) journalctl --user --no-pager -n 20 -u phoneos-lock-test" 2>&1 | sed 's/^/      /'
 		fail=1
 	fi
 	shot screen-lock
@@ -282,11 +288,13 @@ if command -v expect >/dev/null; then
 		if ! phone "pgrep -x phoneos-lockscr >/dev/null"; then unlocked=yes; break; fi
 		sleep 5
 	done
-	if [ "$unlocked" = yes ]; then
+	if [ "$lock_opened" = no ]; then
+		echo "SKIP  swipe up unlocks (the lock screen never opened)"
+	elif [ "$unlocked" = yes ]; then
 		echo "PASS  swipe up unlocks (the lock screen closes)"
 	else
 		echo "FAIL  swipe up unlocks (the lock screen closes)"
-		phone "tail -n 20 /tmp/lockscreen.log" 2>&1 | sed 's/^/      /'
+		phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) journalctl --user --no-pager -n 20 -u phoneos-lock-test" 2>&1 | sed 's/^/      /'
 		fail=1
 	fi
 	shell_log > "$OUT/our-shell-log.txt" || true
