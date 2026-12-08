@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 48026899400 (branch claude/phase4-qml-lockscreen), 2026-12-08 11:11 UTC.
+Latest run: 48047729020 (branch claude/phase4-qml-lockscreen), 2026-12-08 13:42 UTC.
 
 - gestures.gif
 
