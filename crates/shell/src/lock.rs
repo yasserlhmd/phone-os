@@ -28,6 +28,9 @@ impl<W: PartialEq + Clone> Lock<W> {
     pub fn start(&mut self, command: &str) {
         let mut cmd = Command::new(command);
         cmd.env("QT_QPA_PLATFORM", "wayland");
+        // Without this Qt draws its own title bar with minimise/maximise/close
+        // buttons on top of the lock screen (we offer no server-side decorations).
+        cmd.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1");
         match cmd.spawn() {
             Ok(child) => {
                 tracing::info!(pid = child.id(), command, "lock screen started");
