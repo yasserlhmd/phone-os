@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 47937707326 (branch claude/phase4-dmabuf), 2026-12-08 00:10 UTC.
+Latest run: 47951850620 (branch claude/phase4-dmabuf), 2026-12-08 01:36 UTC.
 
 - gestures.gif
 
