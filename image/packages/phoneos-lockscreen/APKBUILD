@@ -1,0 +1,55 @@
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
+#
+# The lock screen: our first screen drawn with QML (Qt Quick), with its logic
+# in Rust (CXX-Qt). Only a screen for now, not a security boundary.
+# image/build.sh builds this from the local checkout (pmbootstrap build --src).
+pkgname=phoneos-lockscreen
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="phone-os lock screen (QML)"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+depends="qt6-qtdeclarative qt6-qtwayland"
+makedepends="
+	cargo
+	cargo-auditable
+	qt6-qtbase-dev
+	qt6-qtdeclarative-dev
+	"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+# net: cargo fetch needs the network. !check: the unit tests run in CI on the
+# build machine; building them again here, under an emulated CPU, doubles a
+# long C++ and Rust build.
+options="net !check"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+_target="$srcdir/cargo-target"
+
+build() {
+	# cxx-qt-build finds Qt through qmake.
+	if [ -x /usr/lib/qt6/bin/qmake ]; then
+		export QMAKE=/usr/lib/qt6/bin/qmake
+	fi
+	cargo auditable build --frozen --release --target-dir "$_target" -p phoneos-lockscreen
+	mkdir -p "$srcdir"/bin
+	local dir
+	for dir in "$_target"/*/release "$_target"/release; do
+		if [ -f "$dir/phoneos-lockscreen" ]; then
+			cp "$dir/phoneos-lockscreen" "$srcdir"/bin/
+			break
+		fi
+	done
+	[ -f "$srcdir"/bin/phoneos-lockscreen ] || die "phoneos-lockscreen binary not found"
+}
+
+package() {
+	install -Dm755 "$srcdir"/bin/phoneos-lockscreen -t "$pkgdir"/usr/bin/
+}
+
+sha512sums="SKIP"

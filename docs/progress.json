@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-08T03:00:00Z",
+  "updated": "2026-12-08T09:30:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
   "current_phase": 4,
-  "headline": "Phase 4 under way without a phone: our own home screen opens apps on the virtual phone, in Arabic and English, with screenshots and a video from every test run.",
+  "headline": "Phase 4 under way without a phone: our home screen opens apps, and the first screen drawn with QML (the lock screen) is being tested on the virtual phone.",
   "next_steps": [
     "First QML screen drawn by our toolkit",
     "Lock screen",
@@ -198,7 +198,8 @@
         },
         {
           "text": "QML screens: home, launcher, lock screen, notifications, keyboard",
-          "status": "todo"
+          "status": "active",
+          "note": "First QML screen: lock screen (time, date, swipe up), Rust logic via CXX-Qt, Arabic and English"
         },
         {
           "text": "Roles run as swappable components with crash fallback",

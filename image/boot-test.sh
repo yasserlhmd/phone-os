@@ -143,6 +143,19 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	check "Phosh stopped when our screen manager took over" "for i in \$(seq 1 12); do pgrep -x phoc >/dev/null || exit 0; sleep 5; done; ps -o pid,args | grep -E 'phoc|phosh' | grep -v grep; exit 1"
+	# When Phosh's session ends, GNOME's session manager restarts the user's
+	# message bus (D-Bus) a few seconds later. An app started in that moment
+	# loses its bus and never opens a window, so wait for the restart first.
+	for i in $(seq 1 24); do
+		j=$(as_root "journalctl -b --no-pager -o cat" 2>/dev/null | tr -d '\r')
+		if printf '%s\n' "$j" | grep -q "Stopping GNOME Session Manager"; then
+			printf '%s\n' "$j" | grep -q "Stopped D-Bus User Message Bus" && { echo "user message bus restarted after Phosh's session ended"; break; }
+		elif [ "$i" -ge 12 ]; then
+			break # no GNOME session ended within a minute: nothing to wait for
+		fi
+		sleep 5
+	done
+	sleep 5
 	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -f /usr/bin/phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
 	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(systemctl show -p MainPID --value phoneos-shell@user.service); echo main pid \$p; cat /proc/\$p/comm; grep -E \"^(State|PPid)\" /proc/\$p/status; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; ps -o pid,ppid,stat,comm,args | grep -vE \"\\[|grep\"; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
 		> "$OUT/our-shell-journal.txt" 2>&1 || true
@@ -248,6 +261,55 @@ if command -v expect >/dev/null; then
 	sleep 30
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	shot screen-home-en
+
+	# The lock screen (our first QML screen). First a picture straight from
+	# Qt in each language (no display needed), then on our screen manager:
+	# it must open, and a swipe up must close it.
+	for lang in ar en; do
+		if phone "PHONEOS_LANG=$lang QT_QPA_PLATFORM=offscreen PHONEOS_LOCKSCREEN_SNAPSHOT=/tmp/lock-$lang.png timeout 120 phoneos-lockscreen" \
+			> "$OUT/lock-$lang.txt" 2>&1 \
+			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+				-o LogLevel=ERROR "user@localhost:/tmp/lock-$lang.png" "$OUT/lock-$lang.png"; then
+			echo "PASS  lock screen draws in $lang (QML)"
+		else
+			echo "FAIL  lock screen draws in $lang (QML)"
+			tail -n 10 "$OUT/lock-$lang.txt" | sed 's/^/      /'
+			fail=1
+		fi
+	done
+	sock=$(shell_log | grep "shell started" | tail -n 1 | sed -n 's/.*socket="\([^"]*\)".*/\1/p')
+	windows_before=$(shell_log | grep -c "app window opened" || true)
+	# Start it under the user's service manager (systemd-run), so it outlives
+	# this SSH login (logind ends a login's processes when it closes).
+	phone "export XDG_RUNTIME_DIR=/run/user/\$(id -u); systemd-run --user --collect --unit=phoneos-lock-test \
+		--setenv=WAYLAND_DISPLAY=${sock:-wayland-1} --setenv=QT_QPA_PLATFORM=wayland --setenv=PHONEOS_LANG=ar \
+		/usr/bin/phoneos-lockscreen" > "$OUT/lock-start.txt" 2>&1 || true
+	lock_opened=no
+	if check_window; then
+		lock_opened=yes
+		echo "PASS  lock screen opens on our screen"
+	else
+		echo "FAIL  lock screen opens on our screen"
+		sed 's/^/      /' "$OUT/lock-start.txt"
+		phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) journalctl --user --no-pager -n 20 -u phoneos-lock-test" 2>&1 | sed 's/^/      /'
+		fail=1
+	fi
+	shot screen-lock
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 8))" >/dev/null 2>&1 || true
+	unlocked=no
+	for _ in $(seq 1 12); do
+		if ! phone "pgrep -x phoneos-lockscr >/dev/null"; then unlocked=yes; break; fi
+		sleep 5
+	done
+	if [ "$lock_opened" = no ]; then
+		echo "SKIP  swipe up unlocks (the lock screen never opened)"
+	elif [ "$unlocked" = yes ]; then
+		echo "PASS  swipe up unlocks (the lock screen closes)"
+	else
+		echo "FAIL  swipe up unlocks (the lock screen closes)"
+		phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) journalctl --user --no-pager -n 20 -u phoneos-lock-test" 2>&1 | sed 's/^/      /'
+		fail=1
+	fi
 	shell_log > "$OUT/our-shell-log.txt" || true
 	# Everything the phone user's programs logged (apps started from the home
 	# screen write their errors here), for finding why an app shows nothing.
