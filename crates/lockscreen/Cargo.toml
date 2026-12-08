@@ -1,0 +1,28 @@
+[package]
+name = "phoneos-lockscreen"
+description = "The lock screen: our first screen drawn with QML (Qt Quick), with its logic in Rust (CXX-Qt)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
+jiff = "0.2"
+phoneos-locale = { path = "../locale" }
+
+[build-dependencies]
+cxx-qt-build = "0.10"
+
+# The Qt bridge is generated code that needs unsafe; everything else stays safe.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

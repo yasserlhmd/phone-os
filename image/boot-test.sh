@@ -248,6 +248,47 @@ if command -v expect >/dev/null; then
 	sleep 30
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	shot screen-home-en
+
+	# The lock screen (our first QML screen). First a picture straight from
+	# Qt in each language (no display needed), then on our screen manager:
+	# it must open, and a swipe up must close it.
+	for lang in ar en; do
+		if phone "PHONEOS_LANG=$lang QT_QPA_PLATFORM=offscreen PHONEOS_LOCKSCREEN_SNAPSHOT=/tmp/lock-$lang.png timeout 120 phoneos-lockscreen" \
+			> "$OUT/lock-$lang.txt" 2>&1 \
+			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+				-o LogLevel=ERROR "user@localhost:/tmp/lock-$lang.png" "$OUT/lock-$lang.png"; then
+			echo "PASS  lock screen draws in $lang (QML)"
+		else
+			echo "FAIL  lock screen draws in $lang (QML)"
+			tail -n 10 "$OUT/lock-$lang.txt" | sed 's/^/      /'
+			fail=1
+		fi
+	done
+	sock=$(shell_log | grep "shell started" | tail -n 1 | sed -n 's/.*socket="\([^"]*\)".*/\1/p')
+	windows_before=$(shell_log | grep -c "app window opened" || true)
+	phone "XDG_RUNTIME_DIR=/run/user/\$(id -u) WAYLAND_DISPLAY=${sock:-wayland-1} QT_QPA_PLATFORM=wayland PHONEOS_LANG=en \
+		nohup phoneos-lockscreen < /dev/null > /tmp/lockscreen.log 2>&1 &" || true
+	if check_window; then
+		echo "PASS  lock screen opens on our screen"
+	else
+		echo "FAIL  lock screen opens on our screen"
+		phone "tail -n 20 /tmp/lockscreen.log" 2>&1 | sed 's/^/      /'
+		fail=1
+	fi
+	shot screen-lock
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 8))" >/dev/null 2>&1 || true
+	unlocked=no
+	for _ in $(seq 1 12); do
+		if ! phone "pgrep -x phoneos-lockscr >/dev/null"; then unlocked=yes; break; fi
+		sleep 5
+	done
+	if [ "$unlocked" = yes ]; then
+		echo "PASS  swipe up unlocks (the lock screen closes)"
+	else
+		echo "FAIL  swipe up unlocks (the lock screen closes)"
+		phone "tail -n 20 /tmp/lockscreen.log" 2>&1 | sed 's/^/      /'
+		fail=1
+	fi
 	shell_log > "$OUT/our-shell-log.txt" || true
 	# Everything the phone user's programs logged (apps started from the home
 	# screen write their errors here), for finding why an app shows nothing.

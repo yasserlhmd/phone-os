@@ -5,7 +5,7 @@
 # Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -14,6 +14,7 @@ depends="
 	postmarketos-ui-phosh
 	phoneos-services
 	phoneos-shell
+	phoneos-lockscreen
 	font-noto-arabic
 	font-noto
 	"
