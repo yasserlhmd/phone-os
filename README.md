@@ -1,11 +1,17 @@
 # Boot-test screenshots
 
-Latest run: 47964334636 (branch claude/phase4-bidi), 2026-12-08 02:55 UTC.
+Latest run: 48026899400 (branch claude/phase4-qml-lockscreen), 2026-12-08 11:11 UTC.
 
 - gestures.gif
 
   ![gestures.gif](latest/gestures.gif)
 - [gestures.mp4](latest/gestures.mp4)
+- lock-ar.png
+
+  ![lock-ar.png](latest/lock-ar.png)
+- lock-en.png
+
+  ![lock-en.png](latest/lock-en.png)
 - [our-shell-log.txt](latest/our-shell-log.txt)
 - screen-app.png
 
@@ -16,6 +22,9 @@ Latest run: 47964334636 (branch claude/phase4-bidi), 2026-12-08 02:55 UTC.
 - screen-home.png
 
   ![screen-home.png](latest/screen-home.png)
+- screen-lock.png
+
+  ![screen-lock.png](latest/screen-lock.png)
 - screen-ours.png
 
   ![screen-ours.png](latest/screen-ours.png)
