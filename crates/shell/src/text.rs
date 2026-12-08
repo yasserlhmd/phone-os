@@ -101,46 +101,63 @@ impl Fonts {
     }
 }
 
-impl Fonts {
-    /// Draw a label with proper shaping (Arabic letters joined, right to
-    /// left order). Uses the first font that has every character; falls back
-    /// to `draw` when none does.
-    pub fn draw_shaped(&self, text: &str, px: f32, height: usize) -> Coverage {
-        let Some(font) = self.fonts.iter().find(|f| {
-            text.chars()
-                .filter(|c| !c.is_whitespace())
-                .all(|c| f.glyph_id(c).0 != 0)
-        }) else {
-            return self.draw(text, px, height);
-        };
-        let Ok(face) = harfrust::FontRef::from_index(font.as_slice(), 0) else {
-            return self.draw(text, px, height);
-        };
-        let data = harfrust::ShaperData::new(&face);
-        let shaper = data.shaper(&face).build();
-        let mut buf = harfrust::UnicodeBuffer::new();
-        buf.push_str(text);
-        buf.guess_segment_properties();
-        let shaped = shaper.shape(buf, &[]);
+/// One shaped glyph, in pixels: which font, glyph, offsets and advance.
+struct Placed {
+    font: usize,
+    glyph: ab_glyph::GlyphId,
+    x_off: f32,
+    y_off: f32,
+    advance: f32,
+}
 
-        let scale = em_scale(font, px);
-        let sf = font.as_scaled(scale);
-        let k = sf.h_scale_factor();
-        let (ascent, descent) = (sf.ascent(), sf.descent());
-        let total: f32 = shaped
-            .glyph_positions()
-            .iter()
-            .map(|p| p.x_advance as f32 * k)
-            .sum();
+impl Fonts {
+    /// Draw a label with proper shaping: Arabic letters joined, and mixed
+    /// Arabic and Latin text ("IBus تفضيلات") put in the right visual order
+    /// by the Unicode bidirectional algorithm. Each same-direction run uses
+    /// the first font that has all its characters; when no font has them,
+    /// falls back to `draw`.
+    pub fn draw_shaped(&self, text: &str, px: f32, height: usize) -> Coverage {
+        self.draw_label(text, px, height, None)
+    }
+
+    /// Like `draw_shaped`, with the paragraph direction given by the user's
+    /// language (`Some(true)` for Arabic) instead of guessed from the first
+    /// letter: in an Arabic interface "IBus تفضيلات" reads with IBus on the right.
+    pub fn draw_label(
+        &self,
+        text: &str,
+        px: f32,
+        height: usize,
+        base_rtl: Option<bool>,
+    ) -> Coverage {
+        let mut placed = Vec::new();
+        for (run, rtl) in visual_runs(text, base_rtl) {
+            match self.shape_run(run, rtl, px) {
+                Some(glyphs) => placed.extend(glyphs),
+                None => return self.draw(text, px, height),
+            }
+        }
+        if placed.is_empty() {
+            return self.draw(text, px, height);
+        }
+        // One baseline for the whole label, from the tallest font used.
+        let (mut ascent, mut descent) = (0.0f32, 0.0f32);
+        for p in &placed {
+            let sf = self.fonts[p.font].as_scaled(em_scale(&self.fonts[p.font], px));
+            ascent = ascent.max(sf.ascent());
+            descent = descent.min(sf.descent());
+        }
+        let total: f32 = placed.iter().map(|p| p.advance).sum();
         let w = total.ceil().max(0.0) as usize;
         let mut data = vec![0u8; w * height];
         let baseline = ((height as f32 - (ascent - descent)) / 2.0 + ascent).round();
         let mut x = 0.0f32;
-        for (info, pos) in shaped.glyph_infos().iter().zip(shaped.glyph_positions()) {
-            let gid = ab_glyph::GlyphId(info.glyph_id as u16);
-            let gx = x + pos.x_offset as f32 * k;
-            let gy = baseline - pos.y_offset as f32 * k;
-            let g = gid.with_scale_and_position(scale, point(gx, gy));
+        for p in &placed {
+            let font = &self.fonts[p.font];
+            let scale = em_scale(font, px);
+            let g = p
+                .glyph
+                .with_scale_and_position(scale, point(x + p.x_off, baseline - p.y_off));
             if let Some(outline) = font.outline_glyph(g) {
                 let b = outline.px_bounds();
                 outline.draw(|ox, oy, cov| {
@@ -153,10 +170,69 @@ impl Fonts {
                     }
                 });
             }
-            x += pos.x_advance as f32 * k;
+            x += p.advance;
         }
         Coverage { w, h: height, data }
     }
+
+    /// Shape one same-direction run; glyphs come back in visual (left to
+    /// right) order. None when no font has every character of the run.
+    fn shape_run(&self, run: &str, rtl: bool, px: f32) -> Option<Vec<Placed>> {
+        let index = self.fonts.iter().position(|f| {
+            run.chars()
+                .filter(|c| !c.is_whitespace())
+                .all(|c| f.glyph_id(c).0 != 0)
+        })?;
+        let font = &self.fonts[index];
+        let face = harfrust::FontRef::from_index(font.as_slice(), 0).ok()?;
+        let data = harfrust::ShaperData::new(&face);
+        let shaper = data.shaper(&face).build();
+        let mut buf = harfrust::UnicodeBuffer::new();
+        buf.push_str(run);
+        buf.guess_segment_properties();
+        buf.set_direction(if rtl {
+            harfrust::Direction::RightToLeft
+        } else {
+            harfrust::Direction::LeftToRight
+        });
+        let shaped = shaper.shape(buf, &[]);
+        let k = font.as_scaled(em_scale(font, px)).h_scale_factor();
+        Some(
+            shaped
+                .glyph_infos()
+                .iter()
+                .zip(shaped.glyph_positions())
+                .map(|(info, pos)| Placed {
+                    font: index,
+                    glyph: ab_glyph::GlyphId(info.glyph_id as u16),
+                    x_off: pos.x_offset as f32 * k,
+                    y_off: pos.y_offset as f32 * k,
+                    advance: pos.x_advance as f32 * k,
+                })
+                .collect(),
+        )
+    }
+}
+
+/// Split a one-line label into runs of one direction, in visual order
+/// (left to right on screen), with whether each run is right to left.
+fn visual_runs(text: &str, base_rtl: Option<bool>) -> Vec<(&str, bool)> {
+    let base = base_rtl.map(|rtl| {
+        if rtl {
+            unicode_bidi::Level::rtl()
+        } else {
+            unicode_bidi::Level::ltr()
+        }
+    });
+    let bidi = unicode_bidi::BidiInfo::new(text, base);
+    let Some(para) = bidi.paragraphs.first() else {
+        return Vec::new();
+    };
+    let (levels, runs) = bidi.visual_runs(para, para.range.clone());
+    runs.into_iter()
+        .filter(|r| !r.is_empty())
+        .map(|r| (&text[r.clone()], levels[r.start].is_rtl()))
+        .collect()
 }
 
 /// Noto Sans' line height (ascent + descent) per em.
@@ -233,6 +309,30 @@ mod tests {
         assert!(joined.w > 10 && joined.data.iter().any(|&v| v > 200));
         let latin = fonts.draw_shaped("Files", 18.0, 24);
         assert!(latin.w > 10);
+    }
+
+    #[test]
+    fn mixed_direction_runs_in_visual_order() {
+        // Latin first in an Arabic label: the paragraph is left to right
+        // (first strong letter), so "IBus" comes first and the Arabic run is
+        // marked right to left.
+        let runs = visual_runs("IBus تفضيلات", None);
+        assert_eq!(runs.len(), 2, "{runs:?}");
+        assert!(!runs[0].1 && runs[0].0.starts_with("IBus"));
+        assert!(runs[1].1 && runs[1].0.contains("تفضيلات"));
+        // Arabic first: right-to-left paragraph, so the Latin word is on the left.
+        let runs = visual_runs("تفضيلات IBus", None);
+        assert!(
+            runs.first().is_some_and(|r| !r.1 && r.0.contains("IBus")),
+            "{runs:?}"
+        );
+        assert!(visual_runs("", None).is_empty());
+        // Arabic interface: same label, IBus on the right (last on screen).
+        let runs = visual_runs("IBus تفضيلات", Some(true));
+        assert!(
+            runs.last().is_some_and(|r| !r.1 && r.0.contains("IBus")),
+            "{runs:?}"
+        );
     }
 
     #[test]

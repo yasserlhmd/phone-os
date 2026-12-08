@@ -108,7 +108,12 @@ impl Home {
                 ));
                 let label = to_buffer(
                     self.fonts
-                        .draw_shaped(&a.name, 14.0, launcher::LABEL_H as usize)
+                        .draw_label(
+                            &a.name,
+                            14.0,
+                            launcher::LABEL_H as usize,
+                            Some(self.lang.dir == phoneos_locale::Direction::Rtl),
+                        )
                         .crop_width((cell_w - 8).max(1) as usize),
                 );
                 let icon = a
