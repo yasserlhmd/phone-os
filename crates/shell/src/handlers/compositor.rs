@@ -60,3 +60,21 @@ impl ShmHandler for ShellState {
 
 delegate_compositor!(ShellState);
 delegate_shm!(ShellState);
+
+impl smithay::wayland::dmabuf::DmabufHandler for ShellState {
+    fn dmabuf_state(&mut self) -> &mut smithay::wayland::dmabuf::DmabufState {
+        &mut self.dmabuf_state
+    }
+
+    fn dmabuf_imported(
+        &mut self,
+        _global: &smithay::wayland::dmabuf::DmabufGlobal,
+        _dmabuf: smithay::backend::allocator::dmabuf::Dmabuf,
+        notifier: smithay::wayland::dmabuf::ImportNotifier,
+    ) {
+        // Only formats the renderer can draw are offered, so accept here; a
+        // buffer that still fails to import is skipped when drawing.
+        let _ = notifier.successful::<ShellState>();
+    }
+}
+smithay::delegate_dmabuf!(ShellState);

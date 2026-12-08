@@ -166,6 +166,47 @@ pub fn init_udev(
         .iter()
         .copied()
         .collect::<smithay::backend::allocator::format::FormatSet>();
+    // Offer apps GPU buffers (linux-dmabuf) in the formats we can draw, and
+    // tell them which graphics card to use. Without this GTK apps fall back
+    // to drawing in software, which is slow.
+    // Except on the virtual phone: its graphics card (virtio-gpu) is drawn by
+    // software on the host, and GTK's GPU drawing there took minutes to show
+    // a window where software drawing took 20 s. PHONEOS_GPU_BUFFERS=1/0
+    // overrides the choice.
+    let driver = smithay::reexports::drm::Device::get_driver(&drm)
+        .map(|d| d.name().to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let offer = match std::env::var("PHONEOS_GPU_BUFFERS").as_deref() {
+        Ok("1") => true,
+        Ok("0") => false,
+        _ => driver != "virtio_gpu",
+    };
+    let main_node = render_node.or_else(|| DrmNode::from_file(drm.device_fd()).ok());
+    let feedback = main_node.filter(|_| offer).map(|node| {
+        smithay::wayland::dmabuf::DmabufFeedbackBuilder::new(
+            node.dev_id(),
+            render_formats.iter().copied(),
+        )
+        .build()
+    });
+    match feedback {
+        Some(Ok(feedback)) => {
+            let global = data
+                .state
+                .dmabuf_state
+                .create_global_with_default_feedback::<ShellState>(&data.display_handle, &feedback);
+            data.state.dmabuf_global = Some(global);
+            tracing::info!(
+                formats = render_formats.iter().count(),
+                "offering GPU buffers to apps"
+            );
+        }
+        Some(Err(e)) => tracing::warn!("could not offer GPU buffers to apps: {e}"),
+        None if !offer => {
+            tracing::info!(%driver, "not offering GPU buffers to apps on this graphics card")
+        }
+        None => tracing::warn!("could not offer GPU buffers to apps: no device node"),
+    }
     let mut manager = DrmOutputManager::new(
         drm,
         allocator,

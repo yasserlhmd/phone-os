@@ -36,6 +36,10 @@ pub struct ShellState {
     pub compositor_state: CompositorState,
     pub xdg_shell_state: XdgShellState,
     pub shm_state: ShmState,
+    /// Lets apps hand us GPU buffers (linux-dmabuf). The global itself is
+    /// created by the real-screen backend, which knows the graphics card.
+    pub dmabuf_state: smithay::wayland::dmabuf::DmabufState,
+    pub dmabuf_global: Option<smithay::wayland::dmabuf::DmabufGlobal>,
     pub output_manager_state: OutputManagerState,
     pub seat_state: SeatState<ShellState>,
     pub data_device_state: DataDeviceState,
@@ -108,6 +112,8 @@ impl ShellState {
             compositor_state,
             xdg_shell_state,
             shm_state,
+            dmabuf_state: smithay::wayland::dmabuf::DmabufState::new(),
+            dmabuf_global: None,
             output_manager_state,
             seat_state,
             data_device_state,
