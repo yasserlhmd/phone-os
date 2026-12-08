@@ -143,6 +143,19 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	check "Phosh stopped when our screen manager took over" "for i in \$(seq 1 12); do pgrep -x phoc >/dev/null || exit 0; sleep 5; done; ps -o pid,args | grep -E 'phoc|phosh' | grep -v grep; exit 1"
+	# When Phosh's session ends, GNOME's session manager restarts the user's
+	# message bus (D-Bus) a few seconds later. An app started in that moment
+	# loses its bus and never opens a window, so wait for the restart first.
+	for i in $(seq 1 24); do
+		j=$(as_root "journalctl -b --no-pager -o cat" 2>/dev/null | tr -d '\r')
+		if printf '%s\n' "$j" | grep -q "Stopping GNOME Session Manager"; then
+			printf '%s\n' "$j" | grep -q "Stopped D-Bus User Message Bus" && { echo "user message bus restarted after Phosh's session ended"; break; }
+		elif [ "$i" -ge 12 ]; then
+			break # no GNOME session ended within a minute: nothing to wait for
+		fi
+		sleep 5
+	done
+	sleep 5
 	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -f /usr/bin/phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
 	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(systemctl show -p MainPID --value phoneos-shell@user.service); echo main pid \$p; cat /proc/\$p/comm; grep -E \"^(State|PPid)\" /proc/\$p/status; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; ps -o pid,ppid,stat,comm,args | grep -vE \"\\[|grep\"; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
 		> "$OUT/our-shell-journal.txt" 2>&1 || true
