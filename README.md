@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 48107476792 (branch claude/phase4-shell-lock), 2026-12-08 18:02 UTC.
+Latest run: 48126211680 (branch claude/phase4-lock-no-titlebar), 2026-12-08 20:45 UTC.
 
 - gestures.gif
 
