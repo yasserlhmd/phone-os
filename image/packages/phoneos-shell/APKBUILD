@@ -7,7 +7,7 @@
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-shell
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="phone-os screen manager (experiment, opt-in session)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
