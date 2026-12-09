@@ -253,14 +253,48 @@ impl ShellState {
     }
 
     /// Keep the lock screen above every app and give it the keyboard.
+    /// While locked with no lock screen window (it is starting again after
+    /// a crash), take the apps off screen so nothing private shows.
     pub fn raise_lock(&mut self) {
+        if !self.lock.is_locked() {
+            return;
+        }
         let Some(lock) = self.lock.window().cloned() else {
+            let shown: Vec<Window> = self.space.elements().cloned().collect();
+            for w in shown {
+                self.space.unmap_elem(&w);
+            }
+            if let Some(k) = self.seat.get_keyboard() {
+                let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+                k.set_focus(self, Option::<WlSurface>::None, serial);
+            }
             return;
         };
         self.space.raise_element(&lock, true);
         if let (Some(k), Some(t)) = (self.seat.get_keyboard(), lock.toplevel()) {
             let serial = smithay::utils::SERIAL_COUNTER.next_serial();
             k.set_focus(self, Some(t.wl_surface().clone()), serial);
+        }
+    }
+
+    /// Act on what the lock noticed (see [`crate::lock::Lock::poll`]).
+    pub fn check_lock(&mut self) {
+        let lock_window = self.lock.window().cloned();
+        match self.lock.poll() {
+            crate::lock::Event::Unlocked => {
+                tracing::info!("unlocked");
+                if let Some(w) = lock_window {
+                    self.space.unmap_elem(&w);
+                }
+                // Back to whatever was on screen before (an app, or home).
+                let sw = crate::apps::Switch {
+                    hide: None,
+                    show: self.apps.current().cloned(),
+                };
+                self.apply_switch(sw);
+            }
+            crate::lock::Event::Restarted => self.raise_lock(),
+            crate::lock::Event::None => {}
         }
     }
 

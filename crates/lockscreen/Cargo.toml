@@ -13,6 +13,8 @@ cxx = "1"
 cxx-qt = "0.10"
 cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
 jiff = "0.2"
+libc = "0.2"
+pam-sys = "0.5"
 phoneos-locale = { path = "../locale" }
 
 [build-dependencies]

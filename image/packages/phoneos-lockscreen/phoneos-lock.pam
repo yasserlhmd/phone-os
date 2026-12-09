@@ -1,0 +1,6 @@
+# PAM rules for the phone-os lock screen: the PIN is the user's password,
+# checked by pam_unix (through its setuid helper, so the lock screen needs
+# no extra rights). Kept minimal on purpose: the "login" stack hung in
+# gnome-keyring's module on this image.
+auth     required pam_unix.so
+account  required pam_unix.so

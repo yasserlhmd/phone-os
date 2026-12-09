@@ -80,16 +80,11 @@ impl XdgShellHandler for ShellState {
             .cloned();
         if let Some(w) = lock {
             self.space.unmap_elem(&w);
-            if self.lock.window_closed(&w) {
-                tracing::info!("unlocked");
-            }
-            // Back to whatever was on screen before (an app, or home).
-            let current = self.apps.current().cloned();
-            let sw = crate::apps::Switch {
-                hide: None,
-                show: current,
-            };
-            self.apply_switch(sw);
+            self.lock.window_closed(&w);
+            // Unlocked only if the lock screen then exits with success;
+            // until then nothing else may show.
+            self.raise_lock();
+            self.check_lock();
             return;
         }
         let closed = self.apps.find(|w| w.toplevel() == Some(&surface)).cloned();

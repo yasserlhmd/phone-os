@@ -41,13 +41,69 @@ Window {
         })
     }
 
-    // Everything moves up with the finger; let go past a third of the
-    // height to unlock, otherwise it slides back.
+    // The PIN typed so far (never shown, only counted as dots).
+    property string pin: ""
+    property bool padShown: clock.start_on_pad
+
+    function submit() {
+        if (pin.length === 0)
+            return;
+        if (clock.check_pin(pin)) {
+            console.log("phoneos-lockscreen: unlocked");
+            Qt.quit();
+            return;
+        }
+        pin = "";
+        shake.restart();
+    }
+    function press(d) {
+        if (pin.length < 32)
+            pin += d;
+        idle.restart();
+    }
+
+    // Keyboard: digits, Backspace, Enter (also how the tests type).
+    Item {
+        id: keys
+        anchors.fill: parent
+        focus: true
+        Keys.onPressed: function (event) {
+            if (event.text.length === 1 && "0123456789٠١٢٣٤٥٦٧٨٩".indexOf(event.text) >= 0) {
+                root.padShown = true;
+                root.press(event.text);
+            } else if (event.key === Qt.Key_Backspace) {
+                root.pin = root.pin.slice(0, -1);
+            } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                root.submit();
+            } else if (event.key === Qt.Key_Escape) {
+                root.pin = "";
+                root.padShown = false;
+            } else {
+                return;
+            }
+            event.accepted = true;
+        }
+    }
+
+    // Back to the clock after 30 s without a key.
+    Timer {
+        id: idle
+        interval: 30000
+        running: root.padShown && clock.snapshot === ""
+        onTriggered: {
+            root.pin = "";
+            root.padShown = false;
+        }
+    }
+
+    // The clock face: moves up with the finger; let go past a third of the
+    // height to show the PIN pad, otherwise it slides back.
     Item {
         id: face
         width: root.width
         height: root.height
-        y: Math.min(0, drag.translation)
+        visible: !root.padShown
+        y: Math.min(0, drag)
         opacity: 1 + y / (root.height * 0.6)
         property real drag: 0
 
@@ -85,6 +141,7 @@ Window {
 
     DragHandler {
         id: swipe
+        enabled: !root.padShown
         target: null
         yAxis.enabled: true
         xAxis.enabled: false
@@ -93,10 +150,102 @@ Window {
             if (active)
                 return;
             if (face.drag < -root.height / 3) {
-                console.log("phoneos-lockscreen: unlocked");
-                Qt.quit();
-            } else {
-                face.drag = 0;
+                console.log("phoneos-lockscreen: PIN pad");
+                root.padShown = true;
+                idle.restart();
+            }
+            face.drag = 0;
+        }
+    }
+
+    // The PIN pad.
+    Item {
+        id: pad
+        anchors.fill: parent
+        visible: root.padShown
+        property real key: Math.min(root.width / 5, root.height / 8)
+
+        Column {
+            anchors.centerIn: parent
+            spacing: pad.key * 0.2
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: clock.prompt
+                color: "white"
+                font.pixelSize: Math.round(pad.key * 0.32)
+            }
+            // One dot per digit typed.
+            Item {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: pad.key * 3
+                height: pad.key * 0.25
+                Row {
+                    id: dots
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: (parent.width - width) / 2
+                    spacing: pad.key * 0.15
+                    transform: Translate { id: shift }
+                    Repeater {
+                        model: root.pin.length
+                        Rectangle {
+                            width: pad.key * 0.18
+                            height: width
+                            radius: width / 2
+                            color: "white"
+                        }
+                    }
+                }
+                SequentialAnimation {
+                    id: shake
+                    loops: 2
+                    NumberAnimation { target: shift; property: "x"; to: 12; duration: 50 }
+                    NumberAnimation { target: shift; property: "x"; to: -12; duration: 100 }
+                    NumberAnimation { target: shift; property: "x"; to: 0; duration: 50 }
+                }
+            }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                height: pad.key * 0.35
+                text: clock.message
+                color: "#ff8a80"
+                font.pixelSize: Math.round(pad.key * 0.24)
+            }
+
+            // Phone keypads keep 1 2 3 left to right in every language.
+            Grid {
+                anchors.horizontalCenter: parent.horizontalCenter
+                columns: 3
+                spacing: pad.key * 0.25
+                LayoutMirroring.enabled: false
+                LayoutMirroring.childrenInherit: true
+
+                Repeater {
+                    model: [1, 2, 3, 4, 5, 6, 7, 8, 9, -1, 0, -2]
+                    Rectangle {
+                        width: pad.key * 1.1
+                        height: pad.key * 0.8
+                        radius: height / 2
+                        color: tap.pressed ? "#3a4652" : "#222a32"
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData >= 0 ? clock.digit(modelData) : (modelData === -1 ? "\u232B" : "\u2713")
+                            color: "white"
+                            font.pixelSize: Math.round(pad.key * 0.38)
+                        }
+                        TapHandler {
+                            id: tap
+                            onTapped: {
+                                if (modelData >= 0)
+                                    root.press(String(modelData));
+                                else if (modelData === -1)
+                                    root.pin = root.pin.slice(0, -1);
+                                else
+                                    root.submit();
+                            }
+                        }
+                    }
+                }
             }
         }
     }

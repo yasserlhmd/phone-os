@@ -8,6 +8,7 @@ so it runs on the phone image as is.
 Usage:
   fake-touch.py WIDTH HEIGHT tap X Y
   fake-touch.py WIDTH HEIGHT swipe X1 Y1 X2 Y2
+  fake-touch.py WIDTH HEIGHT type DIGITS     (a fake keyboard types the digits, then Enter)
 Coordinates are screen pixels; WIDTH and HEIGHT are the screen size.
 """
 
@@ -107,7 +108,52 @@ class Touchscreen:
         os.close(self.fd)
 
 
+# Key codes for 1..9, 0 and Enter (linux/input-event-codes.h).
+KEY_CODES = {str(d): 1 + d for d in range(1, 10)} | {"0": 11}
+KEY_ENTER = 28
+
+
+class Keyboard:
+    def __init__(self):
+        self.fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
+        fcntl.ioctl(self.fd, UI_SET_EVBIT, EV_KEY)
+        for code in list(KEY_CODES.values()) + [KEY_ENTER]:
+            fcntl.ioctl(self.fd, UI_SET_KEYBIT, code)
+        setup = struct.pack("HHHH80sI", BUS_VIRTUAL, 0x1209, 0x0002, 1, b"phone-os fake keyboard", 0)
+        fcntl.ioctl(self.fd, UI_DEV_SETUP, setup)
+        fcntl.ioctl(self.fd, UI_DEV_CREATE)
+        time.sleep(2)
+
+    def key(self, code):
+        for value in (1, 0):
+            now = time.time()
+            sec = int(now)
+            usec = int((now - sec) * 1_000_000)
+            os.write(self.fd, struct.pack("llHHi", sec, usec, EV_KEY, code, value))
+            os.write(self.fd, struct.pack("llHHi", sec, usec, EV_SYN, SYN_REPORT, 0))
+            time.sleep(0.05)
+
+    def close(self):
+        time.sleep(0.5)
+        fcntl.ioctl(self.fd, UI_DEV_DESTROY)
+        os.close(self.fd)
+
+
+def type_digits(text):
+    kb = Keyboard()
+    try:
+        for ch in text:
+            kb.key(KEY_CODES[ch])
+        kb.key(KEY_ENTER)
+    finally:
+        kb.close()
+    print("done: typed", len(text), "digits and Enter")
+    return 0
+
+
 def main(argv):
+    if len(argv) == 5 and argv[3] == "type" and argv[4].isdigit():
+        return type_digits(argv[4])
     if len(argv) < 5:
         print(__doc__, file=sys.stderr)
         return 2

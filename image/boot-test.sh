@@ -196,16 +196,25 @@ if command -v expect >/dev/null; then
 		sleep 4 # let the recording start before the finger moves
 	fi
 	# The phone starts locked: our screen manager shows the lock screen (QML)
-	# on top. A swipe up in the middle of the screen must unlock it.
-	unlock_phone() { # name for the screenshot
-		before=$(shell_log | grep -c "xdg_shell: unlocked" || true)
-		shown_before=${2:-0}
-		shown=no
-		for _ in $(seq 1 36); do
-			if [ "$(shell_log | grep -c "lock screen showing" || true)" -gt "$shown_before" ]; then shown=yes; break; fi
-			sleep 5
+	# on top. A swipe up shows the PIN pad; only the right PIN (the user's
+	# password) unlocks. Killing the lock screen must not unlock.
+	unlocks() { shell_log | grep -c "state: unlocked" || true; }
+	showings() { shell_log | grep -c "lock screen showing" || true; }
+	wait_for() { # seconds, then a command that must succeed
+		t=$1
+		shift
+		for _ in $(seq 1 "$t"); do
+			"$@" && return 0
+			sleep 1
 		done
-		if [ "$shown" = yes ]; then
+		return 1
+	}
+	wrongs() { shell_log | grep -c "wrong PIN" || true; }
+	# shellcheck disable=SC2329 # called through wait_for
+	more_than() { [ "$($1)" -gt "$2" ]; }
+	unlock_phone() { # name for screenshots, lock screen showings before, "full" for the hard checks
+		before=$(unlocks)
+		if wait_for 180 more_than showings "${2:-0}"; then
 			echo "PASS  the phone starts locked (lock screen on top)"
 		else
 			echo "FAIL  the phone starts locked (lock screen on top)"
@@ -214,20 +223,48 @@ if command -v expect >/dev/null; then
 			return
 		fi
 		shot "$1"
-		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 8))" >/dev/null 2>&1 || true
-		for _ in $(seq 1 12); do
-			if [ "$(shell_log | grep -c "xdg_shell: unlocked" || true)" -gt "$before" ]; then
-				echo "PASS  swipe up unlocks"
-				return
+		if [ "${3:-}" = full ]; then
+			# The lock screen dies (as in a crash): still locked, and it comes back.
+			shown=$(showings)
+			lock_pid=$(shell_log | grep "lock screen started" | tail -n 1 | sed -n 's/.*pid=\([0-9]*\).*/\1/p')
+			echo "killing the lock screen (pid ${lock_pid:-unknown})"
+			[ -n "$lock_pid" ] && as_root "kill -KILL $lock_pid" >/dev/null 2>&1 || true
+			if wait_for 90 more_than showings "$shown" && [ "$(unlocks)" -eq "$before" ]; then
+				echo "PASS  killing the lock screen keeps the phone locked (it comes back)"
+			else
+				echo "FAIL  killing the lock screen keeps the phone locked (it comes back)"
+				shell_log | grep -iE "lock" | tail -n 6 | sed 's/^/      /'
+				fail=1
 			fi
-			sleep 5
-		done
-		echo "FAIL  swipe up unlocks"
-		shell_log | grep -iE "lock" | tail -n 5 | sed 's/^/      /'
-		fail=1
+		fi
+		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 8))" >/dev/null 2>&1 || true
+		sleep 3
+		shot "$1-pin"
+		if [ "${3:-}" = full ]; then
+			wrong=$(wrongs)
+			as_root "python3 /tmp/fake-touch.py $w $h type 0000" > "$OUT/type-wrong.txt" 2>&1 || true
+			if wait_for 30 more_than wrongs "$wrong" && sleep 5 && [ "$(unlocks)" -eq "$before" ]; then
+				echo "PASS  a wrong PIN keeps the phone locked"
+			else
+				echo "FAIL  a wrong PIN keeps the phone locked"
+				sed 's/^/      /' "$OUT/type-wrong.txt"
+				shell_log | grep -iE "lock|PIN" | tail -n 6 | sed 's/^/      /'
+				fail=1
+			fi
+			shot "$1-wrong"
+		fi
+		as_root "python3 /tmp/fake-touch.py $w $h type $PASSWORD" > "$OUT/type-right.txt" 2>&1 || true
+		if wait_for 60 more_than unlocks "$before"; then
+			echo "PASS  the right PIN unlocks"
+		else
+			echo "FAIL  the right PIN unlocks"
+			sed 's/^/      /' "$OUT/type-right.txt"
+			shell_log | grep -iE "lock|PIN" | tail -n 6 | sed 's/^/      /'
+			fail=1
+		fi
 	}
 	as_root "modprobe uinput 2>/dev/null" >/dev/null 2>&1 || true
-	unlock_phone screen-lock
+	unlock_phone screen-lock 0 full
 	as_root "modprobe uinput 2>/dev/null; python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" \
 		> "$OUT/touch-swipe.txt" 2>&1 || true
 	sleep 3
@@ -300,16 +337,20 @@ if command -v expect >/dev/null; then
 	# The lock screen (our first QML screen): a picture straight from Qt in
 	# each language (no display needed). On the screen it was checked above.
 	for lang in ar en; do
-		if phone "PHONEOS_LANG=$lang QT_QPA_PLATFORM=offscreen PHONEOS_LOCKSCREEN_SNAPSHOT=/tmp/lock-$lang.png timeout 120 phoneos-lockscreen" \
-			> "$OUT/lock-$lang.txt" 2>&1 \
-			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-				-o LogLevel=ERROR "user@localhost:/tmp/lock-$lang.png" "$OUT/lock-$lang.png"; then
-			echo "PASS  lock screen draws in $lang (QML)"
-		else
-			echo "FAIL  lock screen draws in $lang (QML)"
-			tail -n 10 "$OUT/lock-$lang.txt" | sed 's/^/      /'
-			fail=1
-		fi
+		for show in clock pin; do
+			name=lock-$lang
+			[ "$show" = pin ] && name=lock-pin-$lang
+			if phone "PHONEOS_LANG=$lang PHONEOS_LOCKSCREEN_SHOW=$show QT_QPA_PLATFORM=offscreen PHONEOS_LOCKSCREEN_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-lockscreen" \
+				> "$OUT/$name.txt" 2>&1 \
+				&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+					-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png"; then
+				echo "PASS  lock screen draws in $lang (QML, $show)"
+			else
+				echo "FAIL  lock screen draws in $lang (QML, $show)"
+				tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
+				fail=1
+			fi
+		done
 	done
 	shell_log > "$OUT/our-shell-log.txt" || true
 	# Everything the phone user's programs logged (apps started from the home
