@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 48126211680 (branch claude/phase4-lock-no-titlebar), 2026-12-08 20:45 UTC.
+Latest run: 48161032652 (branch claude/phase4-pin-lock), 2026-12-09 01:46 UTC.
 
 - gestures.gif
 
@@ -12,6 +12,12 @@ Latest run: 48126211680 (branch claude/phase4-lock-no-titlebar), 2026-12-08 20:4
 - lock-en.png
 
   ![lock-en.png](latest/lock-en.png)
+- lock-pin-ar.png
+
+  ![lock-pin-ar.png](latest/lock-pin-ar.png)
+- lock-pin-en.png
+
+  ![lock-pin-en.png](latest/lock-pin-en.png)
 - [our-shell-log.txt](latest/our-shell-log.txt)
 - screen-app.png
 
@@ -22,9 +28,18 @@ Latest run: 48126211680 (branch claude/phase4-lock-no-titlebar), 2026-12-08 20:4
 - screen-home.png
 
   ![screen-home.png](latest/screen-home.png)
+- screen-lock-en-pin.png
+
+  ![screen-lock-en-pin.png](latest/screen-lock-en-pin.png)
 - screen-lock-en.png
 
   ![screen-lock-en.png](latest/screen-lock-en.png)
+- screen-lock-pin.png
+
+  ![screen-lock-pin.png](latest/screen-lock-pin.png)
+- screen-lock-wrong.png
+
+  ![screen-lock-wrong.png](latest/screen-lock-wrong.png)
 - screen-lock.png
 
   ![screen-lock.png](latest/screen-lock.png)
