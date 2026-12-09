@@ -1,0 +1,400 @@
+[  475.938940] phoneos systemd[1828]: Started Multimedia Messaging Service Daemon.
+[  476.224583] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  476.239945] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  476.249778] phoneos systemd[1828]: mobi.phosh.OSK.service: Consumed 7.659s CPU time, 14.7M memory peak.
+[  476.318962] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 1.
+[  476.365422] phoneos systemd[1828]: Started Stevia, a user friendly on screen keyboard.
+[  476.426679] phoneos systemd[1828]: Started D-Bus User Message Bus.
+[  476.516508] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating systemd to hand-off: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.0' (uid=10000 pid=2494 comm="phoneos-lockscreen")
+[  476.518228] phoneos mmsdtng[2543]: MMSD-TNG version 2.6.4, git version: 2.6.4
+[  476.632660] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.freedesktop.systemd1'
+[  476.710293] phoneos systemd[1828]: Starting Portal service...
+[  477.044472] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating service name='org.sigxcpu.Feedback' requested by ':1.3' (uid=10000 pid=2549 comm="/usr/bin/phosh-osk-stevia --allow-replacement")
+[  477.163798] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.PermissionStore' unit='xdg-permission-store.service' requested by ':1.4' (uid=10000 pid=2555 comm="/usr/libexec/xdg-desktop-portal")
+[  477.232011] phoneos systemd[1828]: Starting sandboxed app permission store...
+[  477.347376] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.5' (uid=10000 pid=2564 comm="/usr/libexec/feedbackd")
+[  477.360912] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.sigxcpu.Feedback'
+[  477.443526] phoneos systemd[1828]: Starting User preferences database...
+[  477.491013] phoneos phosh-osk-stevia[2549]: cannot open display: :0
+[  477.608351] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  477.643736] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  477.689458] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+[  477.722970] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 2.
+[  477.733755] phoneos systemd[1828]: Started sandboxed app permission store.
+[  477.834073] phoneos systemd[1828]: Started Stevia, a user friendly on screen keyboard.
+[  478.041994] phoneos systemd[1828]: Started GNOME Keyring daemon.
+[  478.065805] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Documents' unit='xdg-document-portal.service' requested by ':1.4' (uid=10000 pid=2555 comm="/usr/libexec/xdg-desktop-portal")
+[  478.081714] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+[  478.120441] phoneos systemd[1828]: Started User preferences database.
+[  478.169854] phoneos systemd[1828]: Starting flatpak document portal service...
+[  478.200557] phoneos gnome-keyring-daemon[2590]: gnome-keyring-daemon: no process capabilities, insecure memory might get used
+[  478.289690] phoneos gnome-keyring-daemon[2590]: GNOME_KEYRING_CONTROL=/run/user/10000/keyring
+[  478.518968] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+[  478.526594] phoneos systemd[1828]: Started flatpak document portal service.
+[  478.732889] phoneos phosh-osk-stevia[2585]: cannot open display: :0
+[  478.820886] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  478.828857] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  478.926339] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-portal-gtk.service' requested by ':1.4' (uid=10000 pid=2555 comm="/usr/libexec/xdg-desktop-portal")
+[  478.974685] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 3.
+[  479.020566] phoneos systemd[1828]: Started Stevia, a user friendly on screen keyboard.
+[  479.063592] phoneos systemd[1828]: Starting Portal service (GTK/GNOME implementation)...
+[  479.314457] phoneos sshd-session.pam[2603]: Received disconnect from 10.0.2.2 port 59394:11: disconnected by user
+[  479.323332] phoneos sshd-session.pam[2603]: Disconnected from user user 10.0.2.2 port 59394
+[  479.617318] phoneos phoneos-shell[2494]: libEGL warning: failed to get driver name for fd -1
+[  479.663785] phoneos phoneos-shell[2494]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  479.668688] phoneos phoneos-shell[2494]: libEGL warning: failed to get driver name for fd -1
+[  479.671396] phoneos xdg-desktop-portal-gtk[2615]: cannot open display: :0
+[  479.694963] phoneos systemd[1828]: xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+[  479.721380] phoneos systemd[1828]: xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+[  479.739914] phoneos systemd[1828]: Failed to start Portal service (GTK/GNOME implementation).
+[  479.842565] phoneos phoneos-shell[2494]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  479.845604] phoneos phoneos-shell[2494]: libEGL warning: egl: failed to create dri2 screen
+[  479.870014] phoneos phosh-osk-stevia[2614]: cannot open display: :0
+[  479.905733] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  479.919711] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  480.195885] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 4.
+[  480.229387] phoneos systemd[1828]: Started Stevia, a user friendly on screen keyboard.
+[  480.671648] phoneos phosh-osk-stevia[2624]: cannot open display: :0
+[  480.718260] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  480.731971] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  480.893385] phoneos phoneos-shell[2431]: 2026-12-09T04:13:55.397231Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  480.904355] phoneos phoneos-shell[2431]: 2026-12-09T04:13:55.406112Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+[  480.945457] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 5.
+[  480.982077] phoneos systemd[1828]: Started Stevia, a user friendly on screen keyboard.
+[  481.455820] phoneos phosh-osk-stevia[2631]: cannot open display: :0
+[  481.508093] phoneos systemd[1828]: mobi.phosh.OSK.service: Main process exited, code=exited, status=1/FAILURE
+[  481.517461] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  481.695059] phoneos systemd[1828]: mobi.phosh.OSK.service: Scheduled restart job, restart counter is at 6.
+[  481.697508] phoneos systemd[1828]: mobi.phosh.OSK.service: Start request repeated too quickly.
+[  481.697903] phoneos systemd[1828]: mobi.phosh.OSK.service: Failed with result 'exit-code'.
+[  481.704980] phoneos systemd[1828]: Failed to start Stevia, a user friendly on screen keyboard.
+[  485.731976] phoneos sshd-session.pam[2657]: Received disconnect from 10.0.2.2 port 59394:11: disconnected by user
+[  485.740840] phoneos sshd-session.pam[2657]: Disconnected from user user 10.0.2.2 port 59394
+[  489.169752] phoneos sshd-session.pam[2669]: Received disconnect from 10.0.2.2 port 59406:11: disconnected by user
+[  489.191795] phoneos sshd-session.pam[2669]: Disconnected from user user 10.0.2.2 port 59406
+[  504.085854] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.phosh' unit='xdg-desktop-portal-phosh.service' requested by ':1.4' (uid=10000 pid=2555 comm="/usr/libexec/xdg-desktop-portal")
+[  504.128030] phoneos systemd[1828]: Starting Portal service (Phosh implementation)...
+[  505.336301] phoneos xdg-desktop-portal-phosh[2715]: Failed to init GUI bits: Failed to initialize GTK
+[  505.344655] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Main process exited, code=exited, status=1/FAILURE
+[  505.350666] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Failed with result 'exit-code'.
+[  505.357174] phoneos systemd[1828]: Failed to start Portal service (Phosh implementation).
+[  505.357553] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Consumed 1.327s CPU time, 34.4M memory peak.
+[  510.363932] phoneos sshd-session.pam[2729]: Received disconnect from 10.0.2.2 port 59136:11: disconnected by user
+[  510.370010] phoneos sshd-session.pam[2729]: Disconnected from user user 10.0.2.2 port 59136
+[  511.415607] phoneos sshd-session.pam[2740]: Received disconnect from 10.0.2.2 port 59148:11: disconnected by user
+[  511.422014] phoneos sshd-session.pam[2740]: Disconnected from user user 10.0.2.2 port 59148
+[  516.551933] phoneos sshd-session.pam[2756]: Received disconnect from 10.0.2.2 port 59150:11: disconnected by user
+[  516.565681] phoneos sshd-session.pam[2756]: Disconnected from user user 10.0.2.2 port 59150
+[  517.746699] phoneos sshd-session.pam[2766]: Received disconnect from 10.0.2.2 port 59160:11: disconnected by user
+[  517.757008] phoneos sshd-session.pam[2766]: Disconnected from user user 10.0.2.2 port 59160
+[  518.925691] phoneos sshd-session.pam[2776]: Received disconnect from 10.0.2.2 port 59168:11: disconnected by user
+[  518.931804] phoneos sshd-session.pam[2776]: Disconnected from user user 10.0.2.2 port 59168
+[  529.111223] phoneos /usr/libexec/xdg-desktop-portal[2555]: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.phosh: Timeout was reached
+[  530.228472] phoneos sshd-session.pam[2796]: Received disconnect from 10.0.2.2 port 60308:11: disconnected by user
+[  530.241350] phoneos sshd-session.pam[2796]: Disconnected from user user 10.0.2.2 port 60308
+[  531.395405] phoneos sshd-session.pam[2806]: Received disconnect from 10.0.2.2 port 60322:11: disconnected by user
+[  531.402585] phoneos sshd-session.pam[2806]: Disconnected from user user 10.0.2.2 port 60322
+[  532.543332] phoneos sshd-session.pam[2816]: Received disconnect from 10.0.2.2 port 60330:11: disconnected by user
+[  532.552644] phoneos sshd-session.pam[2816]: Disconnected from user user 10.0.2.2 port 60330
+[  532.667138] phoneos phoneos-shell[2431]: 2026-12-09T04:14:47.163730Z  WARN phoneos_shell::lock: lock screen ended without unlocking; staying locked status=signal: 9 (SIGKILL)
+[  532.704298] phoneos phoneos-shell[2431]: 2026-12-09T04:14:47.178160Z  INFO phoneos_shell::lock: lock screen started pid=2821 command="phoneos-lockscreen"
+[  534.317740] phoneos sshd-session.pam[2838]: Received disconnect from 10.0.2.2 port 60338:11: disconnected by user
+[  534.325609] phoneos sshd-session.pam[2838]: Disconnected from user user 10.0.2.2 port 60338
+[  534.512893] phoneos phoneos-shell[2821]: libEGL warning: failed to get driver name for fd -1
+[  534.534364] phoneos phoneos-shell[2821]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  534.534364] phoneos phoneos-shell[2821]: libEGL warning: failed to get driver name for fd -1
+[  534.627483] phoneos phoneos-shell[2821]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  534.627483] phoneos phoneos-shell[2821]: libEGL warning: egl: failed to create dri2 screen
+[  535.119790] phoneos phoneos-shell[2431]: 2026-12-09T04:14:49.623664Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  535.119790] phoneos phoneos-shell[2431]: 2026-12-09T04:14:49.623967Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+[  537.080622] phoneos sshd-session.pam[2858]: Received disconnect from 10.0.2.2 port 60352:11: disconnected by user
+[  537.089059] phoneos sshd-session.pam[2858]: Disconnected from user user 10.0.2.2 port 60352
+[  538.717151] phoneos sshd-session.pam[2868]: Received disconnect from 10.0.2.2 port 60358:11: disconnected by user
+[  538.726555] phoneos sshd-session.pam[2868]: Disconnected from user user 10.0.2.2 port 60358
+[  540.190499] phoneos phoneos-shell[2431]: 2026-12-09T04:14:54.694136Z  INFO smithay::backend::libinput: New device "event0"
+[  540.203278] phoneos phoneos-shell[2431]: 2026-12-09T04:14:54.697806Z  INFO smithay::backend::libinput: New device "event1"
+[  540.203278] phoneos phoneos-shell[2431]: 2026-12-09T04:14:54.698082Z  INFO smithay::backend::libinput: New device "event2"
+[  540.383994] phoneos phoneos-shell[2431]: 2026-12-09T04:14:54.887834Z  INFO smithay::backend::libinput: New device "event3"
+[  542.384143] phoneos phoneos-shell[2821]: qml: phoneos-lockscreen: PIN pad
+[  542.886484] phoneos phoneos-shell[2431]: 2026-12-09T04:14:57.390127Z  INFO smithay::backend::libinput: Removed device "event3"
+[  542.945954] phoneos sshd-session.pam[2882]: Received disconnect from 10.0.2.2 port 47224:11: disconnected by user
+[  542.960026] phoneos sshd-session.pam[2882]: Disconnected from user user 10.0.2.2 port 47224
+[  554.141442] phoneos /usr/libexec/xdg-desktop-portal[2555]: GError set over the top of a previous GError or uninitialized memory.
+                                                              This indicates a bug in someone's code. You must ensure an error is NULL before it's set.
+                                                              The overwriting error message was: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Timeout was reached
+[  554.144051] phoneos /usr/libexec/xdg-desktop-portal[2555]: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.phosh: Timeout was reached
+[  554.144464] phoneos /usr/libexec/xdg-desktop-portal[2555]: No skeleton to export
+[  557.215364] phoneos sshd-session.pam[2913]: Received disconnect from 10.0.2.2 port 52584:11: disconnected by user
+[  557.222954] phoneos sshd-session.pam[2913]: Disconnected from user user 10.0.2.2 port 52584
+[  558.788625] phoneos phoneos-shell[2431]: 2026-12-09T04:15:13.292538Z  INFO smithay::backend::libinput: New device "event3"
+[  561.715812] phoneos phoneos-shell[2431]: 2026-12-09T04:15:16.218002Z  INFO smithay::backend::libinput: Removed device "event3"
+[  561.731326] phoneos unix_chkpwd[2936]: password check failed for user (user)
+[  561.740761] phoneos [2821]: pam_unix(phoneos-lock:auth): authentication failure; logname=user uid=10000 euid=10000 tty= ruser= rhost=  user=user
+[  561.807322] phoneos sshd-session.pam[2925]: Received disconnect from 10.0.2.2 port 52588:11: disconnected by user
+[  561.824839] phoneos sshd-session.pam[2925]: Disconnected from user user 10.0.2.2 port 52588
+[  563.080301] phoneos sshd-session.pam[2947]: Received disconnect from 10.0.2.2 port 39644:11: disconnected by user
+[  563.088012] phoneos sshd-session.pam[2947]: Disconnected from user user 10.0.2.2 port 39644
+[  563.558903] phoneos phoneos-shell[2821]: phoneos-lockscreen: wrong PIN
+[  566.557632] phoneos sshd-session.pam[2962]: Received disconnect from 10.0.2.2 port 39650:11: disconnected by user
+[  566.565525] phoneos sshd-session.pam[2962]: Disconnected from user user 10.0.2.2 port 39650
+[  566.694775] phoneos systemd[1828]: xdg-desktop-portal.service: start operation timed out. Terminating.
+[  566.717416] phoneos systemd[1828]: xdg-desktop-portal.service: Failed with result 'timeout'.
+[  566.729556] phoneos systemd[1828]: Failed to start Portal service.
+[  572.691767] phoneos sshd-session.pam[2979]: Received disconnect from 10.0.2.2 port 52034:11: disconnected by user
+[  572.702518] phoneos sshd-session.pam[2979]: Disconnected from user user 10.0.2.2 port 52034
+[  584.357530] phoneos phoneos-shell[2431]: 2026-12-09T04:15:38.860935Z  INFO smithay::backend::libinput: New device "event3"
+[  587.435600] phoneos phoneos-shell[2431]: 2026-12-09T04:15:41.938203Z  INFO smithay::backend::libinput: Removed device "event3"
+[  587.520268] phoneos sshd-session.pam[2996]: Received disconnect from 10.0.2.2 port 46942:11: disconnected by user
+[  587.535398] phoneos sshd-session.pam[2996]: Disconnected from user user 10.0.2.2 port 46942
+[  587.982423] phoneos phoneos-shell[2821]: phoneos-lockscreen: right PIN, unlocking
+[  587.993270] phoneos phoneos-shell[2821]: qml: phoneos-lockscreen: unlocked
+[  588.109281] phoneos phoneos-shell[2821]: QThreadStorage: entry 3 destroyed before end of thread 0xffffa0d0fed0
+[  588.109281] phoneos phoneos-shell[2821]: QThreadStorage: entry 2 destroyed before end of thread 0xffffa0d0fed0
+[  588.116534] phoneos phoneos-shell[2821]: QThreadStorage: entry 1 destroyed before end of thread 0xffffa0d0fed0
+[  588.729907] phoneos phoneos-shell[2431]: 2026-12-09T04:15:43.233221Z  INFO phoneos_shell::lock: lock screen accepted the PIN
+[  588.729907] phoneos phoneos-shell[2431]: 2026-12-09T04:15:43.233917Z  INFO phoneos_shell::state: unlocked
+[  589.317179] phoneos sshd-session.pam[3023]: Received disconnect from 10.0.2.2 port 46952:11: disconnected by user
+147147
+[  589.325673] phoneos sshd-session.pam[3023]: Disconnected from user user 10.0.2.2 port 46952
+[  591.098618] phoneos phoneos-shell[2431]: 2026-12-09T04:15:45.602432Z  INFO smithay::backend::libinput: New device "event3"
+[  593.057969] phoneos phoneos-shell[2431]: 2026-12-09T04:15:47.561641Z  INFO phoneos_shell::state: gesture g=Home
+[  593.610371] phoneos phoneos-shell[2431]: 2026-12-09T04:15:48.112128Z  INFO smithay::backend::libinput: Removed device "event3"
+[  593.660708] phoneos sshd-session.pam[3033]: Received disconnect from 10.0.2.2 port 50054:11: disconnected by user
+[  593.668502] phoneos sshd-session.pam[3033]: Disconnected from user user 10.0.2.2 port 50054
+[  596.523846] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.portal.Desktop': timed out (service_start_timeout=120000ms)
+[  597.863888] phoneos sshd-session.pam[3060]: Received disconnect from 10.0.2.2 port 50064:11: disconnected by user
+[  597.873402] phoneos sshd-session.pam[3060]: Disconnected from user user 10.0.2.2 port 50064
+[  598.928471] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.impl.portal.desktop.gtk': timed out (service_start_timeout=120000ms)
+[  609.124005] phoneos sshd-session.pam[3077]: Received disconnect from 10.0.2.2 port 58630:11: disconnected by user
+[  609.133563] phoneos sshd-session.pam[3077]: Disconnected from user user 10.0.2.2 port 58630
+[  610.426681] phoneos sshd-session.pam[3090]: Received disconnect from 10.0.2.2 port 58636:11: disconnected by user
+[  610.435633] phoneos sshd-session.pam[3090]: Disconnected from user user 10.0.2.2 port 58636
+[  612.012310] phoneos phoneos-shell[2431]: 2026-12-09T04:16:06.516121Z  INFO smithay::backend::libinput: New device "event3"
+[  613.867991] phoneos phoneos-shell[2431]: 2026-12-09T04:16:08.371817Z  INFO phoneos_shell::state: launching app name=آلة حاسبة cmd=["gnome-calculator"]
+[  614.423577] phoneos phoneos-shell[2431]: 2026-12-09T04:16:08.924014Z  INFO smithay::backend::libinput: Removed device "event3"
+[  614.479302] phoneos sshd-session.pam[3100]: Received disconnect from 10.0.2.2 port 58642:11: disconnected by user
+[  614.487133] phoneos sshd-session.pam[3100]: Disconnected from user user 10.0.2.2 port 58642
+[  615.317346] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.15' (uid=10000 pid=3112 comm="gnome-calculator")
+[  615.345876] phoneos systemd[1828]: Starting Portal service...
+[  615.668859] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-portal-gtk.service' requested by ':1.16' (uid=10000 pid=3121 comm="/usr/libexec/xdg-desktop-portal")
+[  615.700284] phoneos systemd[1828]: Starting Portal service (GTK/GNOME implementation)...
+[  615.910793] phoneos xdg-desktop-portal-gtk[3129]: cannot open display: :0
+[  615.925895] phoneos systemd[1828]: xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+[  615.931518] phoneos systemd[1828]: xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+[  615.935648] phoneos systemd[1828]: Failed to start Portal service (GTK/GNOME implementation).
+[  618.610981] phoneos sshd-session.pam[3138]: Received disconnect from 10.0.2.2 port 58654:11: disconnected by user
+[  618.619254] phoneos sshd-session.pam[3138]: Disconnected from user user 10.0.2.2 port 58654
+[  619.814616] phoneos sshd-session.pam[3148]: Received disconnect from 10.0.2.2 port 52980:11: disconnected by user
+[  619.821950] phoneos sshd-session.pam[3148]: Disconnected from user user 10.0.2.2 port 52980
+[  621.163879] phoneos sshd-session.pam[3160]: Received disconnect from 10.0.2.2 port 52988:11: disconnected by user
+[  621.172295] phoneos sshd-session.pam[3160]: Disconnected from user user 10.0.2.2 port 52988
+[  624.094693] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.impl.portal.desktop.phosh': timed out (service_start_timeout=120000ms)
+[  627.337745] phoneos sshd-session.pam[3175]: Received disconnect from 10.0.2.2 port 52998:11: disconnected by user
+[  627.347999] phoneos sshd-session.pam[3175]: Disconnected from user user 10.0.2.2 port 52998
+[  633.530545] phoneos sshd-session.pam[3190]: Received disconnect from 10.0.2.2 port 43080:11: disconnected by user
+[  633.538078] phoneos sshd-session.pam[3190]: Disconnected from user user 10.0.2.2 port 43080
+[  639.682508] phoneos sshd-session.pam[3205]: Received disconnect from 10.0.2.2 port 53894:11: disconnected by user
+[  639.691420] phoneos sshd-session.pam[3205]: Disconnected from user user 10.0.2.2 port 53894
+[  640.867268] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.phosh' unit='xdg-desktop-portal-phosh.service' requested by ':1.16' (uid=10000 pid=3121 comm="/usr/libexec/xdg-desktop-portal")
+[  640.896615] phoneos systemd[1828]: Starting Portal service (Phosh implementation)...
+[  641.885262] phoneos xdg-desktop-portal-phosh[3216]: Failed to init GUI bits: Failed to initialize GTK
+[  641.893005] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Main process exited, code=exited, status=1/FAILURE
+[  641.898466] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Failed with result 'exit-code'.
+[  641.903605] phoneos systemd[1828]: Failed to start Portal service (Phosh implementation).
+[  641.903917] phoneos systemd[1828]: xdg-desktop-portal-phosh.service: Consumed 1.091s CPU time, 11.1M memory peak.
+[  645.845904] phoneos sshd-session.pam[3227]: Received disconnect from 10.0.2.2 port 53906:11: disconnected by user
+[  645.860318] phoneos sshd-session.pam[3227]: Disconnected from user user 10.0.2.2 port 53906
+[  652.009858] phoneos sshd-session.pam[3242]: Received disconnect from 10.0.2.2 port 50994:11: disconnected by user
+[  652.018238] phoneos sshd-session.pam[3242]: Disconnected from user user 10.0.2.2 port 50994
+[  658.135792] phoneos sshd-session.pam[3257]: Received disconnect from 10.0.2.2 port 50998:11: disconnected by user
+[  658.140728] phoneos sshd-session.pam[3257]: Disconnected from user user 10.0.2.2 port 50998
+[  664.286765] phoneos sshd-session.pam[3272]: Received disconnect from 10.0.2.2 port 45084:11: disconnected by user
+[  664.292834] phoneos sshd-session.pam[3272]: Disconnected from user user 10.0.2.2 port 45084
+[  665.565278] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.15' (uid=10000 pid=3112 comm="gnome-calculator")
+[  665.596987] phoneos systemd[1828]: Starting Virtual filesystem service...
+[  665.727356] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+[  665.731457] phoneos systemd[1828]: Started Virtual filesystem service.
+[  665.864014] phoneos /usr/libexec/xdg-desktop-portal[3121]: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.phosh: Timeout was reached
+[  670.439284] phoneos sshd-session.pam[3297]: Received disconnect from 10.0.2.2 port 60854:11: disconnected by user
+[  670.444161] phoneos sshd-session.pam[3297]: Disconnected from user user 10.0.2.2 port 60854
+[  676.568640] phoneos sshd-session.pam[3312]: Received disconnect from 10.0.2.2 port 60868:11: disconnected by user
+[  676.574539] phoneos sshd-session.pam[3312]: Disconnected from user user 10.0.2.2 port 60868
+[  682.861844] phoneos sshd-session.pam[3327]: Received disconnect from 10.0.2.2 port 56412:11: disconnected by user
+[  682.873992] phoneos sshd-session.pam[3327]: Disconnected from user user 10.0.2.2 port 56412
+[  688.992288] phoneos sshd-session.pam[3342]: Received disconnect from 10.0.2.2 port 56428:11: disconnected by user
+[  689.000260] phoneos sshd-session.pam[3342]: Disconnected from user user 10.0.2.2 port 56428
+[  690.894747] phoneos /usr/libexec/xdg-desktop-portal[3121]: GError set over the top of a previous GError or uninitialized memory.
+                                                              This indicates a bug in someone's code. You must ensure an error is NULL before it's set.
+                                                              The overwriting error message was: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Timeout was reached
+[  690.897757] phoneos /usr/libexec/xdg-desktop-portal[3121]: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.phosh: Timeout was reached
+[  690.897913] phoneos /usr/libexec/xdg-desktop-portal[3121]: No skeleton to export
+[  692.760577] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.15' (uid=10000 pid=3112 comm="gnome-calculator")
+[  692.800399] phoneos systemd[1828]: Starting Accessibility services bus...
+[  692.927490] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[  692.930574] phoneos systemd[1828]: Started Accessibility services bus.
+[  693.537501] phoneos gnome-calculator[3112]: imf-provider.vala:100: Failed to read exchange rates: Failed to open file “/home/user/.cache/gnome-calculator/rms_five.xls”: No such file or directory
+[  693.538581] phoneos gnome-calculator[3112]: currency-provider.vala:105: Cannot use United Nations Treasury rates as we don't have USD rate yet, retrying
+[  693.538972] phoneos gnome-calculator[3112]: currency-provider.vala:105: Cannot use European Central Bank rates as we don't have EUR rate yet, retrying
+[  693.539384] phoneos gnome-calculator[3112]: currency-provider.vala:105: Cannot use Bank of Canada rates as we don't have CAD rate yet, retrying
+[  694.896005] phoneos phoneos-shell[3112]: libEGL warning: failed to get driver name for fd -1
+[  694.918236] phoneos phoneos-shell[3112]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  694.918236] phoneos phoneos-shell[3112]: libEGL warning: failed to get driver name for fd -1
+[  695.057954] phoneos phoneos-shell[3112]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  695.059802] phoneos phoneos-shell[3112]: libEGL warning: egl: failed to create dri2 screen
+[  695.469742] phoneos sshd-session.pam[3379]: Received disconnect from 10.0.2.2 port 59500:11: disconnected by user
+[  695.478260] phoneos sshd-session.pam[3379]: Disconnected from user user 10.0.2.2 port 59500
+[  696.535261] phoneos phoneos-shell[2431]: 2026-12-09T04:17:31.038728Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  700.970728] phoneos systemd[1828]: Created slice User Background Tasks Slice.
+[  701.007819] phoneos systemd[1828]: Starting Cleanup of User's Temporary Files and Directories...
+[  701.222808] phoneos systemd[1828]: Finished Cleanup of User's Temporary Files and Directories.
+[  702.200390] phoneos sshd-session.pam[3405]: Received disconnect from 10.0.2.2 port 38568:11: disconnected by user
+[  702.207500] phoneos sshd-session.pam[3405]: Disconnected from user user 10.0.2.2 port 38568
+[  705.444270] phoneos systemd[1828]: xdg-desktop-portal.service: start operation timed out. Terminating.
+[  705.478884] phoneos systemd[1828]: xdg-desktop-portal.service: Failed with result 'timeout'.
+[  705.487938] phoneos systemd[1828]: Failed to start Portal service.
+[  734.806655] phoneos phoneos-shell[2431]: 2026-12-09T04:18:09.309913Z  INFO smithay::backend::libinput: New device "event3"
+[  735.330447] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.portal.Desktop': timed out (service_start_timeout=120000ms)
+[  735.668621] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.impl.portal.desktop.gtk': timed out (service_start_timeout=120000ms)
+[  736.719641] phoneos phoneos-shell[2431]: 2026-12-09T04:18:11.222786Z  INFO phoneos_shell::state: gesture g=Home
+[  737.307831] phoneos phoneos-shell[2431]: 2026-12-09T04:18:11.804337Z  INFO smithay::backend::libinput: Removed device "event3"
+[  737.353793] phoneos sshd-session.pam[3448]: Received disconnect from 10.0.2.2 port 51868:11: disconnected by user
+[  737.358921] phoneos sshd-session.pam[3448]: Disconnected from user user 10.0.2.2 port 51868
+[  740.031645] phoneos at-spi-bus-launcher[3358]: dbus-daemon[3358]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=10000 pid=3112 comm="gnome-calculator")
+[  740.138615] phoneos at-spi-bus-launcher[3358]: dbus-daemon[3358]: Successfully activated service 'org.a11y.atspi.Registry'
+[  740.149986] phoneos at-spi-bus-launcher[3469]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[  748.029949] phoneos sshd-session.pam[3487]: Received disconnect from 10.0.2.2 port 58660:11: disconnected by user
+[  748.036886] phoneos sshd-session.pam[3487]: Disconnected from user user 10.0.2.2 port 58660
+[  749.341598] phoneos phoneos-shell[2495]:  err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+[  749.361339] phoneos phoneos-shell[2495]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  749.361339] phoneos phoneos-shell[2495]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  749.388294] phoneos phoneos-shell[2495]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  749.466406] phoneos phoneos-shell[2495]: warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+[  749.594631] phoneos phoneos-shell[2495]:  err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+[  750.342790] phoneos sshd-session.pam[3497]: Received disconnect from 10.0.2.2 port 37356:11: disconnected by user
+[  750.360477] phoneos sshd-session.pam[3497]: Disconnected from user user 10.0.2.2 port 37356
+[  750.932447] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.436331Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+[  751.016124] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.520032Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+[  751.033940] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.537978Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+[  751.034994] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.538317Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+[  751.089859] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.593436Z  INFO phoneos_shell::home: home screen apps count=28
+[  751.095187] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.599183Z  INFO phoneos_shell::udev: opening a seat session
+[  751.095990] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.599964Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+[  751.095990] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.600176Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+[  751.151242] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.655099Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+[  751.153001] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.655940Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+[  751.173648] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.677540Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+[  751.183921] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.686993Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+[  751.185881] phoneos phoneos-shell[3516]: 2026-12-09T04:18:25.688972Z  INFO smithay::backend::drm::device: DrmDevice initializing
+[  751.546357] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.050071Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+[  751.551631] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.055704Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+[  751.575582] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.079564Z  INFO smithay::backend::egl::display: EGL Initialized
+[  751.575582] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.079716Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+[  751.577381] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.079987Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+[  751.596806] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.100813Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}: smithay::backend::egl::context: EGL context created priority=None
+[  751.605445] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.109547Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+[  751.605445] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.109673Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+[  751.605445] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.109748Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+[  751.607556] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.109840Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+[  751.608291] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.109913Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472633068144}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+[  751.950718] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.454336Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+[  751.950718] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.455061Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+[  751.958725] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.456740Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+[  751.958725] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.459081Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+[  751.958725] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.460905Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+[  752.040965] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.544896Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+[  752.040965] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.545184Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+[  752.043210] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.545898Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+[  752.077294] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.580988Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+[  752.268458] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.771546Z  INFO smithay::backend::libinput: Initializing a libinput backend
+[  752.296273] phoneos phoneos-shell[3516]: 2026-12-09T04:18:26.799880Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+[  752.752977] phoneos phoneos-shell[3516]: 2026-12-09T04:18:27.256927Z  WARN resvg::image: Images decoding was disabled by a build feature.
+[  753.203752] phoneos phoneos-shell[3516]: 2026-12-09T04:18:27.707698Z  INFO phoneos_shell::home: home screen drawn apps=28 icons=28
+[  753.350364] phoneos phoneos-shell[3516]: 2026-12-09T04:18:27.854229Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+[  753.353643] phoneos phoneos-shell[3516]: 2026-12-09T04:18:27.857689Z  INFO phoneos_shell::lock: lock screen started pid=3527 command="phoneos-lockscreen"
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1777: compositor does not implement the primary selection interface
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1786: compositor does not implement fractional scaling
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+[  753.769053] phoneos phoneos-shell[3528]: warn: wayland.c:1799: text input interface not implemented by compositor; IME will be disabled
+[  753.789383] phoneos phoneos-shell[3528]: warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+[  753.943826] phoneos phoneos-shell[3516]: 2026-12-09T04:18:28.447655Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  754.197873] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.22' (uid=10000 pid=3527 comm="phoneos-lockscreen")
+[  754.222807] phoneos systemd[1828]: Starting Portal service...
+[  754.520035] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+[  754.533603] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-portal-gtk.service' requested by ':1.23' (uid=10000 pid=3539 comm="/usr/libexec/xdg-desktop-portal")
+[  754.558474] phoneos systemd[1828]: Starting Portal service (GTK/GNOME implementation)...
+[  755.059369] phoneos phoneos-shell[3527]: libEGL warning: failed to get driver name for fd -1
+[  755.090646] phoneos phoneos-shell[3527]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  755.090646] phoneos phoneos-shell[3527]: libEGL warning: failed to get driver name for fd -1
+[  755.209290] phoneos phoneos-shell[3527]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  755.210784] phoneos phoneos-shell[3527]: libEGL warning: egl: failed to create dri2 screen
+[  755.751651] phoneos phoneos-shell[3516]: 2026-12-09T04:18:30.255355Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  755.751651] phoneos phoneos-shell[3516]: 2026-12-09T04:18:30.255840Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+[  756.015782] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+[  756.031022] phoneos systemd[1828]: Started Portal service (GTK/GNOME implementation).
+[  756.417921] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Settings as a last-resort fallback
+[  756.445500] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+[  756.525779] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+[  756.627944] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+[  756.661446] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+[  756.701811] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+[  756.741882] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+[  756.893738] phoneos /usr/libexec/xdg-desktop-portal[3539]: Failed connect to PipeWire: Couldn't connect to PipeWire
+[  756.924811] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Wallpaper as a last-resort fallback
+[  756.988909] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+[  757.025952] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+[  757.056247] phoneos /usr/libexec/xdg-desktop-portal[3539]: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+[  757.097366] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+[  757.116516] phoneos systemd[1828]: Started Portal service.
+[  758.294835] phoneos phoneos-shell[3527]: qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3527/root")
+[  760.869467] phoneos dbus-daemon[2540]: [session uid=10000 pid=2540 pidfd=5] Failed to activate service 'org.freedesktop.impl.portal.desktop.phosh': timed out (service_start_timeout=120000ms)
+[  761.428425] phoneos sshd-session.pam[3578]: Received disconnect from 10.0.2.2 port 41916:11: disconnected by user
+[  761.432485] phoneos sshd-session.pam[3578]: Disconnected from user user 10.0.2.2 port 41916
+[  762.626626] phoneos sshd-session.pam[3588]: Received disconnect from 10.0.2.2 port 41928:11: disconnected by user
+[  762.633400] phoneos sshd-session.pam[3588]: Disconnected from user user 10.0.2.2 port 41928
+[  774.181600] phoneos phoneos-shell[3516]: 2026-12-09T04:18:48.685143Z  INFO smithay::backend::libinput: New device "event0"
+[  774.181600] phoneos phoneos-shell[3516]: 2026-12-09T04:18:48.685495Z  INFO smithay::backend::libinput: New device "event1"
+[  774.181600] phoneos phoneos-shell[3516]: 2026-12-09T04:18:48.685579Z  INFO smithay::backend::libinput: New device "event2"
+[  774.358291] phoneos phoneos-shell[3516]: 2026-12-09T04:18:48.861915Z  INFO smithay::backend::libinput: New device "event3"
+[  776.361734] phoneos phoneos-shell[3527]: qml: phoneos-lockscreen: PIN pad
+[  776.892707] phoneos phoneos-shell[3516]: 2026-12-09T04:18:51.387274Z  INFO smithay::backend::libinput: Removed device "event3"
+[  776.977440] phoneos sshd-session.pam[3608]: Received disconnect from 10.0.2.2 port 38990:11: disconnected by user
+[  776.991774] phoneos sshd-session.pam[3608]: Disconnected from user user 10.0.2.2 port 38990
+[  791.703006] phoneos phoneos-shell[3516]: 2026-12-09T04:19:06.207016Z  INFO smithay::backend::libinput: New device "event3"
+[  794.823465] phoneos phoneos-shell[3516]: 2026-12-09T04:19:09.326706Z  INFO smithay::backend::libinput: Removed device "event3"
+[  794.913281] phoneos sshd-session.pam[3643]: Received disconnect from 10.0.2.2 port 60846:11: disconnected by user
+[  794.937878] phoneos sshd-session.pam[3643]: Disconnected from user user 10.0.2.2 port 60846
+[  795.071693] phoneos [3652]: pam_unix(phoneos-lock:account): setuid failed: Operation not permitted
+[  795.114524] phoneos phoneos-shell[3527]: phoneos-lockscreen: right PIN, unlocking
+[  795.141426] phoneos phoneos-shell[3527]: qml: phoneos-lockscreen: unlocked
+[  795.179681] phoneos phoneos-shell[3527]: QThreadStorage: entry 3 destroyed before end of thread 0xffffa8f0eed0
+[  795.179681] phoneos phoneos-shell[3527]: QThreadStorage: entry 2 destroyed before end of thread 0xffffa8f0eed0
+[  795.179681] phoneos phoneos-shell[3527]: QThreadStorage: entry 1 destroyed before end of thread 0xffffa8f0eed0
+[  795.742499] phoneos phoneos-shell[3516]: 2026-12-09T04:19:10.245913Z  INFO phoneos_shell::lock: lock screen accepted the PIN
+[  795.742499] phoneos phoneos-shell[3516]: 2026-12-09T04:19:10.246160Z  INFO phoneos_shell::state: unlocked
+[  796.580567] phoneos sshd-session.pam[3668]: Received disconnect from 10.0.2.2 port 60862:11: disconnected by user
+[  796.591459] phoneos sshd-session.pam[3668]: Disconnected from user user 10.0.2.2 port 60862
+[  798.252012] phoneos phoneos-shell[3516]: 2026-12-09T04:19:12.755808Z  INFO smithay::backend::libinput: New device "event3"
+[  800.209950] phoneos phoneos-shell[3516]: 2026-12-09T04:19:14.713728Z  INFO phoneos_shell::state: gesture g=Home
+[  800.748523] phoneos phoneos-shell[3516]: 2026-12-09T04:19:15.250194Z  INFO smithay::backend::libinput: Removed device "event3"
+[  800.789043] phoneos sshd-session.pam[3683]: Received disconnect from 10.0.2.2 port 60872:11: disconnected by user
+[  800.795307] phoneos sshd-session.pam[3683]: Disconnected from user user 10.0.2.2 port 60872
+[  814.268386] phoneos sshd-session.pam[3711]: Received disconnect from 10.0.2.2 port 41268:11: disconnected by user
+[  814.274643] phoneos sshd-session.pam[3711]: Disconnected from user user 10.0.2.2 port 41268
+[  815.466487] phoneos sshd-session.pam[3729]: Received disconnect from 10.0.2.2 port 41272:11: disconnected by user
+[  815.481368] phoneos sshd-session.pam[3729]: Disconnected from user user 10.0.2.2 port 41272
+[  818.975749] phoneos sshd-session.pam[3740]: Received disconnect from 10.0.2.2 port 41276:11: disconnected by user
+[  818.984422] phoneos sshd-session.pam[3740]: Disconnected from user user 10.0.2.2 port 41276
+[  820.030168] phoneos sshd-session.pam[3752]: Received disconnect from 10.0.2.2 port 59154:11: disconnected by user
+[  820.034631] phoneos sshd-session.pam[3752]: Disconnected from user user 10.0.2.2 port 59154
+[  823.420973] phoneos sshd-session.pam[3761]: Received disconnect from 10.0.2.2 port 59164:11: disconnected by user
+[  823.428394] phoneos sshd-session.pam[3761]: Disconnected from user user 10.0.2.2 port 59164
+[  824.492632] phoneos sshd-session.pam[3778]: Received disconnect from 10.0.2.2 port 59180:11: disconnected by user
+[  824.499793] phoneos sshd-session.pam[3778]: Disconnected from user user 10.0.2.2 port 59180
+[  827.930392] phoneos sshd-session.pam[3787]: Received disconnect from 10.0.2.2 port 59188:11: disconnected by user
+[  827.946942] phoneos sshd-session.pam[3787]: Disconnected from user user 10.0.2.2 port 59188
+[  829.043755] phoneos sshd-session.pam[3804]: Received disconnect from 10.0.2.2 port 59198:11: disconnected by user
+[  829.054895] phoneos sshd-session.pam[3804]: Disconnected from user user 10.0.2.2 port 59198
+[  830.203326] phoneos sshd-session.pam[3813]: Received disconnect from 10.0.2.2 port 57518:11: disconnected by user
+[  830.214458] phoneos sshd-session.pam[3813]: Disconnected from user user 10.0.2.2 port 57518
