@@ -226,7 +226,9 @@ if command -v expect >/dev/null; then
 		if [ "${3:-}" = full ]; then
 			# The lock screen dies (as in a crash): still locked, and it comes back.
 			shown=$(showings)
-			as_root "pkill -KILL -x phoneos-lockscr" >/dev/null 2>&1 || true
+			lock_pid=$(shell_log | grep "lock screen started" | tail -n 1 | sed -n 's/.*pid=\([0-9]*\).*/\1/p')
+			echo "killing the lock screen (pid ${lock_pid:-unknown})"
+			[ -n "$lock_pid" ] && as_root "kill -KILL $lock_pid" >/dev/null 2>&1 || true
 			if wait_for 90 more_than showings "$shown" && [ "$(unlocks)" -eq "$before" ]; then
 				echo "PASS  killing the lock screen keeps the phone locked (it comes back)"
 			else
