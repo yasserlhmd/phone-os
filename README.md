@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 48207914469 (branch claude/phase4-pin-lock), 2026-12-09 04:19 UTC.
+Latest run: 49340165528 (branch main), 2026-12-14 18:38 UTC.
 
 - gestures.gif
 
