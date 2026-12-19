@@ -48,7 +48,9 @@ struct Options {
     backend: Option<String>,
     /// App to start once the shell is up.
     command: Option<String>,
-    /// Lock screen app to show first (the phone starts locked).
+    /// Start locked, with the lock screen from the lock-screen role.
+    lock: bool,
+    /// Start locked with this lock screen app instead (for development).
     lock_command: Option<String>,
 }
 
@@ -60,6 +62,7 @@ impl Options {
                 "-c" | "--command" => {
                     o.command = Some(args.next().ok_or("--command needs a value")?)
                 }
+                "--lock" => o.lock = true,
                 "-l" | "--lock-command" => {
                     o.lock_command = Some(args.next().ok_or("--lock-command needs a value")?)
                 }
@@ -116,8 +119,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     tracing::info!(socket = ?data.state.socket_name, window = use_window, "shell started");
 
-    if let Some(lock) = opts.lock_command.as_deref() {
-        data.state.lock.start(lock);
+    if let Some(lock) = opts.lock_command {
+        data.state.lock.start(lock::Source::Fixed(vec![lock]));
+    } else if opts.lock {
+        data.state.lock.start(lock::Source::from_system());
     }
     // Watch the lock screen: unlock when it accepts the PIN, start it again
     // if it ends any other way.

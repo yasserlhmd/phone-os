@@ -54,6 +54,9 @@ package() {
 	install -Dm755 "$srcdir"/bin/phoneos-lockscreen -t "$pkgdir"/usr/bin/
 	install -Dm644 "$builddir"/image/packages/phoneos-lockscreen/phoneos-lock.pam \
 		"$pkgdir"/etc/pam.d/phoneos-lock
+	# Fills the lock-screen role (RFC-0002).
+	install -Dm644 "$builddir"/image/packages/phoneos-lockscreen/org.phoneos.lockscreen.toml \
+		-t "$pkgdir"/usr/share/phoneos/components/
 }
 
 sha512sums="SKIP"

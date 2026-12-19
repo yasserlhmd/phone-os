@@ -1,0 +1,5 @@
+# Default component for each role (RFC-0002). Installed to
+# /usr/share/phoneos/roles.toml. The user's choice goes in
+# /etc/phoneos/roles.toml under [chosen]; both must be owned by root.
+[defaults]
+lock-screen = "org.phoneos.lockscreen"
