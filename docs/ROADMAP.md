@@ -103,6 +103,13 @@ broken update rolls back by itself.
   Arabic names joined and laid out right to left; tap to open. The boot test
   now plays a fake finger (swipe up, then tap) and checks both work.
 - App icons on the home screen, from the installed icon themes (SVG and PNG).
+- 2026-12-08: the first QML screen, the lock screen. The phone starts locked,
+  only the right PIN (checked by PAM) unlocks it, and a crashed lock screen
+  keeps it locked.
+- 2026-12-19: RFC-0002 says how roles are installed, chosen and started.
+  The component manager now reads installed components, defaults and the
+  user's choice from root-owned system folders only (whoever picks the lock
+  screen could unlock the phone).
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
