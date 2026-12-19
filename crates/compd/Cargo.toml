@@ -11,6 +11,11 @@ publish.workspace = true
 [dependencies]
 phoneos-roles.workspace = true
 thiserror.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
 
 
 [lints]

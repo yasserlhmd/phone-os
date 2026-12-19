@@ -206,6 +206,8 @@ struct RawManifest {
     permissions: Vec<String>,
     #[serde(default)]
     stability: Stability,
+    #[serde(default)]
+    exec: Option<Vec<String>>,
 }
 
 /// A component manifest (`component.toml`).
@@ -223,6 +225,9 @@ pub struct Manifest {
     pub permissions: Vec<String>,
     /// Stability of what it exposes.
     pub stability: Stability,
+    /// How to start the component (RFC-0002): an absolute program path, then
+    /// its arguments. `None` for components that are not programs, like themes.
+    pub exec: Option<Vec<String>>,
 }
 
 impl Manifest {
@@ -236,6 +241,17 @@ impl Manifest {
                 raw.id
             )));
         }
+        if let Some(exec) = &raw.exec {
+            match exec.first() {
+                Some(program) if program.starts_with('/') => {}
+                _ => {
+                    return Err(Error::BadManifest(format!(
+                        "exec of `{}` must start with an absolute program path",
+                        raw.id
+                    )))
+                }
+            }
+        }
         let provides = raw
             .provides
             .iter()
@@ -248,6 +264,7 @@ impl Manifest {
             provides,
             permissions: raw.permissions,
             stability: raw.stability,
+            exec: raw.exec,
         })
     }
 
@@ -330,6 +347,27 @@ mod tests {
         );
         assert_eq!(m.provides_role(Role::Dialer), None);
         assert_eq!(m.stability, Stability::Stable);
+        assert_eq!(m.exec, None);
+    }
+
+    #[test]
+    fn manifest_exec() {
+        let base = "id = \"org.phoneos.lockscreen\"\nname = \"Lock\"\nversion = \"0.1.0\"\n";
+        let m = Manifest::from_toml(&format!(
+            "{base}exec = [\"/usr/bin/phoneos-lockscreen\", \"--big\"]"
+        ))
+        .unwrap();
+        assert_eq!(
+            m.exec.as_deref(),
+            Some(
+                &[
+                    "/usr/bin/phoneos-lockscreen".to_string(),
+                    "--big".to_string()
+                ][..]
+            )
+        );
+        assert!(Manifest::from_toml(&format!("{base}exec = []")).is_err());
+        assert!(Manifest::from_toml(&format!("{base}exec = [\"phoneos-lockscreen\"]")).is_err());
     }
 
     #[test]

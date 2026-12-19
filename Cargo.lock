@@ -1591,7 +1591,10 @@ name = "phoneos-compd"
 version = "0.1.0"
 dependencies = [
  "phoneos-roles",
+ "serde",
+ "tempfile",
  "thiserror 2.0.21",
+ "toml",
 ]
 
 [[package]]

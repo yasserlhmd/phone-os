@@ -11,6 +11,8 @@
 use phoneos_roles::{InterfaceVersion, Manifest, Role};
 use std::collections::BTreeMap;
 
+pub mod load;
+
 /// How many crashes in a row before a component is replaced by the default.
 pub const CRASH_LIMIT: u32 = 3;
 

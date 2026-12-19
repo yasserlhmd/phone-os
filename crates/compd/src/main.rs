@@ -1,5 +1,9 @@
 //! `phoneos-compd list <dir>`: read every `*.toml` component manifest in a
 //! folder and show which components could fill each role.
+//!
+//! `phoneos-compd status`: read the system's components, defaults and
+//! choices (RFC-0002) and show which component is active for each role that
+//! our shell hosts.
 
 use phoneos_roles::{Manifest, Role};
 use std::process::ExitCode;
@@ -14,8 +18,9 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         },
+        [cmd] if cmd == "status" => status(),
         _ => {
-            eprintln!("usage: phoneos-compd list <manifest-dir>");
+            eprintln!("usage: phoneos-compd list <manifest-dir> | phoneos-compd status");
             ExitCode::from(2)
         }
     }
@@ -46,4 +51,25 @@ fn list(dir: &str) -> Result<(), String> {
         println!("{:<14} {shown}", role.id());
     }
     Ok(())
+}
+
+fn status() -> ExitCode {
+    let offers = [(Role::LockScreen, phoneos_roles::InterfaceVersion::new(1, 0))];
+    let (reg, warnings) =
+        phoneos_compd::load::load_registry(&phoneos_compd::load::Paths::system(), &offers);
+    for w in &warnings {
+        eprintln!("warning: {w}");
+    }
+    for (role, _) in offers {
+        match reg.active(role) {
+            Ok(m) => println!(
+                "{:<14} {} {}",
+                role.id(),
+                m.id,
+                m.exec.as_deref().unwrap_or_default().join(" ")
+            ),
+            Err(e) => println!("{:<14} - ({e})", role.id()),
+        }
+    }
+    ExitCode::SUCCESS
 }
