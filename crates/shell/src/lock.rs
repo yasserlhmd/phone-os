@@ -6,11 +6,92 @@
 //! is killed or closes its window, the phone stays locked, the shell covers
 //! the screen and starts the lock screen again.
 //!
-//! Still to come: the ext-session-lock protocol, so a lock screen from
-//! another vendor can take this role.
+//! Which program is the lock screen comes from the component manager
+//! (RFC-0002): the component active for the `lock-screen` role. Each time it
+//! ends without unlocking counts as a crash; after 3 in a row a chosen
+//! component is set aside and our default takes over. The phone stays locked
+//! throughout.
+//!
+//! Still to come: the ext-session-lock protocol (lock-screen interface 2), so
+//! a lock screen from another vendor can take this role.
 
+use phoneos_compd::{load, CrashOutcome, Registry};
+use phoneos_roles::{InterfaceVersion, Role};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
+
+/// The lock-screen interface version this shell offers (RFC-0002, section 4).
+pub const LOCK_INTERFACE: InterfaceVersion = InterfaceVersion::new(1, 0);
+
+/// Used when the role gives us nothing to run, so the phone still locks
+/// (fail closed) with our own lock screen.
+const BUILT_IN: &str = "/usr/bin/phoneos-lockscreen";
+
+/// Where the lock screen program comes from.
+#[derive(Debug)]
+pub enum Source {
+    /// A fixed program and arguments (`--lock-command`, for development).
+    Fixed(Vec<String>),
+    /// The component active for the lock-screen role.
+    Role(Registry),
+}
+
+impl Source {
+    /// Read the system's components and choices (logs any problems).
+    pub fn from_system() -> Self {
+        let (reg, warnings) = load::load_registry(
+            &load::Paths::system(),
+            &[(Role::LockScreen, LOCK_INTERFACE)],
+        );
+        for w in warnings {
+            tracing::warn!("components: {w}");
+        }
+        Source::Role(reg)
+    }
+
+    /// The program and arguments to start now.
+    fn argv(&self) -> Vec<String> {
+        match self {
+            Source::Fixed(argv) => argv.clone(),
+            Source::Role(reg) => match reg.active(Role::LockScreen) {
+                Ok(m) => match &m.exec {
+                    Some(exec) => {
+                        tracing::info!(component = %m.id, "lock screen component");
+                        exec.clone()
+                    }
+                    None => {
+                        tracing::error!(component = %m.id, "lock screen component has no exec; using {BUILT_IN}");
+                        vec![BUILT_IN.to_string()]
+                    }
+                },
+                Err(e) => {
+                    tracing::error!("no lock screen component ({e}); using {BUILT_IN}");
+                    vec![BUILT_IN.to_string()]
+                }
+            },
+        }
+    }
+
+    fn crashed(&mut self) {
+        if let Source::Role(reg) = self {
+            match reg.record_crash(Role::LockScreen) {
+                CrashOutcome::Restart { count } => {
+                    tracing::warn!(count, "lock screen crashes in a row")
+                }
+                CrashOutcome::FellBackToDefault { disabled } => tracing::warn!(
+                    component = %disabled,
+                    "lock screen kept crashing; set aside, the default takes over"
+                ),
+            }
+        }
+    }
+
+    fn healthy(&mut self) {
+        if let Source::Role(reg) = self {
+            reg.record_healthy(Role::LockScreen);
+        }
+    }
+}
 
 /// Wait before starting the lock screen again after it ended badly.
 const RESTART_DELAY: Duration = Duration::from_secs(2);
@@ -28,10 +109,12 @@ pub enum Event {
 
 /// Lock state. `W` is the window type (smithay's `Window` in the shell, a
 /// plain number in tests).
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct Lock<W> {
-    /// Set while locked: the lock screen program.
-    command: Option<String>,
+    /// Where the lock screen program comes from.
+    source: Option<Source>,
+    /// True while locked.
+    locked: bool,
     child: Option<Child>,
     window: Option<W>,
     last_start: Option<Instant>,
@@ -41,25 +124,33 @@ impl<W: PartialEq + Clone> Lock<W> {
     /// Not locked.
     pub fn new() -> Self {
         Lock {
-            command: None,
+            source: None,
+            locked: false,
             child: None,
             window: None,
             last_start: None,
         }
     }
 
-    /// Lock the phone with this lock screen program.
-    pub fn start(&mut self, command: &str) {
-        self.command = Some(command.to_string());
+    /// Lock the phone with the lock screen from this source.
+    pub fn start(&mut self, source: Source) {
+        self.source = Some(source);
+        self.locked = true;
         self.spawn();
     }
 
     fn spawn(&mut self) {
-        let Some(command) = self.command.as_deref() else {
+        let Some(source) = self.source.as_ref() else {
+            return;
+        };
+        let argv = source.argv();
+        let Some((command, args)) = argv.split_first() else {
+            tracing::error!("empty lock screen command; staying locked");
             return;
         };
         self.last_start = Some(Instant::now());
         let mut cmd = Command::new(command);
+        cmd.args(args);
         cmd.env("QT_QPA_PLATFORM", "wayland");
         // Without this Qt draws its own title bar with minimise/maximise/close
         // buttons on top of the lock screen (we offer no server-side decorations).
@@ -79,7 +170,7 @@ impl<W: PartialEq + Clone> Lock<W> {
 
     /// Locked: nothing but the lock screen may show or get input.
     pub fn is_locked(&self) -> bool {
-        self.command.is_some()
+        self.locked
     }
 
     /// Whether a client with this process id is our lock screen.
@@ -110,7 +201,7 @@ impl<W: PartialEq + Clone> Lock<W> {
     /// Check on the lock screen program (call often, and when its window
     /// closes).
     pub fn poll(&mut self) -> Event {
-        if self.command.is_none() {
+        if !self.locked {
             return Event::None;
         }
         if let Some(child) = self.child.as_mut() {
@@ -118,7 +209,10 @@ impl<W: PartialEq + Clone> Lock<W> {
                 Ok(None) => return Event::None,
                 Ok(Some(status)) if status.success() => {
                     tracing::info!("lock screen accepted the PIN");
-                    self.command = None;
+                    if let Some(s) = self.source.as_mut() {
+                        s.healthy();
+                    }
+                    self.locked = false;
                     self.child = None;
                     self.window = None;
                     return Event::Unlocked;
@@ -126,10 +220,16 @@ impl<W: PartialEq + Clone> Lock<W> {
                 Ok(Some(status)) => {
                     tracing::warn!(%status, "lock screen ended without unlocking; staying locked");
                     self.child = None;
+                    if let Some(s) = self.source.as_mut() {
+                        s.crashed();
+                    }
                 }
                 Err(e) => {
                     tracing::warn!("lock screen status unknown ({e}); staying locked");
                     self.child = None;
+                    if let Some(s) = self.source.as_mut() {
+                        s.crashed();
+                    }
                 }
             }
         }
@@ -145,6 +245,10 @@ impl<W: PartialEq + Clone> Lock<W> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn fixed(cmd: &str) -> Source {
+        Source::Fixed(vec![cmd.to_string()])
+    }
 
     fn poll_until(l: &mut Lock<u32>, want: Event) -> bool {
         for _ in 0..300 {
@@ -167,7 +271,7 @@ mod tests {
     #[test]
     fn success_exit_unlocks() {
         let mut l: Lock<u32> = Lock::new();
-        l.start("true");
+        l.start(fixed("true"));
         let pid = l.child.as_ref().map(|c| c.id() as i32).unwrap_or(-1);
         assert!(l.is_locked() && l.owns_pid(pid));
         assert!(poll_until(&mut l, Event::Unlocked));
@@ -177,7 +281,7 @@ mod tests {
     #[test]
     fn closing_the_window_does_not_unlock() {
         let mut l: Lock<u32> = Lock::new();
-        l.start("sleep");
+        l.start(fixed("sleep"));
         l.set_window(7);
         assert_eq!(l.window(), Some(&7));
         assert!(!l.window_closed(&8), "another app's window");
@@ -189,7 +293,7 @@ mod tests {
     #[test]
     fn crash_keeps_it_locked_and_restarts() {
         let mut l: Lock<u32> = Lock::new();
-        l.start("false");
+        l.start(fixed("false"));
         assert!(poll_until(&mut l, Event::Restarted));
         assert!(l.is_locked());
     }
@@ -197,9 +301,69 @@ mod tests {
     #[test]
     fn missing_program_stays_locked() {
         let mut l: Lock<u32> = Lock::new();
-        l.start("/nonexistent/phoneos-lockscreen");
+        l.start(fixed("/nonexistent/phoneos-lockscreen"));
         assert!(l.is_locked());
         assert_ne!(l.poll(), Event::Unlocked);
         assert!(l.is_locked());
+    }
+
+    /// A registry with our default lock screen and a chosen one.
+    fn role_source(default: &str, chosen: &str) -> Source {
+        let mut reg = Registry::new();
+        reg.offer(Role::LockScreen, LOCK_INTERFACE);
+        for (id, program) in [
+            ("org.phoneos.lockscreen", default),
+            ("org.example.lock", chosen),
+        ] {
+            let text = format!(
+                "id = \"{id}\"\nname = \"x\"\nversion = \"1.0.0\"\nprovides = [\"role:lock-screen@1\"]\nexec = [\"{program}\"]"
+            );
+            reg.install(
+                phoneos_roles::Manifest::from_toml(&text).unwrap_or_else(|e| panic!("{e}")),
+            );
+        }
+        reg.set_default(Role::LockScreen, "org.phoneos.lockscreen")
+            .unwrap_or_else(|e| panic!("{e}"));
+        reg.choose(Role::LockScreen, "org.example.lock")
+            .unwrap_or_else(|e| panic!("{e}"));
+        Source::Role(reg)
+    }
+
+    fn active(l: &Lock<u32>) -> String {
+        match &l.source {
+            Some(Source::Role(reg)) => reg
+                .active(Role::LockScreen)
+                .map(|m| m.id.clone())
+                .unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    #[test]
+    fn role_runs_the_chosen_component() {
+        let mut l: Lock<u32> = Lock::new();
+        l.start(role_source("/bin/false", "/bin/true"));
+        assert!(poll_until(&mut l, Event::Unlocked));
+        assert_eq!(active(&l), "org.example.lock");
+    }
+
+    #[test]
+    fn crashing_choice_falls_back_to_default_and_stays_locked() {
+        // The chosen lock screen always fails; ours (here `sleep`, which never
+        // unlocks by itself) must take over after 3 crashes.
+        let mut l: Lock<u32> = Lock::new();
+        l.start(role_source("/bin/sleep", "/bin/false"));
+        for _ in 0..3 {
+            assert!(poll_until(&mut l, Event::Restarted));
+            assert!(l.is_locked());
+        }
+        assert_eq!(active(&l), "org.phoneos.lockscreen");
+        assert!(l.is_locked());
+    }
+
+    #[test]
+    fn empty_role_uses_the_built_in_lock_screen() {
+        let reg = Registry::new();
+        assert_eq!(Source::Role(reg).argv(), vec![BUILT_IN.to_string()]);
     }
 }

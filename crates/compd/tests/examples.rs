@@ -21,3 +21,26 @@ fn example_manifests_parse() {
         .unwrap();
     assert!(kb.provides_role(Role::Keyboard).is_some());
 }
+
+/// The lock screen manifest and role defaults that the image installs
+/// (RFC-0002) load together and pick our lock screen.
+#[test]
+fn image_role_files_pick_our_lock_screen() {
+    use phoneos_compd::load::{load_registry, Paths};
+    use phoneos_roles::{InterfaceVersion, Role};
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../image/packages");
+    let paths = Paths {
+        components: format!("{root}/phoneos-lockscreen").into(),
+        defaults: format!("{root}/postmarketos-ui-phoneos/roles.toml").into(),
+        chosen: format!("{root}/no-such-file.toml").into(),
+        require_root: false,
+    };
+    let (reg, warnings) = load_registry(&paths, &[(Role::LockScreen, InterfaceVersion::new(1, 0))]);
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let m = reg.active(Role::LockScreen).unwrap();
+    assert_eq!(m.id, "org.phoneos.lockscreen");
+    assert_eq!(
+        m.exec.as_deref(),
+        Some(&["/usr/bin/phoneos-lockscreen".to_string()][..])
+    );
+}

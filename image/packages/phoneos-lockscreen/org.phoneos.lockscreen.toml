@@ -1,0 +1,10 @@
+# Component manifest (RFC-0001, RFC-0002): our lock screen fills the
+# lock-screen role, interface version 1. Installed to
+# /usr/share/phoneos/components/.
+id = "org.phoneos.lockscreen"
+name = "phone-os lock screen"
+version = "0.1.0"
+provides = ["role:lock-screen@1"]
+permissions = ["pam:phoneos-lock"]
+stability = "beta"
+exec = ["/usr/bin/phoneos-lockscreen"]

@@ -224,6 +224,15 @@ if command -v expect >/dev/null; then
 		fi
 		shot "$1"
 		if [ "${3:-}" = full ]; then
+			# RFC-0002: the shell asked the component manager which lock screen
+			# fills the lock-screen role, and got ours (the image's default).
+			if shell_log | grep "lock screen component" | grep -q "org.phoneos.lockscreen"; then
+				echo "PASS  the lock screen comes from the lock-screen role (org.phoneos.lockscreen)"
+			else
+				echo "FAIL  the lock screen comes from the lock-screen role (org.phoneos.lockscreen)"
+				shell_log | grep -iE "component|lock" | tail -n 5 | sed 's/^/      /'
+				fail=1
+			fi
 			# The lock screen dies (as in a crash): still locked, and it comes back.
 			shown=$(showings)
 			lock_pid=$(shell_log | grep "lock screen started" | tail -n 1 | sed -n 's/.*pid=\([0-9]*\).*/\1/p')
