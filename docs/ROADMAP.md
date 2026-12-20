@@ -110,6 +110,10 @@ broken update rolls back by itself.
   The component manager now reads installed components, defaults and the
   user's choice from root-owned system folders only (whoever picks the lock
   screen could unlock the phone).
+- 2026-12-20: the shell starts the lock screen through the component manager
+  (the lock-screen role). If a lock screen the user picked keeps crashing,
+  ours takes over after 3 tries; the phone stays locked throughout. The boot
+  test checks it.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
