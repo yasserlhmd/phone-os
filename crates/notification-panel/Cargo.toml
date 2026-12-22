@@ -1,0 +1,32 @@
+[package]
+name = "phoneos-notification-panel"
+description = "Notifications and quick settings panel (QML), with the notifications service inside"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.87"
+publish.workspace = true
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
+phoneos-locale = { path = "../locale" }
+phoneos-notifications = { path = "../notifications" }
+serde_json.workspace = true
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[build-dependencies]
+cxx-qt-build = "0.10"
+
+# The Qt bridge is generated code that needs unsafe; everything else stays safe.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

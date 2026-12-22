@@ -116,7 +116,10 @@ broken update rolls back by itself.
   test checks it.
 - 2026-12-22: notifications service. Apps send notifications the standard
   Linux way (freedesktop notifications over D-Bus); we keep the list, with
-  Do Not Disturb (only urgent ones pop up). The panel that shows them is next.
+  Do Not Disturb (only urgent ones pop up).
+- The notifications panel (QML): the list newest first, swipe one away or
+  clear all, and a Do Not Disturb switch, in Arabic and English. Next: the
+  shell opens it with a swipe down from the top.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

@@ -1,0 +1,218 @@
+// The notifications and quick settings panel. All words and the list come
+// from the Rust Panel object; this file only lays them out.
+// Text from apps is always shown as plain text (never as HTML).
+import QtQuick
+import QtQuick.Window
+import org.phoneos.notifications
+
+Window {
+    id: root
+    visible: true
+    visibility: Window.FullScreen
+    title: "phoneos-notification-panel"
+    color: "#0d1117"
+    LayoutMirroring.enabled: panel.rtl
+    LayoutMirroring.childrenInherit: true
+
+    Panel {
+        id: panel
+    }
+
+    property var items: JSON.parse(panel.items)
+    readonly property real unit: Math.max(8, Math.min(width, height) / 40)
+
+    Rectangle {
+        anchors.fill: parent
+        color: root.color
+    }
+
+    Timer {
+        interval: 500
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: panel.refresh()
+    }
+
+    // Screenshot tests: draw once, save a picture, quit.
+    Timer {
+        interval: 800
+        running: panel.snapshot !== ""
+        onTriggered: root.contentItem.grabToImage(function (result) {
+            result.saveToFile(panel.snapshot);
+            console.log("phoneos-notification-panel: saved " + panel.snapshot);
+            Qt.quit();
+        })
+    }
+
+    Column {
+        id: header
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.margins: root.unit * 2
+        spacing: root.unit * 1.5
+
+        // Quick settings: one tile for now (Do Not Disturb).
+        Row {
+            spacing: root.unit
+            Rectangle {
+                id: dndTile
+                width: root.unit * 14
+                height: root.unit * 5
+                radius: height / 2
+                color: panel.dnd ? "#4f8cff" : "#21262d"
+                Text {
+                    anchors.centerIn: parent
+                    text: panel.dnd_label
+                    textFormat: Text.PlainText
+                    color: panel.dnd ? "#ffffff" : "#c9d1d9"
+                    font.pixelSize: root.unit * 1.6
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: panel.set_do_not_disturb(!panel.dnd)
+                }
+            }
+        }
+
+        Item {
+            width: parent.width
+            height: root.unit * 4
+            Text {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                text: panel.title
+                textFormat: Text.PlainText
+                color: "#f0f6fc"
+                font.pixelSize: root.unit * 2.4
+                font.bold: true
+            }
+            Text {
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                visible: root.items.length > 0
+                text: panel.clear_label
+                textFormat: Text.PlainText
+                color: "#4f8cff"
+                font.pixelSize: root.unit * 1.6
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -root.unit
+                    onClicked: panel.clear_all()
+                }
+            }
+        }
+    }
+
+    Text {
+        anchors.centerIn: parent
+        visible: root.items.length === 0
+        text: panel.empty_label
+        textFormat: Text.PlainText
+        color: "#8b949e"
+        font.pixelSize: root.unit * 1.8
+    }
+
+    ListView {
+        id: list
+        anchors.top: header.bottom
+        anchors.topMargin: root.unit
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: root.unit * 2
+        anchors.rightMargin: root.unit * 2
+        spacing: root.unit
+        clip: true
+        model: root.items
+
+        delegate: Item {
+            id: row
+            required property var modelData
+            width: list.width
+            height: card.height
+
+            Rectangle {
+                id: card
+                width: parent.width
+                height: content.height + root.unit * 2.4
+                radius: root.unit
+                color: row.modelData.critical ? "#3d1d1d" : "#161b22"
+                border.color: row.modelData.critical ? "#f85149" : "#30363d"
+                border.width: 1
+
+                Column {
+                    id: content
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.margins: root.unit * 1.2
+                    spacing: root.unit * 0.4
+
+                    Item {
+                        width: parent.width
+                        height: appText.height
+                        Text {
+                            id: appText
+                            anchors.left: parent.left
+                            text: row.modelData.app
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                            width: parent.width - ageText.width - root.unit
+                            color: "#8b949e"
+                            font.pixelSize: root.unit * 1.3
+                        }
+                        Text {
+                            id: ageText
+                            anchors.right: parent.right
+                            text: row.modelData.age
+                            textFormat: Text.PlainText
+                            color: "#8b949e"
+                            font.pixelSize: root.unit * 1.3
+                        }
+                    }
+                    Text {
+                        width: parent.width
+                        text: row.modelData.summary
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        maximumLineCount: 2
+                        elide: Text.ElideRight
+                        horizontalAlignment: Text.AlignLeft
+                        color: "#f0f6fc"
+                        font.pixelSize: root.unit * 1.7
+                        font.bold: true
+                    }
+                    Text {
+                        width: parent.width
+                        visible: text !== ""
+                        text: row.modelData.body
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        maximumLineCount: 4
+                        elide: Text.ElideRight
+                        horizontalAlignment: Text.AlignLeft
+                        color: "#c9d1d9"
+                        font.pixelSize: root.unit * 1.5
+                    }
+                }
+
+                // Swipe sideways to dismiss.
+                DragHandler {
+                    id: drag
+                    yAxis.enabled: false
+                    onActiveChanged: {
+                        if (!active) {
+                            if (Math.abs(card.x) > card.width / 3)
+                                panel.dismiss(row.modelData.id);
+                            else
+                                card.x = 0;
+                        }
+                    }
+                }
+                opacity: 1 - Math.min(0.7, Math.abs(x) / width)
+            }
+        }
+    }
+}
