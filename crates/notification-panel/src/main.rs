@@ -57,7 +57,10 @@ fn main() {
         let store = store.clone();
         std::thread::spawn(move || {
             if let Err(e) = run_expiry(&conn, &store) {
-                tracing::error!("expiry stopped: {e}");
+                // Usually the session bus went away. Quit so the shell
+                // starts us again on the new bus.
+                tracing::error!("notifications service lost D-Bus: {e}");
+                std::process::exit(1);
             }
         });
     }

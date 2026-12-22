@@ -20,6 +20,7 @@ mod icons;
 mod launcher;
 mod layout;
 mod lock;
+mod panel;
 mod text;
 
 mod grabs;
@@ -52,6 +53,8 @@ struct Options {
     lock: bool,
     /// Start locked with this lock screen app instead (for development).
     lock_command: Option<String>,
+    /// Run the notifications role (panel pulled down from the top).
+    notifications: bool,
 }
 
 impl Options {
@@ -63,6 +66,7 @@ impl Options {
                     o.command = Some(args.next().ok_or("--command needs a value")?)
                 }
                 "--lock" => o.lock = true,
+                "--notifications" => o.notifications = true,
                 "-l" | "--lock-command" => {
                     o.lock_command = Some(args.next().ok_or("--lock-command needs a value")?)
                 }
@@ -124,14 +128,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     } else if opts.lock {
         data.state.lock.start(lock::Source::from_system());
     }
+    if opts.notifications {
+        data.state.panel.start_from_system();
+    }
     // Watch the lock screen: unlock when it accepts the PIN, start it again
-    // if it ends any other way.
+    // if it ends any other way. Also restart the notifications panel if it ended.
     event_loop.handle().insert_source(
         smithay::reexports::calloop::timer::Timer::from_duration(std::time::Duration::from_millis(
             250,
         )),
         |_, _, data| {
             data.state.check_lock();
+            data.state.check_panel();
             smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
                 std::time::Duration::from_millis(250),
             )

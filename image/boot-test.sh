@@ -325,6 +325,28 @@ if command -v expect >/dev/null; then
 	fi
 	sleep 20 # let the app draw its first frame
 	shot screen-app
+	# Notifications (RFC-0003): an app sends one the standard way, then a swipe
+	# down from the status bar pulls the panel over the app.
+	if phone "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/\$(id -u)/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify 'الرسائل' 0 '' 'سارة' 'وصلت؟ أنا عند الباب' '[]' '{}' 0" \
+		> "$OUT/notify.txt" 2>&1; then
+		echo "PASS  an app can send a notification ($(tr -d '\r\n' < "$OUT/notify.txt"))"
+	else
+		echo "FAIL  an app can send a notification"
+		sed 's/^/      /' "$OUT/notify.txt"
+		shell_log | grep -iE "notification" | tail -n 6 | sed 's/^/      /'
+		fail=1
+	fi
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) 5 $((w / 2)) $((h / 2))" > "$OUT/touch-panel.txt" 2>&1 || true
+	sleep 4
+	if shell_log | grep -q "notifications panel shown"; then
+		echo "PASS  swipe down from the top shows the notifications panel"
+	else
+		echo "FAIL  swipe down from the top shows the notifications panel"
+		sed 's/^/      /' "$OUT/touch-panel.txt"
+		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	shot screen-panel
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	sleep 5
@@ -360,6 +382,21 @@ if command -v expect >/dev/null; then
 				fail=1
 			fi
 		done
+	done
+	# The notifications panel: a picture straight from Qt with sample
+	# notifications, in each language.
+	for lang in ar en; do
+		name=notifications-$lang
+		if phone "PHONEOS_LANG=$lang PHONEOS_NOTIFICATIONS_DEMO=1 QT_QPA_PLATFORM=offscreen PHONEOS_NOTIFICATIONS_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-notification-panel" \
+			> "$OUT/$name.txt" 2>&1 \
+			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+				-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png"; then
+			echo "PASS  notifications panel draws in $lang (QML)"
+		else
+			echo "FAIL  notifications panel draws in $lang (QML)"
+			tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
+			fail=1
+		fi
 	done
 	shell_log > "$OUT/our-shell-log.txt" || true
 	# Everything the phone user's programs logged (apps started from the home
