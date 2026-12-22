@@ -114,3 +114,47 @@ impl Server {
         reason: u32,
     ) -> zbus::Result<()>;
 }
+
+/// Tell apps these notifications closed (for closes that do not come from a
+/// D-Bus call, such as expiry or the user dismissing them in the panel).
+pub fn announce_closed(
+    conn: &zbus::blocking::Connection,
+    ids: &[u32],
+    reason: Reason,
+) -> zbus::Result<()> {
+    let iface = conn.object_server().interface::<_, Server>(PATH)?;
+    for &id in ids {
+        zbus::block_on(Server::notification_closed(
+            iface.signal_emitter(),
+            id,
+            reason as u32,
+        ))?;
+    }
+    Ok(())
+}
+
+/// Start the service on the session bus.
+pub fn start(store: Shared) -> zbus::Result<zbus::blocking::Connection> {
+    let conn = zbus::blocking::connection::Builder::session()?
+        .serve_at(PATH, Server { store })?
+        .name(BUS_NAME)?
+        .build()?;
+    tracing::info!("notifications service ready on {BUS_NAME}");
+    Ok(conn)
+}
+
+/// Close expired notifications and tell their apps, forever (run on its
+/// own thread).
+pub fn run_expiry(conn: &zbus::blocking::Connection, store: &Shared) -> zbus::Result<()> {
+    use std::time::{Duration, Instant};
+    loop {
+        let wait = lock(store)
+            .next_expiry()
+            .map(|t| t.saturating_duration_since(Instant::now()))
+            .unwrap_or(Duration::from_secs(1))
+            .min(Duration::from_secs(1));
+        std::thread::sleep(wait);
+        let gone = lock(store).expire(Instant::now());
+        announce_closed(conn, &gone, Reason::Expired)?;
+    }
+}

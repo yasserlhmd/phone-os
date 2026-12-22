@@ -86,6 +86,8 @@ pub struct Notification {
     pub urgency: Urgency,
     /// When it closes by itself, if ever.
     pub expires: Option<Instant>,
+    /// When it arrived (or was last replaced).
+    pub received: Instant,
 }
 
 /// All notifications currently kept, newest first.
@@ -142,6 +144,7 @@ impl Store {
             body: cut(&req.body, MAX_BODY),
             urgency: req.urgency,
             expires,
+            received: now,
         });
         let mut pushed_out = Vec::new();
         while self.items.len() > MAX_KEPT {
@@ -150,6 +153,11 @@ impl Store {
             }
         }
         (id, pushed_out)
+    }
+
+    /// Close every notification; returns their ids.
+    pub fn clear(&mut self) -> Vec<u32> {
+        self.items.drain(..).map(|n| n.id).collect()
     }
 
     /// Close one notification. Returns false if there was no such id.
@@ -290,6 +298,10 @@ mod tests {
         let (a, _) = s.notify(req("a"), Instant::now());
         assert!(s.close(a));
         assert!(!s.close(a));
+        assert_eq!(s.list().count(), 0);
+        let (b, _) = s.notify(req("b"), Instant::now());
+        let (c, _) = s.notify(req("c"), Instant::now());
+        assert_eq!(s.clear(), [c, b]);
         assert_eq!(s.list().count(), 0);
     }
 

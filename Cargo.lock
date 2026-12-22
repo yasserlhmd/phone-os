@@ -1870,6 +1870,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "phoneos-notification-panel"
+version = "0.1.0"
+dependencies = [
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "phoneos-locale",
+ "phoneos-notifications",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "phoneos-notifications"
 version = "0.1.0"
 dependencies = [
