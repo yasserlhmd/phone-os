@@ -22,25 +22,44 @@ fn example_manifests_parse() {
     assert!(kb.provides_role(Role::Keyboard).is_some());
 }
 
-/// The lock screen manifest and role defaults that the image installs
-/// (RFC-0002) load together and pick our lock screen.
+/// The component manifests and role defaults that the image installs
+/// (RFC-0002, RFC-0003) load together and pick our components.
 #[test]
-fn image_role_files_pick_our_lock_screen() {
+fn image_role_files_pick_our_components() {
     use phoneos_compd::load::{load_registry, Paths};
     use phoneos_roles::{InterfaceVersion, Role};
     let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../image/packages");
+    // The image puts every package's manifest in one folder.
+    let dir = tempfile::tempdir().unwrap();
+    for (pkg, file) in [
+        ("phoneos-lockscreen", "org.phoneos.lockscreen.toml"),
+        (
+            "phoneos-notification-panel",
+            "org.phoneos.notifications.toml",
+        ),
+    ] {
+        std::fs::copy(format!("{root}/{pkg}/{file}"), dir.path().join(file)).unwrap();
+    }
     let paths = Paths {
-        components: format!("{root}/phoneos-lockscreen").into(),
+        components: dir.path().into(),
         defaults: format!("{root}/postmarketos-ui-phoneos/roles.toml").into(),
         chosen: format!("{root}/no-such-file.toml").into(),
         require_root: false,
     };
-    let (reg, warnings) = load_registry(&paths, &[(Role::LockScreen, InterfaceVersion::new(1, 0))]);
+    let v1 = InterfaceVersion::new(1, 0);
+    let (reg, warnings) =
+        load_registry(&paths, &[(Role::LockScreen, v1), (Role::Notifications, v1)]);
     assert!(warnings.is_empty(), "{warnings:?}");
-    let m = reg.active(Role::LockScreen).unwrap();
-    assert_eq!(m.id, "org.phoneos.lockscreen");
+    let lock = reg.active(Role::LockScreen).unwrap();
+    assert_eq!(lock.id, "org.phoneos.lockscreen");
     assert_eq!(
-        m.exec.as_deref(),
+        lock.exec.as_deref(),
         Some(&["/usr/bin/phoneos-lockscreen".to_string()][..])
+    );
+    let notif = reg.active(Role::Notifications).unwrap();
+    assert_eq!(notif.id, "org.phoneos.notifications");
+    assert_eq!(
+        notif.exec.as_deref(),
+        Some(&["/usr/bin/phoneos-notification-panel".to_string()][..])
     );
 }

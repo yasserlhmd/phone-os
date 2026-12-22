@@ -144,10 +144,17 @@ pub fn start(store: Shared) -> zbus::Result<zbus::blocking::Connection> {
 }
 
 /// Close expired notifications and tell their apps, forever (run on its
-/// own thread).
+/// own thread). Returns an error when the bus goes away (for example the
+/// user's D-Bus restarted), so the caller can exit and be started again.
 pub fn run_expiry(conn: &zbus::blocking::Connection, store: &Shared) -> zbus::Result<()> {
     use std::time::{Duration, Instant};
+    let bus = zbus::blocking::fdo::DBusProxy::new(conn)?;
+    let mut last_ping = Instant::now();
     loop {
+        if last_ping.elapsed() >= Duration::from_secs(5) {
+            bus.get_id()?;
+            last_ping = Instant::now();
+        }
         let wait = lock(store)
             .next_expiry()
             .map(|t| t.saturating_duration_since(Instant::now()))

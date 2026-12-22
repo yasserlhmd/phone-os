@@ -1,0 +1,59 @@
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
+#
+# The notifications panel (QML, logic in Rust via CXX-Qt) with the
+# notifications service inside (org.freedesktop.Notifications). The shell
+# shows it when the user swipes down from the top (RFC-0003).
+# image/build.sh builds this from the local checkout (pmbootstrap build --src).
+pkgname=phoneos-notification-panel
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="phone-os notifications panel (QML)"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+depends="qt6-qtdeclarative qt6-qtwayland"
+makedepends="
+	cargo
+	cargo-auditable
+	qt6-qtbase-dev
+	qt6-qtdeclarative-dev
+	"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+# net: cargo fetch needs the network. !check: the unit tests run in CI on the
+# build machine; building them again here, under an emulated CPU, doubles a
+# long C++ and Rust build.
+options="net !check"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+_target="$srcdir/cargo-target"
+
+build() {
+	# cxx-qt-build finds Qt through qmake.
+	if [ -x /usr/lib/qt6/bin/qmake ]; then
+		export QMAKE=/usr/lib/qt6/bin/qmake
+	fi
+	cargo auditable build --frozen --release --target-dir "$_target" -p phoneos-notification-panel
+	mkdir -p "$srcdir"/bin
+	local dir
+	for dir in "$_target"/*/release "$_target"/release; do
+		if [ -f "$dir/phoneos-notification-panel" ]; then
+			cp "$dir/phoneos-notification-panel" "$srcdir"/bin/
+			break
+		fi
+	done
+	[ -f "$srcdir"/bin/phoneos-notification-panel ] || die "phoneos-notification-panel binary not found"
+}
+
+package() {
+	install -Dm755 "$srcdir"/bin/phoneos-notification-panel -t "$pkgdir"/usr/bin/
+	# Fills the notifications role (RFC-0003).
+	install -Dm644 "$builddir"/image/packages/phoneos-notification-panel/org.phoneos.notifications.toml \
+		-t "$pkgdir"/usr/share/phoneos/components/
+}
+
+sha512sums="SKIP"

@@ -62,6 +62,8 @@ pub struct ShellState {
     pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
     /// The lock screen, while the phone is locked.
     pub lock: crate::lock::Lock<Window>,
+    /// The notifications panel (pulled down from the top).
+    pub panel: crate::panel::Panel<Window>,
 }
 
 impl ShellState {
@@ -133,6 +135,7 @@ impl ShellState {
             apps: Default::default(),
             gestures: Default::default(),
             lock: crate::lock::Lock::new(),
+            panel: crate::panel::Panel::default(),
         }
     }
 
@@ -308,19 +311,83 @@ impl ShellState {
         }
     }
 
-    /// Whether the home screen is showing (no app on screen).
+    /// Whether the home screen is showing (no app or panel on screen).
     pub fn at_home(&self) -> bool {
-        self.apps.current().is_none() && !self.lock.is_locked()
+        self.apps.current().is_none() && !self.lock.is_locked() && !self.panel.is_shown()
+    }
+
+    /// Pull the notifications panel down over whatever is on screen.
+    pub fn open_panel(&mut self) {
+        if self.lock.is_locked() || self.panel.is_shown() {
+            return;
+        }
+        let Some(w) = self.panel.show() else {
+            tracing::info!("notifications panel not ready yet");
+            return;
+        };
+        let (x, y) = self
+            .screen_size()
+            .map(|(sw, sh)| {
+                let a = crate::layout::app_area(sw, sh);
+                (a.x, a.y)
+            })
+            .unwrap_or((0, 0));
+        self.space.map_element(w.clone(), (x, y), true);
+        self.space.raise_element(&w, true);
+        if let (Some(k), Some(t)) = (self.seat.get_keyboard(), w.toplevel()) {
+            let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+            k.set_focus(self, Some(t.wl_surface().clone()), serial);
+        }
+        tracing::info!("notifications panel shown");
+        self.raise_lock();
+    }
+
+    /// Put the notifications panel away; back to the app or home screen.
+    pub fn close_panel(&mut self) {
+        let Some(w) = self.panel.hide() else {
+            return;
+        };
+        self.space.unmap_elem(&w);
+        tracing::info!("notifications panel hidden");
+        let sw = crate::apps::Switch {
+            hide: None,
+            show: self.apps.current().cloned(),
+        };
+        self.apply_switch(sw);
+    }
+
+    /// Check on the notifications panel program (restart it if it ended).
+    pub fn check_panel(&mut self) {
+        let window = self.panel.window().cloned();
+        if self.panel.poll() {
+            if let Some(w) = window {
+                self.space.unmap_elem(&w);
+            }
+        }
     }
 
     /// Act on a finished bottom-edge gesture.
     pub fn run_gesture(&mut self, g: crate::gestures::Gesture) {
         use crate::gestures::Gesture;
         tracing::info!(?g, "gesture");
+        if g == Gesture::OpenPanel {
+            self.open_panel();
+            return;
+        }
+        if self.panel.is_shown() {
+            // Any bottom-edge gesture first puts the panel away.
+            self.close_panel();
+            if g == Gesture::Home {
+                let sw = self.apps.home();
+                self.apply_switch(sw);
+            }
+            return;
+        }
         let sw = match g {
             Gesture::Home => self.apps.home(),
             Gesture::PreviousApp => self.apps.previous(),
             Gesture::NextApp => self.apps.next(),
+            Gesture::OpenPanel => return,
         };
         self.apply_switch(sw);
     }

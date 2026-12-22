@@ -8,3 +8,4 @@ next number, and open a pull request. When it is merged, it is accepted.
 |---|---|---|
 | 0001 | [Component and role model](0001-component-and-role-model.md) | Accepted |
 | 0002 | [Running role components](0002-running-role-components.md) | Accepted |
+| 0003 | [The notifications role, interface 1](0003-notifications-role.md) | Proposed (waiting for Yaser) |

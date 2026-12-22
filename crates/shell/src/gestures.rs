@@ -1,7 +1,8 @@
-//! Phone gestures on the bottom edge, kept free of Smithay so they can be
+//! Phone gestures on the screen edges, kept free of Smithay so they can be
 //! unit tested.
 //!
-//! - Swipe up from the gesture area: go home.
+//! - Swipe down from the status bar: open the notifications panel.
+//! - Swipe up from the gesture area: go home (and close the panel).
 //! - Swipe sideways along the gesture area: previous or next app. The
 //!   direction mirrors in right-to-left languages, like the rest of the screen.
 //!
@@ -9,7 +10,7 @@
 
 use phoneos_locale::Direction;
 
-use crate::layout::GESTURE_AREA;
+use crate::layout::{GESTURE_AREA, STATUS_BAR};
 
 /// Extra pixels above the gesture area that still start a gesture, so a
 /// thumb doesn't have to hit the thin strip exactly.
@@ -24,6 +25,8 @@ pub enum Gesture {
     PreviousApp,
     /// The app opened after the current one.
     NextApp,
+    /// Pull the notifications panel down.
+    OpenPanel,
 }
 
 /// Follows one finger that started on the bottom edge. `S` identifies the
@@ -36,6 +39,8 @@ pub struct Tracker<S> {
 #[derive(Debug)]
 struct Track<S> {
     slot: S,
+    /// Started on the status bar (top edge) rather than the bottom edge.
+    from_top: bool,
     start: (f64, f64),
     last: (f64, f64),
 }
@@ -43,6 +48,19 @@ struct Track<S> {
 /// True when a touch at height `y` on a screen `screen_h` tall starts a gesture.
 pub fn starts_gesture(y: f64, screen_h: i32) -> bool {
     y >= f64::from(screen_h - GESTURE_AREA - EDGE_SLOP)
+}
+
+/// True when a touch at height `y` starts a gesture on the top edge: on the
+/// status bar itself, so apps keep every touch in their own area.
+pub fn starts_top_gesture(y: f64) -> bool {
+    y < f64::from(STATUS_BAR)
+}
+
+/// Decide what a finger movement that started on the top edge means.
+pub fn classify_top(start: (f64, f64), end: (f64, f64), screen_h: i32) -> Option<Gesture> {
+    let down = end.1 - start.1;
+    let min_down = (f64::from(screen_h) * 0.12).max(60.0);
+    (down >= min_down && down >= (end.0 - start.0).abs()).then_some(Gesture::OpenPanel)
 }
 
 /// Decide what a finger movement from `start` to `end` means.
@@ -79,13 +97,21 @@ pub fn classify(
 
 impl<S: Copy + PartialEq> Tracker<S> {
     /// A finger touched down. Returns true when the shell takes this finger
-    /// (it started on the bottom edge), so the app must not get it.
+    /// (it started on the bottom or top edge), so the app must not get it.
     pub fn down(&mut self, slot: S, pos: (f64, f64), screen_h: i32) -> bool {
-        if self.active.is_some() || !starts_gesture(pos.1, screen_h) {
+        if self.active.is_some() {
             return false;
         }
+        let from_top = if starts_gesture(pos.1, screen_h) {
+            false
+        } else if starts_top_gesture(pos.1) {
+            true
+        } else {
+            return false;
+        };
         self.active = Some(Track {
             slot,
+            from_top,
             start: pos,
             last: pos,
         });
@@ -114,7 +140,11 @@ impl<S: Copy + PartialEq> Tracker<S> {
     ) -> Option<Option<Gesture>> {
         match &self.active {
             Some(t) if t.slot == slot => {
-                let g = classify(t.start, t.last, screen_w, screen_h, dir);
+                let g = if t.from_top {
+                    classify_top(t.start, t.last, screen_h)
+                } else {
+                    classify(t.start, t.last, screen_w, screen_h, dir)
+                };
                 self.active = None;
                 Some(g)
             }
@@ -192,5 +222,36 @@ mod tests {
         assert_eq!(t.up(3, W, H, Direction::Ltr), None);
         assert_eq!(t.up(2, W, H, Direction::Ltr), Some(Some(Gesture::Home)));
         assert_eq!(t.up(2, W, H, Direction::Ltr), None, "already finished");
+    }
+
+    #[test]
+    fn swipe_down_from_the_top_opens_the_panel() {
+        assert!(starts_top_gesture(5.0));
+        assert!(!starts_top_gesture(f64::from(H / 2)));
+        assert_eq!(
+            classify_top((180.0, 10.0), (175.0, 300.0), H),
+            Some(Gesture::OpenPanel)
+        );
+        assert_eq!(
+            classify_top((180.0, 10.0), (180.0, 40.0), H),
+            None,
+            "too short"
+        );
+        assert_eq!(
+            classify_top((20.0, 10.0), (340.0, 120.0), H),
+            None,
+            "mostly sideways"
+        );
+        let mut t = Tracker::default();
+        assert!(t.down(1, (180.0, 10.0), H));
+        assert!(t.motion(1, (180.0, 400.0)));
+        assert_eq!(
+            t.up(1, W, H, Direction::Rtl),
+            Some(Some(Gesture::OpenPanel))
+        );
+        // A swipe up that started at the top is not "home".
+        assert!(t.down(2, (180.0, 30.0), H));
+        assert!(t.motion(2, (180.0, 0.0)));
+        assert_eq!(t.up(2, W, H, Direction::Ltr), Some(None));
     }
 }

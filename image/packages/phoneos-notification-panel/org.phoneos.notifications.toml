@@ -1,0 +1,10 @@
+# Component manifest (RFC-0001, RFC-0002, RFC-0003): our notifications panel
+# fills the notifications role, interface version 1. Installed to
+# /usr/share/phoneos/components/.
+id = "org.phoneos.notifications"
+name = "phone-os notifications"
+version = "0.1.0"
+provides = ["role:notifications@1"]
+permissions = ["dbus:org.freedesktop.Notifications"]
+stability = "beta"
+exec = ["/usr/bin/phoneos-notification-panel"]

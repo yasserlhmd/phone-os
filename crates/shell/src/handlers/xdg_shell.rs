@@ -68,6 +68,13 @@ impl XdgShellHandler for ShellState {
             self.raise_lock();
             return;
         }
+        if pid.is_some_and(|p| self.panel.owns_pid(p)) {
+            // The notifications panel: hidden until pulled down.
+            tracing::info!("notifications panel ready");
+            self.space.unmap_elem(&window);
+            self.panel.set_window(window);
+            return;
+        }
         let sw = self.apps.open(window);
         self.apply_switch(sw);
     }
@@ -85,6 +92,24 @@ impl XdgShellHandler for ShellState {
             // until then nothing else may show.
             self.raise_lock();
             self.check_lock();
+            return;
+        }
+        let panel = self
+            .panel
+            .window()
+            .filter(|w| w.toplevel() == Some(&surface))
+            .cloned();
+        if let Some(w) = panel {
+            let was_shown = self.panel.is_shown();
+            self.space.unmap_elem(&w);
+            self.panel.window_closed(&w);
+            if was_shown {
+                let sw = crate::apps::Switch {
+                    hide: None,
+                    show: self.apps.current().cloned(),
+                };
+                self.apply_switch(sw);
+            }
             return;
         }
         let closed = self.apps.find(|w| w.toplevel() == Some(&surface)).cloned();

@@ -20,7 +20,7 @@ jobs:
     permissions:
       # Only to push screenshots to the boot-test-media branch (see the last steps).
       contents: write
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
       # pmbootstrap sets up arm64 emulation (binfmt + qemu) by itself.

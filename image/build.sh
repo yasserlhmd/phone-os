@@ -95,6 +95,7 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 # The lock screen first: the shell package depends on it, and a --src
 # build refuses to start while a dependency still needs building.
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-lockscreen
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-notification-panel
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
 pmb install --password "$PASSWORD"
 

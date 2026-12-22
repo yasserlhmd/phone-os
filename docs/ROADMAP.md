@@ -118,8 +118,9 @@ broken update rolls back by itself.
   Linux way (freedesktop notifications over D-Bus); we keep the list, with
   Do Not Disturb (only urgent ones pop up).
 - The notifications panel (QML): the list newest first, swipe one away or
-  clear all, and a Do Not Disturb switch, in Arabic and English. Next: the
-  shell opens it with a swipe down from the top.
+  clear all, and a Do Not Disturb switch, in Arabic and English.
+- The shell runs the panel as the notifications role (RFC-0003) and shows it
+  when you swipe down from the status bar; a swipe up puts it away.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

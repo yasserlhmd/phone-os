@@ -3,3 +3,4 @@
 # /etc/phoneos/roles.toml under [chosen]; both must be owned by root.
 [defaults]
 lock-screen = "org.phoneos.lockscreen"
+notifications = "org.phoneos.notifications"
