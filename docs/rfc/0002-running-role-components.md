@@ -1,6 +1,6 @@
 # RFC-0002: Running role components, starting with the lock screen
 
-- Status: Proposed 2026-12-19. Merged under Yaser's standing merge rule; waiting for Yaser to confirm or change it.
+- Status: Accepted 2026-12-22 by Yaser (code in `crates/compd/src/load.rs` and `crates/shell/src/lock.rs`)
 - Author: Claude, for Yaser
 - Date: 2026-12-19
 
