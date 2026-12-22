@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 50759476049 (branch main), 2026-12-21 10:57 UTC.
+Latest run: 51170076620 (branch claude/project-thread-pif1sk), 2026-12-22 23:26 UTC.
 
 - gestures.gif
 
@@ -18,6 +18,12 @@ Latest run: 50759476049 (branch main), 2026-12-21 10:57 UTC.
 - lock-pin-en.png
 
   ![lock-pin-en.png](latest/lock-pin-en.png)
+- notifications-ar.png
+
+  ![notifications-ar.png](latest/notifications-ar.png)
+- notifications-en.png
+
+  ![notifications-en.png](latest/notifications-en.png)
 - [our-shell-log.txt](latest/our-shell-log.txt)
 - screen-app.png
 
@@ -46,6 +52,9 @@ Latest run: 50759476049 (branch main), 2026-12-21 10:57 UTC.
 - screen-ours.png
 
   ![screen-ours.png](latest/screen-ours.png)
+- screen-panel.png
+
+  ![screen-panel.png](latest/screen-panel.png)
 - screen.png
 
   ![screen.png](latest/screen.png)
