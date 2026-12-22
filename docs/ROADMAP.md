@@ -114,6 +114,9 @@ broken update rolls back by itself.
   (the lock-screen role). If a lock screen the user picked keeps crashing,
   ours takes over after 3 tries; the phone stays locked throughout. The boot
   test checks it.
+- 2026-12-22: notifications service. Apps send notifications the standard
+  Linux way (freedesktop notifications over D-Bus); we keep the list, with
+  Do Not Disturb (only urgent ones pop up). The panel that shows them is next.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
