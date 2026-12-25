@@ -1855,6 +1855,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "phoneos-keyboard-screen"
+version = "0.1.0"
+dependencies = [
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "phoneos-keyboard",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "phoneos-locale"
 version = "0.1.0"
 dependencies = [

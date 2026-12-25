@@ -62,10 +62,10 @@ any character, Arabic included, in GTK and Qt apps.
 
 ### Our component
 
-`phoneos-keyboard` (QML): English (QWERTY) and Arabic layouts, a key to
+`phoneos-keyboard-screen` (QML): English (QWERTY) and Arabic layouts, a key to
 switch between them, Shift, a numbers and symbols page (Arabic digits in
 Arabic), Backspace, Space and Enter. Layouts live in Rust
-(`crates/keyboard`) so they can be tested.
+(`crates/keyboard`, package `phoneos-keyboard`) so they can be tested.
 
 ### Shipped with the image
 

@@ -33,7 +33,7 @@ jobs:
       - name: Unit tests
         run: cargo test --workspace --locked
       - name: Builds for the phone's CPU (arm64, musl like Nura)
-        run: cargo check --workspace --exclude phoneos-shell --exclude phoneos-lockscreen --exclude phoneos-notification-panel --locked --target aarch64-unknown-linux-musl
+        run: cargo check --workspace --exclude phoneos-shell --exclude phoneos-lockscreen --exclude phoneos-notification-panel --exclude phoneos-keyboard-screen --locked --target aarch64-unknown-linux-musl
 
   licenses:
     name: Licences and known vulnerabilities

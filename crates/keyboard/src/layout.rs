@@ -81,8 +81,16 @@ pub struct Key {
 }
 
 fn text(s: &str) -> Key {
+    // A mark (fatha, shadda...) is invisible on its own, so its key shows
+    // it on a tatweel; it still types only the mark.
+    let mark = s.chars().all(|c| ('\u{64b}'..='\u{655}').contains(&c));
+    let label = if mark {
+        format!("\u{640}{s}")
+    } else {
+        s.to_string()
+    };
     Key {
-        label: s.to_string(),
+        label,
         action: Action::Text(s.to_string()),
         width: 1.0,
     }
@@ -229,6 +237,13 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn marks_show_on_a_tatweel_but_type_alone() {
+        let shadda = text("\u{651}");
+        assert_eq!(shadda.label, "\u{640}\u{651}");
+        assert_eq!(shadda.action, Action::Text("\u{651}".into()));
     }
 
     #[test]
