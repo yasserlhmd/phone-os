@@ -125,6 +125,10 @@ broken update rolls back by itself.
   home screen) for a few seconds; tapping one opens the panel. No pop-ups
   while locked, in Do Not Disturb (except urgent ones) or for low-urgency
   notifications.
+- 2026-12-25: keyboard design (RFC-0004): the keyboard draws its keys in QML
+  and tells the shell what was typed; the shell types it into the app, so
+  Arabic works in every app. Arabic and English layouts are written and
+  tested; the keyboard screen comes next.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

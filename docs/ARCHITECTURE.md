@@ -38,6 +38,7 @@ Each layer only calls the layer below it. Nothing skips a layer.
 | `phoneos-shell` | **Experiment.** Our future screen manager (Wayland compositor) on Smithay; apps fill the screen between status bar and gesture area | Wayland apps; runs in a desktop window or on the real screen (opt-in session in the image) | phase 4 |
 | `phoneos-notifications` | Notifications service: apps send notifications over the standard freedesktop D-Bus interface; keeps the list the panel shows, with Do Not Disturb | apps over D-Bus; later the notifications panel (QML) | phase 4 |
 | `phoneos-notification-panel` | The notifications and quick settings panel (QML), with the notifications service running inside it | the shell shows it; apps over D-Bus | phase 4 |
+| `phoneos-keyboard` | On-screen keyboard parts with no screen: Arabic and English layouts, the messages the keyboard sends the shell, and the keymap the shell types any character with (RFC-0004) | the keyboard (QML) and the shell | phase 4 |
 
 Crates we expect to add, each through a small RFC:
 
