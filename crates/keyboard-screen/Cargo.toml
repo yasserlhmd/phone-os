@@ -1,0 +1,30 @@
+[package]
+name = "phoneos-keyboard-screen"
+description = "The on-screen keyboard (QML): Arabic and English, fills the keyboard role"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
+phoneos-keyboard = { path = "../keyboard" }
+serde_json.workspace = true
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+
+[build-dependencies]
+cxx-qt-build = "0.10"
+
+# The Qt bridge is generated code that needs unsafe; everything else stays safe.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

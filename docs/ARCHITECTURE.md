@@ -39,6 +39,7 @@ Each layer only calls the layer below it. Nothing skips a layer.
 | `phoneos-notifications` | Notifications service: apps send notifications over the standard freedesktop D-Bus interface; keeps the list the panel shows, with Do Not Disturb | apps over D-Bus; later the notifications panel (QML) | phase 4 |
 | `phoneos-notification-panel` | The notifications and quick settings panel (QML), with the notifications service running inside it | the shell shows it; apps over D-Bus | phase 4 |
 | `phoneos-keyboard` | On-screen keyboard parts with no screen: Arabic and English layouts, the messages the keyboard sends the shell, and the keymap the shell types any character with (RFC-0004) | the keyboard (QML) and the shell | phase 4 |
+| `phoneos-keyboard-screen` | The on-screen keyboard (QML) in Arabic and English; writes what was typed to the shell's pipe (RFC-0004) | the shell shows it and types for it | phase 4 |
 
 Crates we expect to add, each through a small RFC:
 
