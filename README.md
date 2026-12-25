@@ -1,11 +1,17 @@
 # Boot-test screenshots
 
-Latest run: 51798909623 (branch claude/project-thread-pif1sk), 2026-12-25 16:42 UTC.
+Latest run: 51820408647 (branch claude/project-thread-pif1sk), 2026-12-25 20:07 UTC.
 
 - gestures.gif
 
   ![gestures.gif](latest/gestures.gif)
 - [gestures.mp4](latest/gestures.mp4)
+- keyboard-ar.png
+
+  ![keyboard-ar.png](latest/keyboard-ar.png)
+- keyboard-en.png
+
+  ![keyboard-en.png](latest/keyboard-en.png)
 - lock-ar.png
 
   ![lock-ar.png](latest/lock-ar.png)
@@ -40,6 +46,12 @@ Latest run: 51798909623 (branch claude/project-thread-pif1sk), 2026-12-25 16:42 
 - screen-home.png
 
   ![screen-home.png](latest/screen-home.png)
+- screen-keyboard-typed.png
+
+  ![screen-keyboard-typed.png](latest/screen-keyboard-typed.png)
+- screen-keyboard.png
+
+  ![screen-keyboard.png](latest/screen-keyboard.png)
 - screen-lock-en-pin.png
 
   ![screen-lock-en-pin.png](latest/screen-lock-en-pin.png)
