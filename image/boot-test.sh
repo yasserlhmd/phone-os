@@ -329,6 +329,7 @@ if command -v expect >/dev/null; then
 	# so its pop-up stays up 10 s), it pops up over the app, and tapping the
 	# pop-up pulls the panel down. Each command over SSH takes seconds here,
 	# so the tap waits on the phone itself for the pop-up, then taps.
+	# shellcheck disable=SC2016 # these lines run on the phone, not here
 	printf '%s\n' \
 		'for i in $(seq 1 120); do' \
 		'  journalctl -b -o cat SYSLOG_IDENTIFIER=phoneos-shell | grep -q "notification pop-up opened" && break' \
