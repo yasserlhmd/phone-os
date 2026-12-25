@@ -45,6 +45,7 @@ pub fn init_winit(
     output.set_preferred(mode);
 
     state.space.map_output(&output, (0, 0));
+    state.popup_space.map_output(&output, (0, 0));
 
     let mut damage_tracker = OutputDamageTracker::from_output(&output);
 
@@ -90,7 +91,9 @@ pub fn init_winit(
                             &mut framebuffer,
                             1.0,
                             0,
-                            [&state.space],
+                            // Desktop test mode: the pop-up shows over apps
+                            // (the home screen still covers it here).
+                            [&state.popup_space, &state.space],
                             &bars,
                             &mut damage_tracker,
                             [0.1, 0.1, 0.1, 1.0],
@@ -99,16 +102,21 @@ pub fn init_winit(
                     }
                     backend.submit(Some(&[damage])).unwrap();
 
-                    state.space.elements().for_each(|window| {
-                        window.send_frame(
-                            &output,
-                            state.start_time.elapsed(),
-                            Some(Duration::ZERO),
-                            |_, _| Some(output.clone()),
-                        )
-                    });
+                    state
+                        .space
+                        .elements()
+                        .chain(state.popup_space.elements())
+                        .for_each(|window| {
+                            window.send_frame(
+                                &output,
+                                state.start_time.elapsed(),
+                                Some(Duration::ZERO),
+                                |_, _| Some(output.clone()),
+                            )
+                        });
 
                     state.space.refresh();
+                    state.popup_space.refresh();
                     state.popups.cleanup();
                     let _ = display.flush_clients();
 

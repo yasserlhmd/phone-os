@@ -121,6 +121,10 @@ broken update rolls back by itself.
   clear all, and a Do Not Disturb switch, in Arabic and English.
 - The shell runs the panel as the notifications role (RFC-0003) and shows it
   when you swipe down from the status bar; a swipe up puts it away.
+- 2026-12-25: new notifications pop up as a banner over apps (and over the
+  home screen) for a few seconds; tapping one opens the panel. No pop-ups
+  while locked, in Do Not Disturb (except urgent ones) or for low-urgency
+  notifications.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

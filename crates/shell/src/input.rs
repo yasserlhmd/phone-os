@@ -39,6 +39,11 @@ impl ShellState {
                 if !self.lock.is_locked() && self.gestures.down(event.slot(), (pos.x, pos.y), h) {
                     return; // the shell keeps this finger
                 }
+                // A tap on a notification pop-up opens the panel.
+                if !self.lock.is_locked() && self.on_popup(pos.x, pos.y) {
+                    self.popup_press = Some(event.slot());
+                    return;
+                }
                 if self.at_home() {
                     if let Some(app) = self.home.hit(pos.x, pos.y, w, h).cloned() {
                         self.home_press = Some((event.slot(), app));
@@ -69,6 +74,9 @@ impl ShellState {
                 if self.gestures.motion(event.slot(), (pos.x, pos.y)) {
                     return;
                 }
+                if self.popup_press == Some(event.slot()) {
+                    return;
+                }
                 let Some(touch) = self.seat.get_touch() else {
                     return;
                 };
@@ -92,6 +100,12 @@ impl ShellState {
                     if let Some(g) = result {
                         self.run_gesture(g);
                     }
+                    return;
+                }
+                if self.popup_press == Some(event.slot()) {
+                    self.popup_press = None;
+                    tracing::info!("notification pop-up tapped");
+                    self.open_panel();
                     return;
                 }
                 if let Some((slot, app)) = self.home_press.take() {
@@ -121,6 +135,7 @@ impl ShellState {
             }
             InputEvent::TouchCancel { .. } => {
                 self.gestures.cancel();
+                self.popup_press = None;
                 if let Some(touch) = self.seat.get_touch() {
                     touch.cancel(self);
                 }

@@ -154,6 +154,7 @@ pub fn init_udev(
     output.change_current_state(Some(out_mode), None, None, Some((0, 0).into()));
     output.set_preferred(out_mode);
     data.state.space.map_output(&output, (0, 0));
+    data.state.popup_space.map_output(&output, (0, 0));
 
     let allocator = GbmAllocator::new(
         gbm.clone(),
@@ -324,12 +325,20 @@ fn render(data: &mut CalloopData) {
     let Some(mode) = udev.output.current_mode() else {
         return;
     };
-    let mut elements: Vec<Elem> = state
-        .bars
-        .elements(&mut udev.renderer, mode.size.w, mode.size.h)
-        .into_iter()
-        .map(ShellElement::Bar)
-        .collect();
+    // Front to back: a notification pop-up, our bars (and the home
+    // screen), then apps.
+    let mut elements: Vec<Elem> =
+        match space_render_elements(&mut udev.renderer, [&state.popup_space], &udev.output, 1.0) {
+            Ok(e) => e.into_iter().map(ShellElement::Space).collect(),
+            Err(_) => Vec::new(),
+        };
+    elements.extend(
+        state
+            .bars
+            .elements(&mut udev.renderer, mode.size.w, mode.size.h)
+            .into_iter()
+            .map(ShellElement::Bar),
+    );
     if state.at_home() {
         let home = state
             .home
@@ -361,15 +370,20 @@ fn render(data: &mut CalloopData) {
 
     let output = udev.output.clone();
     let handle = udev.handle.clone();
-    state.space.elements().for_each(|window| {
-        window.send_frame(
-            &output,
-            state.start_time.elapsed(),
-            Some(Duration::ZERO),
-            |_, _| Some(output.clone()),
-        )
-    });
+    state
+        .space
+        .elements()
+        .chain(state.popup_space.elements())
+        .for_each(|window| {
+            window.send_frame(
+                &output,
+                state.start_time.elapsed(),
+                Some(Duration::ZERO),
+                |_, _| Some(output.clone()),
+            )
+        });
     state.space.refresh();
+    state.popup_space.refresh();
     state.popups.cleanup();
     let _ = data.display_handle.flush_clients();
 

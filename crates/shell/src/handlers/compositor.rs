@@ -37,13 +37,20 @@ impl CompositorHandler for ShellState {
             if let Some(window) = self
                 .space
                 .elements()
+                .chain(self.popup_space.elements())
                 .find(|w| w.toplevel().unwrap().wl_surface() == &root)
             {
                 window.on_commit();
             }
         };
 
-        xdg_shell::handle_commit(&mut self.popups, &self.space, surface);
+        let windows = self
+            .space
+            .elements()
+            .chain(self.popup_space.elements())
+            .chain(self.panel.window())
+            .chain(self.panel.popup());
+        xdg_shell::handle_commit(&mut self.popups, windows, surface);
         resize_grab::handle_commit(&mut self.space, surface);
     }
 }

@@ -31,18 +31,96 @@ Window {
         running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: panel.refresh()
+        onTriggered: {
+            // On screen (the shell makes us active): what we list is seen.
+            // (Not in screenshot tests, which show both windows at once.)
+            if (root.active && panel.snapshot === "")
+                panel.mark_seen();
+            else
+                panel.refresh();
+        }
     }
 
-    // Screenshot tests: draw once, save a picture, quit.
+    // Screenshot tests: draw once, save pictures of the panel and the
+    // pop-up ("<name>-popup.png"), quit.
     Timer {
         interval: 800
         running: panel.snapshot !== ""
-        onTriggered: root.contentItem.grabToImage(function (result) {
-            result.saveToFile(panel.snapshot);
-            console.log("phoneos-notification-panel: saved " + panel.snapshot);
-            Qt.quit();
+        onTriggered: popupWindow.contentItem.grabToImage(function (pop) {
+            var popFile = panel.snapshot.replace(/\.png$/, "") + "-popup.png";
+            pop.saveToFile(popFile);
+            console.log("phoneos-notification-panel: saved " + popFile);
+            root.contentItem.grabToImage(function (result) {
+                result.saveToFile(panel.snapshot);
+                console.log("phoneos-notification-panel: saved " + panel.snapshot);
+                Qt.quit();
+            });
         })
+    }
+
+    // The pop-up banner for a new notification: a second, small window
+    // that the shell shows over apps under the status bar. It opens while
+    // there is something new and closes by itself after a few seconds.
+    // Tapping it opens the panel (the shell does that).
+    Window {
+        id: popupWindow
+        visible: panel.popup_shown
+        title: "phoneos-notification-popup"
+        flags: Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
+        width: Math.max(root.unit * 20, root.width - root.unit * 2)
+        height: popupContent.height + root.unit * 2.4
+        color: "transparent"
+        LayoutMirroring.enabled: panel.rtl
+        LayoutMirroring.childrenInherit: true
+
+        Rectangle {
+            anchors.fill: parent
+            radius: root.unit
+            color: panel.popup_critical ? "#3d1d1d" : "#161b22"
+            border.color: panel.popup_critical ? "#f85149" : "#4f8cff"
+            border.width: 1
+
+            Column {
+                id: popupContent
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: root.unit * 1.2
+                spacing: root.unit * 0.4
+
+                Text {
+                    width: parent.width
+                    text: panel.popup_app
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignLeft
+                    color: "#8b949e"
+                    font.pixelSize: root.unit * 1.3
+                }
+                Text {
+                    width: parent.width
+                    text: panel.popup_summary
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignLeft
+                    color: "#f0f6fc"
+                    font.pixelSize: root.unit * 1.7
+                    font.bold: true
+                }
+                Text {
+                    width: parent.width
+                    visible: text !== ""
+                    text: panel.popup_body
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignLeft
+                    color: "#c9d1d9"
+                    font.pixelSize: root.unit * 1.5
+                }
+            }
+        }
     }
 
     Column {

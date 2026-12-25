@@ -1,7 +1,7 @@
 use smithay::{
     delegate_xdg_shell,
     desktop::{
-        find_popup_root_surface, get_popup_toplevel_coords, PopupKind, PopupManager, Space, Window,
+        find_popup_root_surface, get_popup_toplevel_coords, PopupKind, PopupManager, Window,
     },
     input::{
         pointer::{Focus, GrabStartData as PointerGrabStartData},
@@ -69,10 +69,23 @@ impl XdgShellHandler for ShellState {
             return;
         }
         if pid.is_some_and(|p| self.panel.owns_pid(p)) {
-            // The notifications panel: hidden until pulled down.
-            tracing::info!("notifications panel ready");
             self.space.unmap_elem(&window);
-            self.panel.set_window(window);
+            if self.panel.add_window(window.clone()) {
+                // A pop-up banner: its own height, under the status bar,
+                // not maximized, never given the keyboard.
+                if let (Some((w, _)), Some(t)) = (self.screen_size(), window.toplevel()) {
+                    let a = crate::layout::popup_area(w);
+                    t.with_pending_state(|state| {
+                        state.size = Some((a.w, 0).into());
+                        state.states.unset(xdg_toplevel::State::Maximized);
+                    });
+                }
+                tracing::info!("notification pop-up opened");
+                self.place_popup();
+            } else {
+                // The notifications panel: hidden until pulled down.
+                tracing::info!("notifications panel ready");
+            }
             return;
         }
         let sw = self.apps.open(window);
@@ -92,6 +105,17 @@ impl XdgShellHandler for ShellState {
             // until then nothing else may show.
             self.raise_lock();
             self.check_lock();
+            return;
+        }
+        let popup = self
+            .panel
+            .popup()
+            .filter(|w| w.toplevel() == Some(&surface))
+            .cloned();
+        if let Some(w) = popup {
+            self.popup_space.unmap_elem(&w);
+            self.panel.popup_closed(&w);
+            tracing::info!("notification pop-up closed");
             return;
         }
         let panel = self
@@ -237,10 +261,16 @@ fn check_grab(
 }
 
 /// Should be called on `WlSurface::commit`
-pub fn handle_commit(popups: &mut PopupManager, space: &Space<Window>, surface: &WlSurface) {
+/// `windows` must include every toplevel we know, also ones not on screen
+/// (the hidden notifications panel and the pop-up), so each gets its first
+/// configure and can draw.
+pub fn handle_commit<'a>(
+    popups: &mut PopupManager,
+    mut windows: impl Iterator<Item = &'a Window>,
+    surface: &WlSurface,
+) {
     // Handle toplevel commits.
-    if let Some(window) = space
-        .elements()
+    if let Some(window) = windows
         .find(|w| w.toplevel().unwrap().wl_surface() == surface)
         .cloned()
     {

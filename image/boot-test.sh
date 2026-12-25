@@ -325,9 +325,24 @@ if command -v expect >/dev/null; then
 	fi
 	sleep 20 # let the app draw its first frame
 	shot screen-app
-	# Notifications (RFC-0003): an app sends one the standard way, then a swipe
-	# down from the status bar pulls the panel over the app.
-	if phone "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/\$(id -u)/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify 'الرسائل' 0 '' 'سارة' 'وصلت؟ أنا عند الباب' '[]' '{}' 0" \
+	# Notifications (RFC-0003): an app sends one the standard way (critical,
+	# so its pop-up stays up 10 s), it pops up over the app, and tapping the
+	# pop-up pulls the panel down. Each command over SSH takes seconds here
+	# and Qt needs a few seconds to draw in the VM, so a script on the phone
+	# waits for the pop-up, gives it time to draw, then taps.
+	# shellcheck disable=SC2016 # these lines run on the phone, not here
+	printf '%s\n' \
+		'for i in $(seq 1 120); do' \
+		'  journalctl -b -o cat SYSLOG_IDENTIFIER=phoneos-shell | grep -q "notification pop-up opened" && break' \
+		'  sleep 0.5' \
+		'done' \
+		'sleep 6' \
+		"python3 /tmp/fake-touch.py $w $h tap $((w / 2)) 60" > "$OUT/tap-popup.sh"
+	sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o LogLevel=ERROR "$OUT/tap-popup.sh" user@localhost:/tmp/tap-popup.sh || true
+	as_root "sh /tmp/tap-popup.sh" > "$OUT/touch-popup.txt" 2>&1 &
+	tap_pid=$!
+	if phone "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/\$(id -u)/bus gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify 'الرسائل' 0 '' 'سارة' 'وصلت؟ أنا عند الباب' '[]' \"{'urgency': <byte 2>}\" 0" \
 		> "$OUT/notify.txt" 2>&1; then
 		echo "PASS  an app can send a notification ($(tr -d '\r\n' < "$OUT/notify.txt"))"
 	else
@@ -336,9 +351,33 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "notification" | tail -n 6 | sed 's/^/      /'
 		fail=1
 	fi
+	sleep 4
+	shot screen-popup
+	wait "$tap_pid" || true
+	sleep 4
+	if shell_log | grep -q "notification pop-up opened"; then
+		echo "PASS  a new notification pops up over the app"
+	else
+		echo "FAIL  a new notification pops up over the app"
+		shell_log | grep -iE "notification" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	if shell_log | grep -q "notification pop-up tapped" && shell_log | grep -q "notifications panel shown"; then
+		echo "PASS  tapping the pop-up shows the notifications panel"
+	else
+		echo "FAIL  tapping the pop-up shows the notifications panel"
+		sed 's/^/      /' "$OUT/touch-popup.txt"
+		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	shot screen-panel
+	# Push the panel away (swipe up from the bottom), then pull it down again
+	# from the status bar.
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
+	sleep 3
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) 5 $((w / 2)) $((h / 2))" > "$OUT/touch-panel.txt" 2>&1 || true
 	sleep 4
-	if shell_log | grep -q "notifications panel shown"; then
+	if [ "$(shell_log | grep -c "notifications panel shown" || true)" -ge 2 ]; then
 		echo "PASS  swipe down from the top shows the notifications panel"
 	else
 		echo "FAIL  swipe down from the top shows the notifications panel"
@@ -346,7 +385,6 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
 		fail=1
 	fi
-	shot screen-panel
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	sleep 5
@@ -390,10 +428,12 @@ if command -v expect >/dev/null; then
 		if phone "PHONEOS_LANG=$lang PHONEOS_NOTIFICATIONS_DEMO=1 QT_QPA_PLATFORM=offscreen PHONEOS_NOTIFICATIONS_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-notification-panel" \
 			> "$OUT/$name.txt" 2>&1 \
 			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-				-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png"; then
-			echo "PASS  notifications panel draws in $lang (QML)"
+				-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png" \
+			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+				-o LogLevel=ERROR "user@localhost:/tmp/$name-popup.png" "$OUT/$name-popup.png"; then
+			echo "PASS  notifications panel and pop-up draw in $lang (QML)"
 		else
-			echo "FAIL  notifications panel draws in $lang (QML)"
+			echo "FAIL  notifications panel and pop-up draw in $lang (QML)"
 			tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
 			fail=1
 		fi

@@ -34,6 +34,20 @@ pub fn app_area(screen_w: i32, screen_h: i32) -> Rect {
     }
 }
 
+/// Gap around a notification pop-up, in logical pixels.
+pub const POPUP_MARGIN: i32 = 8;
+
+/// Where a notification pop-up goes: just under the status bar, as wide as
+/// the screen less a margin. Its height is the pop-up's own (`h` is 0).
+pub fn popup_area(screen_w: i32) -> Rect {
+    Rect {
+        x: POPUP_MARGIN,
+        y: STATUS_BAR + POPUP_MARGIN,
+        w: (screen_w - 2 * POPUP_MARGIN).max(1),
+        h: 0,
+    }
+}
+
 /// Mirror a rectangle for right-to-left layouts (Arabic). Elements placed
 /// from the left in English are placed from the right in Arabic.
 pub fn mirror(rect: Rect, screen_w: i32, dir: Direction) -> Rect {
@@ -63,6 +77,13 @@ mod tests {
                 h: 908
             }
         );
+    }
+
+    #[test]
+    fn popup_sits_under_the_status_bar() {
+        let p = popup_area(432);
+        assert_eq!((p.x, p.y, p.w), (8, 40, 416));
+        assert_eq!(popup_area(4).w, 1, "never zero or negative");
     }
 
     #[test]
