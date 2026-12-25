@@ -43,6 +43,7 @@ fetch() { # url ref dir
 echo ">> 1. fetching pmbootstrap $PMBOOTSTRAP_REF and pmaports $PMAPORTS_REF"
 fetch "$PMBOOTSTRAP_URL" "$PMBOOTSTRAP_REF" "$WORK/pmbootstrap"
 fetch "$PMAPORTS_URL" "$PMAPORTS_REF" "$WORK/pmaports"
+python3 "$HERE/pmb-tolerate-duplicate-keys.py" "$WORK/pmbootstrap"
 
 echo ">> 2. adding our packages"
 # UI packages must live in main/ for pmbootstrap to offer them; the rest go in phoneos/.
