@@ -5,7 +5,7 @@
 # Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=8
+pkgrel=9
 pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -16,6 +16,7 @@ depends="
 	phoneos-shell
 	phoneos-lockscreen
 	phoneos-notification-panel
+	phoneos-keyboard-screen
 	font-noto-arabic
 	font-noto
 	"
@@ -40,5 +41,5 @@ package() {
 sha512sums="
 50da6934e921e336567739e19224629125b436b4dff5d1eb59461ecd716fd696d6daf2aa6b6727ef74915f271aab4f1b0f27e19e4224a0a3241505d6e95cea8c  phoneos-release
 474d5697decdea1f90e3a80cfd4955e73cb6376f88906915f432f3ba7705d921ef5b76bc8abf23be85037b8fb6d8ddf44e0c2994047ed6f9e7663fef9b234335  50-phoneos-device-timeout.conf
-6e75bf2297c867626b95f66898891209a15744a2b4d2d75a38c17fd9e7097a8873ae0b1f2d5b04440df07a080a78a84923b5064f38042adf651cbbd80af47642  roles.toml
+0f5646c6b3537df1e96512598734fd2cf165a689fd33e809e3aa7eb7badf7462f62817b68c8f92de640e9c2aa1fe9509780d82103769b26bac2eb9fc99caaabb  roles.toml
 "

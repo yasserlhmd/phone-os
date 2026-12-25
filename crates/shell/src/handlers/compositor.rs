@@ -49,7 +49,8 @@ impl CompositorHandler for ShellState {
             .elements()
             .chain(self.popup_space.elements())
             .chain(self.panel.window())
-            .chain(self.panel.popup());
+            .chain(self.panel.popup())
+            .chain(self.keyboard.window());
         xdg_shell::handle_commit(&mut self.popups, windows, surface);
         resize_grab::handle_commit(&mut self.space, surface);
     }

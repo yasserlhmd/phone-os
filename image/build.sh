@@ -97,6 +97,7 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 # build refuses to start while a dependency still needs building.
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-lockscreen
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-notification-panel
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-keyboard-screen
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
 pmb install --password "$PASSWORD"
 

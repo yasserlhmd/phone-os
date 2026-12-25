@@ -1,0 +1,10 @@
+# Component manifest (RFC-0001, RFC-0002, RFC-0004): our on-screen keyboard
+# fills the keyboard role, interface version 1. Installed to
+# /usr/share/phoneos/components/.
+id = "org.phoneos.keyboard"
+name = "phone-os keyboard"
+version = "0.1.0"
+provides = ["role:keyboard@1"]
+permissions = []
+stability = "beta"
+exec = ["/usr/bin/phoneos-keyboard-screen"]

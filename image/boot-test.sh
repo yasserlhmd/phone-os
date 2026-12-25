@@ -385,6 +385,51 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
 		fail=1
 	fi
+	# The on-screen keyboard (RFC-0004): a sideways swipe on the bottom edge
+	# puts the panel away (the app stays), a tap on the end of the gesture bar
+	# (left in Arabic) shows the keyboard, and keys type into the app.
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 4)) $((h - 5)) $((w * 3 / 4)) $((h - 5))" >/dev/null 2>&1 || true
+	sleep 3
+	as_root "python3 /tmp/fake-touch.py $w $h tap 20 $((h - 5))" > "$OUT/touch-keyboard.txt" 2>&1 || true
+	sleep 8
+	if shell_log | grep -q "keyboard shown"; then
+		echo "PASS  a tap on the end of the gesture bar shows the keyboard"
+	else
+		echo "FAIL  a tap on the end of the gesture bar shows the keyboard"
+		sed 's/^/      /' "$OUT/touch-keyboard.txt"
+		shell_log | grep -iE "keyboard|gesture" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	shot screen-keyboard
+	# Key positions for the 1280x800 virtual phone (see crates/keyboard and
+	# the keyboard's QML): the globe key, then 123 in English, then 7.
+	if [ "$w" = 1280 ] && [ "$h" = 800 ]; then
+		for key in "958 737" "177 737" "813 503"; do
+			as_root "python3 /tmp/fake-touch.py $w $h tap $key" >/dev/null 2>&1 || true
+			sleep 3
+		done
+		if shell_log | grep -q "typed from the keyboard"; then
+			echo "PASS  keys on the on-screen keyboard type into the app"
+		else
+			echo "FAIL  keys on the on-screen keyboard type into the app"
+			shell_log | grep -iE "keyboard|keymap" | tail -n 8 | sed 's/^/      /'
+			fail=1
+		fi
+		sleep 3
+		shot screen-keyboard-typed
+		# The key that puts the keyboard away (bottom right in English).
+		as_root "python3 /tmp/fake-touch.py $w $h tap 1131 737" >/dev/null 2>&1 || true
+		sleep 3
+		if shell_log | grep -q "keyboard hidden"; then
+			echo "PASS  the keyboard's hide key puts it away"
+		else
+			echo "FAIL  the keyboard's hide key puts it away"
+			shell_log | grep -iE "keyboard" | tail -n 8 | sed 's/^/      /'
+			fail=1
+		fi
+	else
+		echo "SKIP  typing on the keyboard (key positions are for a 1280x800 screen, this one is ${w}x${h})"
+	fi
 	# Swipe up again to go home from the app, then stop the recording.
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	sleep 5
@@ -434,6 +479,20 @@ if command -v expect >/dev/null; then
 			echo "PASS  notifications panel and pop-up draw in $lang (QML)"
 		else
 			echo "FAIL  notifications panel and pop-up draw in $lang (QML)"
+			tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
+			fail=1
+		fi
+	done
+	# The keyboard: a picture straight from Qt in each language.
+	for lang in ar en; do
+		name=keyboard-$lang
+		if phone "PHONEOS_LANG=$lang QT_QPA_PLATFORM=offscreen PHONEOS_KEYBOARD_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-keyboard-screen" \
+			> "$OUT/$name.txt" 2>&1 \
+			&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+				-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png"; then
+			echo "PASS  keyboard draws in $lang (QML)"
+		else
+			echo "FAIL  keyboard draws in $lang (QML)"
 			tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
 			fail=1
 		fi

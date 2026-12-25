@@ -18,6 +18,7 @@ impl ShellState {
     pub fn process_input_event<I: InputBackend>(&mut self, event: InputEvent<I>) {
         match event {
             InputEvent::Keyboard { event, .. } => {
+                self.restore_keymap();
                 let serial = SERIAL_COUNTER.next_serial();
                 let time = Event::time_msec(&event);
 

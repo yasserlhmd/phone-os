@@ -4,3 +4,4 @@
 [defaults]
 lock-screen = "org.phoneos.lockscreen"
 notifications = "org.phoneos.notifications"
+keyboard = "org.phoneos.keyboard"

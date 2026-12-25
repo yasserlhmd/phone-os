@@ -127,8 +127,11 @@ broken update rolls back by itself.
   notifications.
 - 2026-12-25: keyboard design (RFC-0004): the keyboard draws its keys in QML
   and tells the shell what was typed; the shell types it into the app, so
-  Arabic works in every app. Arabic and English layouts are written and
-  tested; the keyboard screen comes next.
+  Arabic works in every app. Arabic and English layouts, with Shift and a
+  symbols page.
+- The keyboard runs as the keyboard role: tap the end of the gesture bar
+  (left in Arabic) to show it at the bottom; the app shrinks to fit above
+  it, and keys type into the app.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

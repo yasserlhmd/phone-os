@@ -27,5 +27,5 @@ Environment=RUST_LOG=info
 ExecStartPre=+/usr/libexec/phoneos/phoneos-stop-seat-sessions
 # Bring tty7 to the front so our session is the active one (runs as root).
 ExecStartPre=+-/bin/chvt 7
-ExecStart=/usr/bin/phoneos-shell --backend screen --command foot --lock --notifications
+ExecStart=/usr/bin/phoneos-shell --backend screen --command foot --lock --notifications --keyboard
 Restart=no
