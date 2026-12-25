@@ -44,7 +44,13 @@ impl CompositorHandler for ShellState {
             }
         };
 
-        xdg_shell::handle_commit(&mut self.popups, &self.space, surface);
+        let windows = self
+            .space
+            .elements()
+            .chain(self.popup_space.elements())
+            .chain(self.panel.window())
+            .chain(self.panel.popup());
+        xdg_shell::handle_commit(&mut self.popups, windows, surface);
         resize_grab::handle_commit(&mut self.space, surface);
     }
 }

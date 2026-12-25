@@ -279,9 +279,6 @@ impl ShellState {
         };
         let a = crate::layout::popup_area(w);
         self.popup_space.map_element(p.clone(), (a.x, a.y), false);
-        if let Some(t) = p.toplevel() {
-            t.send_pending_configure();
-        }
     }
 
     /// Whether this point is on the notification pop-up now on screen.

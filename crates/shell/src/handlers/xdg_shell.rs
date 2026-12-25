@@ -1,7 +1,7 @@
 use smithay::{
     delegate_xdg_shell,
     desktop::{
-        find_popup_root_surface, get_popup_toplevel_coords, PopupKind, PopupManager, Space, Window,
+        find_popup_root_surface, get_popup_toplevel_coords, PopupKind, PopupManager, Window,
     },
     input::{
         pointer::{Focus, GrabStartData as PointerGrabStartData},
@@ -261,10 +261,16 @@ fn check_grab(
 }
 
 /// Should be called on `WlSurface::commit`
-pub fn handle_commit(popups: &mut PopupManager, space: &Space<Window>, surface: &WlSurface) {
+/// `windows` must include every toplevel we know, also ones not on screen
+/// (the hidden notifications panel and the pop-up), so each gets its first
+/// configure and can draw.
+pub fn handle_commit<'a>(
+    popups: &mut PopupManager,
+    mut windows: impl Iterator<Item = &'a Window>,
+    surface: &WlSurface,
+) {
     // Handle toplevel commits.
-    if let Some(window) = space
-        .elements()
+    if let Some(window) = windows
         .find(|w| w.toplevel().unwrap().wl_surface() == surface)
         .cloned()
     {
