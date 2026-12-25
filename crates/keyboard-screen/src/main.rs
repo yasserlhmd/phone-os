@@ -60,6 +60,9 @@ fn main() {
                 .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info")),
         )
         .with_ansi(false)
+        // Standard output may be the pipe to the shell (PHONEOS_KEYBOARD_FD=1),
+        // so logs go to standard error.
+        .with_writer(std::io::stderr)
         .init();
     let pipe = open_pipe();
     if pipe.is_none() {

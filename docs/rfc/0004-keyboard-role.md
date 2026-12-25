@@ -36,7 +36,9 @@ A component filling the role:
    - `key <name>`: press a special key. Names: `BackSpace`, `Return`,
      `Tab`, `Left`, `Right`, `Up`, `Down`, `Delete`, `Escape`.
    - `hide`: the user asked to put the keyboard away.
-   Unknown or malformed lines are ignored by the shell.
+   Unknown or malformed lines are ignored by the shell. (Our shell passes
+   the pipe as standard output, so the variable is `1`; a component must
+   then log to standard error only.)
 3. Opens **one** normal Wayland window (`xdg_toplevel`). The shell knows
    it by process id, tells it its size (the screen width, and about 40% of
    the screen height), keeps it hidden, and shows it at the bottom of the
