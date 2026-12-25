@@ -37,6 +37,7 @@ impl CompositorHandler for ShellState {
             if let Some(window) = self
                 .space
                 .elements()
+                .chain(self.popup_space.elements())
                 .find(|w| w.toplevel().unwrap().wl_surface() == &root)
             {
                 window.on_commit();

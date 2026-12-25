@@ -2,6 +2,10 @@
 //! fills it (ours is `phoneos-notification-panel`), keeps it running, and
 //! shows its window only while the user has pulled the panel down.
 //!
+//! A second window from the same component is a pop-up: a small banner for
+//! a new notification, shown over apps near the top of the screen until the
+//! component closes it (RFC-0003, interface 1.1).
+//!
 //! If the component ends, it is started again after a short wait; after 3
 //! crashes in a row a component the user chose is set aside and the default
 //! takes over (RFC-0001).
@@ -12,7 +16,7 @@ use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
 /// The notifications interface version this shell offers (RFC-0003).
-pub const NOTIFICATIONS_INTERFACE: InterfaceVersion = InterfaceVersion::new(1, 0);
+pub const NOTIFICATIONS_INTERFACE: InterfaceVersion = InterfaceVersion::new(1, 1);
 
 /// Wait before starting the panel again after it ended.
 const RESTART_DELAY: Duration = Duration::from_secs(2);
@@ -25,6 +29,8 @@ pub struct Panel<W> {
     registry: Option<Registry>,
     child: Option<Child>,
     window: Option<W>,
+    /// The pop-up banner window, while the component has one open.
+    popup: Option<W>,
     shown: bool,
     last_start: Option<Instant>,
 }
@@ -35,6 +41,7 @@ impl<W: PartialEq + Clone> Default for Panel<W> {
             registry: None,
             child: None,
             window: None,
+            popup: None,
             shown: false,
             last_start: None,
         }
@@ -103,9 +110,31 @@ impl<W: PartialEq + Clone> Panel<W> {
         self.child.as_ref().is_some_and(|c| c.id() as i32 == pid)
     }
 
-    /// The panel opened its window (it stays hidden until pulled down).
-    pub fn set_window(&mut self, w: W) {
-        self.window = Some(w);
+    /// The panel opened a window. The first one is the panel itself (it
+    /// stays hidden until pulled down); one opened while the panel window
+    /// exists is a pop-up. Returns true for a pop-up.
+    pub fn add_window(&mut self, w: W) -> bool {
+        if self.window.is_none() {
+            self.window = Some(w);
+            false
+        } else {
+            self.popup = Some(w);
+            true
+        }
+    }
+
+    /// The pop-up banner, if one is open.
+    pub fn popup(&self) -> Option<&W> {
+        self.popup.as_ref()
+    }
+
+    /// A window closed; true when it was the pop-up.
+    pub fn popup_closed(&mut self, w: &W) -> bool {
+        if self.popup.as_ref() != Some(w) {
+            return false;
+        }
+        self.popup = None;
+        true
     }
 
     /// The panel's window, if it has one.
@@ -160,6 +189,7 @@ impl<W: PartialEq + Clone> Panel<W> {
                     tracing::warn!(%status, "notifications panel ended");
                     self.child = None;
                     self.window = None;
+                    self.popup = None;
                     self.shown = false;
                     self.crashed();
                 }
@@ -212,7 +242,7 @@ mod tests {
         p.start(registry("/bin/sleep"));
         assert!(!p.is_shown());
         assert_eq!(p.show(), None, "no window yet");
-        p.set_window(4);
+        assert!(!p.add_window(4), "the first window is the panel");
         assert!(!p.is_shown(), "a new window stays hidden");
         assert_eq!(p.show(), Some(4));
         assert!(p.is_shown());
@@ -221,6 +251,20 @@ mod tests {
         assert!(!p.window_closed(&5));
         assert!(p.window_closed(&4));
         assert_eq!(p.show(), None);
+    }
+
+    #[test]
+    fn second_window_is_a_popup() {
+        let mut p: Panel<u32> = Panel::default();
+        p.start(registry("/bin/sleep"));
+        assert!(!p.add_window(1));
+        assert!(p.add_window(2), "a second window is a pop-up");
+        assert_eq!(p.popup(), Some(&2));
+        assert!(!p.window_closed(&2), "the pop-up is not the panel");
+        assert!(p.popup_closed(&2));
+        assert_eq!(p.popup(), None);
+        assert!(p.add_window(3), "a new pop-up later");
+        assert_eq!(p.window(), Some(&1));
     }
 
     #[test]

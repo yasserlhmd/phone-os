@@ -1,6 +1,6 @@
 # RFC-0003: The notifications role, interface 1
 
-- Status: Proposed 2026-12-22. Merged under Yaser's standing merge rule; waiting for Yaser to confirm or change it.
+- Status: Proposed 2026-12-22, pop-ups added 2026-12-25 (interface 1.1). Merged under Yaser's standing merge rule; waiting for Yaser to confirm or change it.
 - Author: Claude, for Yaser
 - Date: 2026-12-22
 
@@ -41,6 +41,8 @@ A component filling the role:
 ### Shell gestures
 
 - Swipe down starting on the status bar: show the panel (not while locked).
+- Tap on the pop-up: show the panel. The shell keeps that touch; the pop-up
+  window itself gets no touches.
 - Swipe up from the bottom edge while the panel shows: hide it and go home.
   A sideways swipe on the bottom edge only hides it.
 
@@ -48,8 +50,10 @@ A component filling the role:
 
 - Text from apps is shown as plain text, never as HTML.
 - Notification text is never written to logs or to disk.
-- While the phone is locked, the panel cannot be opened. (Showing safe
-  previews on the lock screen is future work.)
+- While the phone is locked, the panel cannot be opened and no pop-up shows.
+  (Showing safe previews on the lock screen is future work.)
+- Pop-ups follow Do Not Disturb (only critical ones show) and low-urgency
+  notifications never pop up.
 
 ### Shipped with the image
 
@@ -77,8 +81,10 @@ before a store lists it. The panel mirrors in Arabic and uses Arabic digits.
 
 ## Open questions
 
-- Pop-ups over apps for new notifications (needs a second, small window or
-  layer-shell): next step.
+- Pop-ups are told apart from the panel by order (the second window). That
+  is simple but relies on the component; layer-shell in interface 2 would
+  name each surface's role properly.
+- Swiping a pop-up away, and actions (Reply, Snooze) on it, are future work.
 - More quick settings (Wi-Fi, mobile data, flight mode, brightness) need
   NetworkManager and ModemManager, so they come after phase 1 hardware
   tests.

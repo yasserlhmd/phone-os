@@ -23,6 +23,11 @@ pub mod qobject {
         #[qproperty(QString, items)]
         #[qproperty(bool, dnd)]
         #[qproperty(QString, snapshot)]
+        #[qproperty(bool, popup_shown)]
+        #[qproperty(QString, popup_app)]
+        #[qproperty(QString, popup_summary)]
+        #[qproperty(QString, popup_body)]
+        #[qproperty(bool, popup_critical)]
         type Panel = super::PanelRust;
 
         // Read the list again (QML calls this twice a second).
@@ -40,6 +45,11 @@ pub mod qobject {
         // The user flipped Do Not Disturb.
         #[qinvokable]
         fn set_do_not_disturb(self: Pin<&mut Panel>, on: bool);
+
+        // The panel is on screen: what it lists is seen, so it does not
+        // pop up any more.
+        #[qinvokable]
+        fn mark_seen(self: Pin<&mut Panel>);
     }
 }
 
@@ -50,7 +60,7 @@ use phoneos_notifications::server::lock;
 use phoneos_notifications::store::Reason;
 use std::time::Instant;
 
-use crate::words::{items_json, words, Lang};
+use crate::words::{items_json, popup, words, Lang, Popup};
 
 /// State behind the QML `Panel` object.
 pub struct PanelRust {
@@ -64,6 +74,13 @@ pub struct PanelRust {
     dnd: bool,
     /// PHONEOS_NOTIFICATIONS_SNAPSHOT: save a picture to this file and quit.
     snapshot: QString,
+    popup_shown: bool,
+    popup_app: QString,
+    popup_summary: QString,
+    popup_body: QString,
+    popup_critical: bool,
+    /// When the user last had the panel on screen.
+    seen: Option<Instant>,
     lang: Lang,
 }
 
@@ -84,6 +101,12 @@ impl Default for PanelRust {
                     .unwrap_or_default()
                     .as_str(),
             ),
+            popup_shown: false,
+            popup_app: QString::default(),
+            popup_summary: QString::default(),
+            popup_body: QString::default(),
+            popup_critical: false,
+            seen: None,
             lang,
         }
     }
@@ -106,13 +129,17 @@ impl qobject::Panel {
             return;
         };
         let lang = self.rust().lang;
-        let (json, dnd) = {
+        let seen = self.rust().seen;
+        let now = Instant::now();
+        let (json, dnd, pop) = {
             let store = lock(&state.store);
             (
-                items_json(&store, lang, Instant::now()),
+                items_json(&store, lang, now),
                 store.do_not_disturb(),
+                popup(&store, now, seen),
             )
         };
+        self.as_mut().show_popup(pop);
         let json = QString::from(json.as_str());
         if *self.items() != json {
             self.as_mut().set_items(json);
@@ -120,6 +147,39 @@ impl qobject::Panel {
         if *self.dnd() != dnd {
             self.as_mut().set_dnd(dnd);
         }
+    }
+
+    fn show_popup(mut self: Pin<&mut Self>, pop: Option<Popup>) {
+        let Some(p) = pop else {
+            if *self.popup_shown() {
+                self.as_mut().set_popup_shown(false);
+            }
+            return;
+        };
+        let app = QString::from(p.app.as_str());
+        if *self.popup_app() != app {
+            self.as_mut().set_popup_app(app);
+        }
+        let summary = QString::from(p.summary.as_str());
+        if *self.popup_summary() != summary {
+            self.as_mut().set_popup_summary(summary);
+        }
+        let body = QString::from(p.body.as_str());
+        if *self.popup_body() != body {
+            self.as_mut().set_popup_body(body);
+        }
+        if *self.popup_critical() != p.critical {
+            self.as_mut().set_popup_critical(p.critical);
+        }
+        if !*self.popup_shown() {
+            tracing::info!(id = p.id, "pop-up shown");
+            self.as_mut().set_popup_shown(true);
+        }
+    }
+
+    fn mark_seen(mut self: Pin<&mut Self>) {
+        self.as_mut().rust_mut().seen = Some(Instant::now());
+        self.as_mut().refresh();
     }
 
     fn dismiss(mut self: Pin<&mut Self>, id: i32) {

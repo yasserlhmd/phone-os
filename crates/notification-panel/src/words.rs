@@ -3,7 +3,7 @@
 
 use phoneos_locale::{convert_digits, direction_for_language, Digits, Direction};
 use phoneos_notifications::store::{Store, Urgency};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 /// The user's language as far as the panel cares.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -110,6 +110,50 @@ pub fn items_json(store: &Store, lang: Lang, now: Instant) -> String {
     serde_json::Value::Array(items).to_string()
 }
 
+/// How long a new notification shows as a pop-up over apps.
+pub const POPUP_FOR: Duration = Duration::from_secs(5);
+/// Critical ones (alarms, calls) stay up a little longer.
+pub const POPUP_CRITICAL_FOR: Duration = Duration::from_secs(10);
+
+/// What the pop-up banner shows now, if anything: the newest notification
+/// that arrived after `seen` (when the user last looked at the panel),
+/// within the last few seconds, that may pop up (Do Not Disturb lets only
+/// critical ones through; low urgency never pops up).
+pub fn popup(store: &Store, now: Instant, seen: Option<Instant>) -> Option<Popup> {
+    let n = store.list().find(|n| seen.is_none_or(|s| n.received > s))?;
+    let shown_for = if n.urgency == Urgency::Critical {
+        POPUP_CRITICAL_FOR
+    } else {
+        POPUP_FOR
+    };
+    let fresh = now.saturating_duration_since(n.received) < shown_for;
+    if !fresh || n.urgency == Urgency::Low || !store.should_pop_up(n) {
+        return None;
+    }
+    Some(Popup {
+        id: n.id,
+        app: n.app_name.clone(),
+        summary: n.summary.clone(),
+        body: n.body.clone(),
+        critical: n.urgency == Urgency::Critical,
+    })
+}
+
+/// One notification as the pop-up banner shows it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Popup {
+    /// Notification id.
+    pub id: u32,
+    /// Sending app.
+    pub app: String,
+    /// Title line.
+    pub summary: String,
+    /// Text.
+    pub body: String,
+    /// Critical (drawn in red).
+    pub critical: bool,
+}
+
 /// Sample notifications for screenshot tests (PHONEOS_NOTIFICATIONS_DEMO=1).
 pub fn add_demo(store: &mut Store, lang: Lang, now: Instant) {
     use phoneos_notifications::store::Request;
@@ -205,6 +249,82 @@ mod tests {
         assert_eq!(items[0]["critical"], true);
         assert_eq!(items[2]["summary"], "Sara");
         assert_eq!(items[2]["age"], "now");
+    }
+
+    fn note(store: &mut Store, summary: &str, urgency: Urgency, at: Instant) -> u32 {
+        store
+            .notify(
+                phoneos_notifications::store::Request {
+                    app_name: "Chats".into(),
+                    summary: summary.into(),
+                    urgency,
+                    ..Default::default()
+                },
+                at,
+            )
+            .0
+    }
+
+    #[test]
+    fn new_notification_pops_up_for_a_few_seconds() {
+        let mut s = Store::new();
+        let t = Instant::now();
+        assert_eq!(popup(&s, t, None), None, "nothing yet");
+        note(&mut s, "first", Urgency::Normal, t);
+        let id = note(
+            &mut s,
+            "second",
+            Urgency::Normal,
+            t + Duration::from_secs(1),
+        );
+        let p = popup(&s, t + Duration::from_secs(2), None);
+        assert_eq!(
+            p.as_ref().map(|p| (p.id, p.summary.as_str())),
+            Some((id, "second"))
+        );
+        assert_eq!(
+            popup(&s, t + Duration::from_secs(7), None),
+            None,
+            "gone after 5 s"
+        );
+    }
+
+    #[test]
+    fn seen_notifications_do_not_pop_up_again() {
+        let mut s = Store::new();
+        let t = Instant::now();
+        note(&mut s, "hi", Urgency::Normal, t);
+        let later = t + Duration::from_secs(1);
+        assert_eq!(
+            popup(&s, later, Some(later)),
+            None,
+            "the user opened the panel"
+        );
+        note(
+            &mut s,
+            "again",
+            Urgency::Normal,
+            later + Duration::from_millis(10),
+        );
+        assert!(popup(&s, later + Duration::from_secs(1), Some(later)).is_some());
+    }
+
+    #[test]
+    fn quiet_rules_for_pop_ups() {
+        let mut s = Store::new();
+        let t = Instant::now();
+        note(&mut s, "low", Urgency::Low, t);
+        assert_eq!(popup(&s, t, None), None, "low urgency never pops up");
+        s.set_do_not_disturb(true);
+        note(&mut s, "normal", Urgency::Normal, t);
+        assert_eq!(popup(&s, t, None), None, "Do Not Disturb");
+        note(&mut s, "alarm", Urgency::Critical, t);
+        let p = popup(&s, t + Duration::from_secs(8), None);
+        assert_eq!(
+            p.map(|p| p.critical),
+            Some(true),
+            "critical gets through, longer"
+        );
     }
 
     #[test]

@@ -30,6 +30,9 @@ pub struct ShellState {
     pub display_handle: DisplayHandle,
 
     pub space: Space<Window>,
+    /// Holds only the notification pop-up, drawn above everything (even the
+    /// home screen) but below the lock screen, which takes it away.
+    pub popup_space: Space<Window>,
     pub loop_signal: LoopSignal,
 
     // Smithay State
@@ -64,6 +67,8 @@ pub struct ShellState {
     pub lock: crate::lock::Lock<Window>,
     /// The notifications panel (pulled down from the top).
     pub panel: crate::panel::Panel<Window>,
+    /// A finger that went down on a notification pop-up.
+    pub popup_press: Option<smithay::backend::input::TouchSlot>,
 }
 
 impl ShellState {
@@ -110,6 +115,7 @@ impl ShellState {
             display_handle: dh,
 
             space,
+            popup_space: Space::default(),
             loop_signal,
             socket_name,
 
@@ -136,6 +142,7 @@ impl ShellState {
             gestures: Default::default(),
             lock: crate::lock::Lock::new(),
             panel: crate::panel::Panel::default(),
+            popup_press: None,
         }
     }
 
@@ -252,7 +259,39 @@ impl ShellState {
             }
             None => {}
         }
+        self.place_popup();
         self.raise_lock();
+    }
+
+    /// Put the notification pop-up on screen above apps, or take it off
+    /// while the phone is locked or the panel is pulled down. It never gets
+    /// the keyboard.
+    pub fn place_popup(&mut self) {
+        let Some(p) = self.panel.popup().cloned() else {
+            return;
+        };
+        if self.lock.is_locked() || self.panel.is_shown() {
+            self.popup_space.unmap_elem(&p);
+            return;
+        }
+        let Some((w, _)) = self.screen_size() else {
+            return;
+        };
+        let a = crate::layout::popup_area(w);
+        self.popup_space.map_element(p.clone(), (a.x, a.y), false);
+        if let Some(t) = p.toplevel() {
+            t.send_pending_configure();
+        }
+    }
+
+    /// Whether this point is on the notification pop-up now on screen.
+    pub fn on_popup(&self, x: f64, y: f64) -> bool {
+        let Some(p) = self.panel.popup() else {
+            return false;
+        };
+        self.popup_space
+            .element_geometry(p)
+            .is_some_and(|g| g.to_f64().contains((x, y)))
     }
 
     /// Keep the lock screen above every app and give it the keyboard.
@@ -337,8 +376,13 @@ impl ShellState {
         if let (Some(k), Some(t)) = (self.seat.get_keyboard(), w.toplevel()) {
             let serial = smithay::utils::SERIAL_COUNTER.next_serial();
             k.set_focus(self, Some(t.wl_surface().clone()), serial);
+            // Active tells the panel it is on screen (it then stops pop-ups
+            // for what it lists).
+            w.set_activated(true);
+            t.send_pending_configure();
         }
         tracing::info!("notifications panel shown");
+        self.place_popup();
         self.raise_lock();
     }
 
@@ -348,6 +392,10 @@ impl ShellState {
             return;
         };
         self.space.unmap_elem(&w);
+        w.set_activated(false);
+        if let Some(t) = w.toplevel() {
+            t.send_pending_configure();
+        }
         tracing::info!("notifications panel hidden");
         let sw = crate::apps::Switch {
             hide: None,
