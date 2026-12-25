@@ -1,0 +1,17 @@
+[package]
+name = "phoneos-keyboard"
+description = "On-screen keyboard: Arabic and English layouts, the message format to the shell, and the keymap the shell types with"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+xkbcommon = "0.8"
+
+[lints]
+workspace = true

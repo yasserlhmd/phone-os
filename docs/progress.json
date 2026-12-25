@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-25T10:00:00Z",
+  "updated": "2026-12-25T17:30:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
   "current_phase": 4,
-  "headline": "Phase 4: new notifications pop up over apps; tap one to open the notifications panel. Next: the Arabic-English keyboard.",
+  "headline": "Phase 4: notification pop-ups done. Now building the Arabic-English keyboard (design and layouts first).",
   "next_steps": [
     "Arabic-English on-screen keyboard",
     "Lock screen over the standard ext-session-lock protocol",
@@ -204,7 +204,7 @@
         {
           "text": "Roles run as swappable components with crash fallback",
           "status": "active",
-          "note": "RFC-0002 (accepted) and RFC-0003 (proposed). Lock screen and notifications panel run this way: picked from root-owned settings, restarted if they end, fall back to ours after 3 crashes; checked by the boot test. Keyboard and launcher still to move."
+          "note": "RFC-0002 (accepted), RFC-0003 and RFC-0004 (keyboard) proposed. Lock screen and notifications panel run this way: picked from root-owned settings, restarted if they end, fall back to ours after 3 crashes; checked by the boot test. Keyboard and launcher still to move."
         },
         {
           "text": "Screenshot tests in Arabic and English",
