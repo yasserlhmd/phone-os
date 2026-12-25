@@ -39,10 +39,7 @@ pub enum Source {
 impl Source {
     /// Read the system's components and choices (logs any problems).
     pub fn from_system() -> Self {
-        let (reg, warnings) = load::load_registry(
-            &load::Paths::system(),
-            &[(Role::LockScreen, LOCK_INTERFACE)],
-        );
+        let (reg, warnings) = load::load_registry(&load::Paths::system(), crate::OFFERED_ROLES);
         for w in warnings {
             tracing::warn!("components: {w}");
         }

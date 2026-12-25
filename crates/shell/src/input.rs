@@ -45,7 +45,9 @@ impl ShellState {
                     self.popup_press = Some(event.slot());
                     return;
                 }
-                if self.at_home() {
+                // The on-screen keyboard is above home and apps.
+                let on_keyboard = !self.lock.is_locked() && self.keyboard_under(pos).is_some();
+                if self.at_home() && !on_keyboard {
                     if let Some(app) = self.home.hit(pos.x, pos.y, w, h).cloned() {
                         self.home_press = Some((event.slot(), app));
                     }
@@ -176,7 +178,10 @@ impl ShellState {
 
                 let button_state = event.state();
 
-                if ButtonState::Pressed == button_state && self.at_home() {
+                if ButtonState::Pressed == button_state
+                    && self.at_home()
+                    && self.keyboard_under(pointer.current_location()).is_none()
+                {
                     let p = pointer.current_location();
                     if let Some((w, h)) = self.screen_size() {
                         if let Some(app) = self.home.hit(p.x, p.y, w, h).cloned() {

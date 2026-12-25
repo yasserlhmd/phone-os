@@ -30,6 +30,17 @@ mod state;
 mod udev;
 mod winit;
 
+/// Every role interface this shell offers, so loading the components for
+/// one role does not warn about manifests that fill another.
+pub const OFFERED_ROLES: &[(phoneos_roles::Role, phoneos_roles::InterfaceVersion)] = &[
+    (phoneos_roles::Role::LockScreen, lock::LOCK_INTERFACE),
+    (
+        phoneos_roles::Role::Notifications,
+        panel::NOTIFICATIONS_INTERFACE,
+    ),
+    (phoneos_roles::Role::Keyboard, kbd::KEYBOARD_INTERFACE),
+];
+
 use smithay::reexports::{
     calloop::EventLoop,
     wayland_server::{Display, DisplayHandle},

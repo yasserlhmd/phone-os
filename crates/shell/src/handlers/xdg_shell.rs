@@ -129,7 +129,7 @@ impl XdgShellHandler for ShellState {
             .cloned();
         if let Some(w) = kb {
             let was_shown = self.keyboard.is_shown();
-            self.space.unmap_elem(&w);
+            self.popup_space.unmap_elem(&w);
             self.keyboard.window_closed(&w);
             if was_shown {
                 if let Some(app) = self.apps.current().cloned() {

@@ -206,6 +206,24 @@ impl ShellState {
         &self,
         pos: Point<f64, Logical>,
     ) -> Option<(WlSurface, Point<f64, Logical>)> {
+        self.keyboard_under(pos).or_else(|| self.app_under(pos))
+    }
+
+    /// The on-screen keyboard's surface under this point, when it shows.
+    pub fn keyboard_under(
+        &self,
+        pos: Point<f64, Logical>,
+    ) -> Option<(WlSurface, Point<f64, Logical>)> {
+        let kb = self
+            .keyboard
+            .window()
+            .filter(|_| self.keyboard.is_shown())?;
+        let loc = self.popup_space.element_location(kb)?;
+        kb.surface_under(pos - loc.to_f64(), WindowSurfaceType::ALL)
+            .map(|(s, p)| (s, (p + loc).to_f64()))
+    }
+
+    fn app_under(&self, pos: Point<f64, Logical>) -> Option<(WlSurface, Point<f64, Logical>)> {
         self.space
             .element_under(pos)
             .and_then(|(window, location)| {
@@ -269,10 +287,6 @@ impl ShellState {
             }
             None => {}
         }
-        if let Some(kb) = self.keyboard.window().filter(|_| self.keyboard.is_shown()) {
-            let kb = kb.clone();
-            self.space.raise_element(&kb, false);
-        }
         self.place_popup();
         self.raise_lock();
     }
@@ -312,6 +326,9 @@ impl ShellState {
         if !self.lock.is_locked() {
             return;
         }
+        // The keyboard is drawn above everything, so it never shows while
+        // locked (the lock screen has its own PIN pad).
+        self.hide_keyboard();
         let Some(lock) = self.lock.window().cloned() else {
             let shown: Vec<Window> = self.space.elements().cloned().collect();
             for w in shown {
@@ -504,8 +521,8 @@ impl ShellState {
             return;
         };
         let a = crate::kbd::area(sw, sh);
-        self.space.map_element(w.clone(), (a.x, a.y), false);
-        self.space.raise_element(&w, false);
+        // Drawn with the pop-up, above home and apps.
+        self.popup_space.map_element(w.clone(), (a.x, a.y), false);
         if let Some(app) = self.apps.current().cloned() {
             self.fit_app(&app);
         }
@@ -518,7 +535,7 @@ impl ShellState {
         let Some(w) = self.keyboard.hide() else {
             return;
         };
-        self.space.unmap_elem(&w);
+        self.popup_space.unmap_elem(&w);
         if let Some(app) = self.apps.current().cloned() {
             self.fit_app(&app);
         }
@@ -530,7 +547,7 @@ impl ShellState {
         let window = self.keyboard.window().cloned();
         if self.keyboard.poll() {
             if let Some(w) = window {
-                self.space.unmap_elem(&w);
+                self.popup_space.unmap_elem(&w);
             }
         }
     }

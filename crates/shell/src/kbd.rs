@@ -50,10 +50,7 @@ impl<W> Default for Keyboard<W> {
 impl<W: PartialEq + Clone> Keyboard<W> {
     /// Start the component that fills the keyboard role on this system.
     pub fn start_from_system(&mut self) {
-        let (reg, warnings) = load::load_registry(
-            &load::Paths::system(),
-            &[(Role::Keyboard, KEYBOARD_INTERFACE)],
-        );
+        let (reg, warnings) = load::load_registry(&load::Paths::system(), crate::OFFERED_ROLES);
         for w in warnings {
             tracing::warn!("components: {w}");
         }
