@@ -298,6 +298,8 @@ impl ShellState {
         }
         self.place_popup();
         self.raise_lock();
+        // Back in an app whose text field is still active.
+        self.show_keyboard_for_field();
     }
 
     /// Put the notification pop-up on screen above apps, or take it off
@@ -578,7 +580,8 @@ impl ShellState {
     /// Also called when the keyboard program's window first appears, so a
     /// field that became active before then still gets the keyboard.
     pub fn show_keyboard_for_field(&mut self) {
-        if !self.field_active || self.keyboard.is_shown() {
+        // Not on the home screen: the app's field is out of sight there.
+        if !self.field_active || self.keyboard.is_shown() || self.at_home() {
             return;
         }
         self.show_keyboard();
