@@ -1,0 +1,13 @@
+# Component manifest (RFC-0001, RFC-0002): swaylock, a standard Wayland lock
+# screen, can fill the lock-screen role through ext-session-lock (lock-screen
+# interface 1.1). Not the default: pick it in /etc/phoneos/roles.toml with
+#   [chosen]
+#   lock-screen = "org.swaywm.swaylock"
+# It checks the user's password through PAM (service "swaylock").
+id = "org.swaywm.swaylock"
+name = "swaylock"
+version = "1.8.0"
+provides = ["role:lock-screen@1.1"]
+permissions = []
+stability = "beta"
+exec = ["/usr/bin/swaylock", "--color", "101418", "--show-failed-attempts", "--indicator-idle-visible"]

@@ -38,6 +38,7 @@ fn image_role_files_pick_our_components() {
             "org.phoneos.notifications.toml",
         ),
         ("phoneos-keyboard-screen", "org.phoneos.keyboard.toml"),
+        ("postmarketos-ui-phoneos", "org.swaywm.swaylock.toml"),
     ] {
         std::fs::copy(format!("{root}/{pkg}/{file}"), dir.path().join(file)).unwrap();
     }
@@ -51,7 +52,7 @@ fn image_role_files_pick_our_components() {
     let (reg, warnings) = load_registry(
         &paths,
         &[
-            (Role::LockScreen, v1),
+            (Role::LockScreen, InterfaceVersion::new(1, 1)),
             (Role::Notifications, v1),
             (Role::Keyboard, v1),
         ],
@@ -73,5 +74,38 @@ fn image_role_files_pick_our_components() {
     assert_eq!(
         notif.exec.as_deref(),
         Some(&["/usr/bin/phoneos-notification-panel".to_string()][..])
+    );
+}
+
+#[test]
+fn swaylock_can_be_chosen_as_the_lock_screen() {
+    use phoneos_compd::load::{load_registry, Paths};
+    use phoneos_roles::{InterfaceVersion, Role};
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../image/packages");
+    let dir = tempfile::tempdir().unwrap();
+    for (pkg, file) in [
+        ("phoneos-lockscreen", "org.phoneos.lockscreen.toml"),
+        ("postmarketos-ui-phoneos", "org.swaywm.swaylock.toml"),
+    ] {
+        std::fs::copy(format!("{root}/{pkg}/{file}"), dir.path().join(file)).unwrap();
+    }
+    let chosen = dir.path().join("chosen.toml");
+    std::fs::write(&chosen, "[chosen]\nlock-screen = \"org.swaywm.swaylock\"\n").unwrap();
+    let paths = Paths {
+        components: dir.path().into(),
+        defaults: format!("{root}/postmarketos-ui-phoneos/roles.toml").into(),
+        chosen,
+        require_root: false,
+    };
+    // A shell offering lock-screen 1.1 (ext-session-lock) runs swaylock...
+    let (reg, _) = load_registry(&paths, &[(Role::LockScreen, InterfaceVersion::new(1, 1))]);
+    let lock = reg.active(Role::LockScreen).unwrap();
+    assert_eq!(lock.id, "org.swaywm.swaylock");
+    assert_eq!(lock.exec.as_ref().unwrap()[0], "/usr/bin/swaylock");
+    // ...but an older shell offering only 1.0 keeps our own lock screen.
+    let (reg, _) = load_registry(&paths, &[(Role::LockScreen, InterfaceVersion::new(1, 0))]);
+    assert_eq!(
+        reg.active(Role::LockScreen).unwrap().id,
+        "org.phoneos.lockscreen"
     );
 }

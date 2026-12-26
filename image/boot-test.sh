@@ -459,6 +459,45 @@ if command -v expect >/dev/null; then
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	shot screen-home-en
 
+	# Lock-screen interface 1.1: a standard lock screen (swaylock, on the
+	# ext-session-lock protocol) picked in the root-owned choices file. It
+	# locks, a wrong PIN keeps the phone locked, the right one unlocks.
+	printf '[chosen]\nlock-screen = "org.swaywm.swaylock"\n' > "$OUT/chosen-roles.toml"
+	sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o LogLevel=ERROR "$OUT/chosen-roles.toml" user@localhost:/tmp/chosen-roles.toml
+	as_root "install -D -o root -g root -m 644 /tmp/chosen-roles.toml /etc/phoneos/roles.toml && systemctl restart phoneos-shell@user.service" >/dev/null 2>&1 || true
+	# shellcheck disable=SC2317,SC2329 # called through wait_for
+	session_locks() { shell_log | grep -c "locked the session (ext-session-lock)" || true; }
+	if wait_for 180 more_than session_locks 0; then
+		echo "PASS  a standard lock screen (swaylock) locks the phone over ext-session-lock"
+	else
+		echo "FAIL  a standard lock screen (swaylock) locks the phone over ext-session-lock"
+		as_root "cat /etc/phoneos/roles.toml" 2>&1 | sed 's/^/      /'
+		shell_log | grep -iE "lock|component" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	sleep 5
+	shot screen-swaylock
+	sl_unlocks() { shell_log | grep -c "unlocked the session" || true; }
+	as_root "python3 /tmp/fake-touch.py $w $h type 13579" >/dev/null 2>&1 || true
+	sleep 8
+	if [ "$(sl_unlocks)" -eq 0 ]; then
+		echo "PASS  a wrong PIN keeps swaylock locked"
+	else
+		echo "FAIL  a wrong PIN keeps swaylock locked"
+		fail=1
+	fi
+	as_root "python3 /tmp/fake-touch.py $w $h type $PASSWORD" > "$OUT/type-swaylock.txt" 2>&1 || true
+	if wait_for 60 more_than sl_unlocks 0; then
+		echo "PASS  the right PIN unlocks swaylock (unlock_and_destroy)"
+	else
+		echo "FAIL  the right PIN unlocks swaylock (unlock_and_destroy)"
+		sed 's/^/      /' "$OUT/type-swaylock.txt"
+		shell_log | grep -iE "lock" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	as_root "rm -f /etc/phoneos/roles.toml" >/dev/null 2>&1 || true
+
 	# The lock screen (our first QML screen): a picture straight from Qt in
 	# each language (no display needed). On the screen it was checked above.
 	for lang in ar en; do

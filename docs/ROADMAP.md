@@ -134,6 +134,9 @@ broken update rolls back by itself.
   it, and keys type into the app.
 - The keyboard opens by itself when a text field in an app is active, and
   goes away when the field is left (text-input-v3).
+- Lock screens can use the standard ext-session-lock protocol (lock-screen
+  interface 1.1), so swaylock and similar lock screens can fill the role;
+  only the lock screen the shell started may use it.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

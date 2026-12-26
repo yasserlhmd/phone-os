@@ -1,4 +1,5 @@
 mod compositor;
+pub mod session_lock;
 mod xdg_shell;
 
 use crate::ShellState;

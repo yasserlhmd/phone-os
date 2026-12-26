@@ -12,16 +12,21 @@
 //! component is set aside and our default takes over. The phone stays locked
 //! throughout.
 //!
-//! Still to come: the ext-session-lock protocol (lock-screen interface 2), so
-//! a lock screen from another vendor can take this role.
+//! Interface 1.1 adds the standard ext-session-lock-v1 protocol, so lock
+//! screens made for other Linux systems (swaylock, gtklock, ...) can fill
+//! the role. Only the lock screen program the shell started may use it
+//! (see [`Lock::pid_cell`]); for it, `unlock_and_destroy` counts the same as
+//! ending with success. Anything else still keeps the phone locked.
 
 use phoneos_compd::{load, CrashOutcome, Registry};
 use phoneos_roles::{InterfaceVersion, Role};
 use std::process::{Child, Command};
+use std::sync::atomic::{AtomicI32, Ordering};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 /// The lock-screen interface version this shell offers (RFC-0002, section 4).
-pub const LOCK_INTERFACE: InterfaceVersion = InterfaceVersion::new(1, 0);
+pub const LOCK_INTERFACE: InterfaceVersion = InterfaceVersion::new(1, 1);
 
 /// Used when the role gives us nothing to run, so the phone still locks
 /// (fail closed) with our own lock screen.
@@ -115,6 +120,9 @@ pub struct Lock<W> {
     child: Option<Child>,
     window: Option<W>,
     last_start: Option<Instant>,
+    /// Process id of the running lock screen program (0 when none), shared
+    /// with the ext-session-lock global's filter.
+    pid: Arc<AtomicI32>,
 }
 
 impl<W: PartialEq + Clone> Lock<W> {
@@ -126,7 +134,37 @@ impl<W: PartialEq + Clone> Lock<W> {
             child: None,
             window: None,
             last_start: None,
+            pid: Arc::new(AtomicI32::new(0)),
         }
+    }
+
+    /// The lock screen program's process id, kept up to date (0 when none).
+    /// Only that process may use ext-session-lock.
+    pub fn pid_cell(&self) -> Arc<AtomicI32> {
+        self.pid.clone()
+    }
+
+    fn set_child(&mut self, child: Option<Child>) {
+        let pid = child.as_ref().map_or(0, |c| c.id() as i32);
+        self.pid.store(pid, Ordering::SeqCst);
+        self.child = child;
+    }
+
+    /// The lock screen program said `unlock_and_destroy` over
+    /// ext-session-lock (the shell checked it is our lock screen's lock).
+    /// Counts the same as the program ending with success.
+    pub fn unlocked_by_protocol(&mut self) -> Event {
+        if !self.locked {
+            return Event::None;
+        }
+        tracing::info!("lock screen unlocked the session");
+        if let Some(s) = self.source.as_mut() {
+            s.healthy();
+        }
+        self.locked = false;
+        self.window = None;
+        // The program may go on a moment before it exits; reaped in poll.
+        Event::Unlocked
     }
 
     /// Lock the phone with the lock screen from this source.
@@ -158,7 +196,7 @@ impl<W: PartialEq + Clone> Lock<W> {
         match cmd.spawn() {
             Ok(child) => {
                 tracing::info!(pid = child.id(), command, "lock screen started");
-                self.child = Some(child);
+                self.set_child(Some(child));
             }
             // Stay locked: the screen stays covered and we try again later.
             Err(e) => tracing::error!("could not start the lock screen {command}: {e}"),
@@ -199,6 +237,10 @@ impl<W: PartialEq + Clone> Lock<W> {
     /// closes).
     pub fn poll(&mut self) -> Event {
         if !self.locked {
+            // Reap a lock screen that unlocked over the protocol.
+            if let Some(Ok(Some(_))) = self.child.as_mut().map(|c| c.try_wait()) {
+                self.set_child(None);
+            }
             return Event::None;
         }
         if let Some(child) = self.child.as_mut() {
@@ -210,20 +252,20 @@ impl<W: PartialEq + Clone> Lock<W> {
                         s.healthy();
                     }
                     self.locked = false;
-                    self.child = None;
+                    self.set_child(None);
                     self.window = None;
                     return Event::Unlocked;
                 }
                 Ok(Some(status)) => {
                     tracing::warn!(%status, "lock screen ended without unlocking; staying locked");
-                    self.child = None;
+                    self.set_child(None);
                     if let Some(s) = self.source.as_mut() {
                         s.crashed();
                     }
                 }
                 Err(e) => {
                     tracing::warn!("lock screen status unknown ({e}); staying locked");
-                    self.child = None;
+                    self.set_child(None);
                     if let Some(s) = self.source.as_mut() {
                         s.crashed();
                     }
