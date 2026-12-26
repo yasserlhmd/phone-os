@@ -25,6 +25,13 @@ prepare() {
 _target="$srcdir/cargo-target"
 
 build() {
+	# One target folder for all our packages in a build run, so the crates
+	# they share (Qt bindings, cxx-qt, zbus, ...) compile once: pmbootstrap
+	# keeps /mnt/pmbootstrap/rust (CARGO_HOME) from one package to the next.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		_target=/mnt/pmbootstrap/rust/phoneos-target
+	fi
+	msg "cargo target folder: $_target"
 	cargo auditable build --frozen --release --target-dir "$_target" \
 		-p phoneos-hwprobe -p phoneos-compd
 	# Copy the binaries out right away. Cross builds put them in
