@@ -23,6 +23,7 @@ mod layout;
 mod lock;
 mod panel;
 mod text;
+mod textin;
 
 mod grabs;
 mod input;
@@ -148,6 +149,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     if opts.keyboard {
         data.state.keyboard.start_from_system();
+        // Tell apps there is a keyboard for their text fields.
+        let dh = data.state.display_handle.clone();
+        data.state.text_inputs.offer(&dh);
         // Type what the keyboard sends without a noticeable delay.
         event_loop.handle().insert_source(
             smithay::reexports::calloop::timer::Timer::from_duration(
@@ -155,6 +159,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ),
             |_, _, data| {
                 data.state.type_from_keyboard();
+                data.state.follow_text_fields();
                 smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
                     std::time::Duration::from_millis(20),
                 )
