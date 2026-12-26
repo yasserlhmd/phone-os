@@ -51,10 +51,7 @@ impl<W: PartialEq + Clone> Default for Panel<W> {
 impl<W: PartialEq + Clone> Panel<W> {
     /// Start the component that fills the notifications role on this system.
     pub fn start_from_system(&mut self) {
-        let (reg, warnings) = load::load_registry(
-            &load::Paths::system(),
-            &[(Role::Notifications, NOTIFICATIONS_INTERFACE)],
-        );
+        let (reg, warnings) = load::load_registry(&load::Paths::system(), crate::OFFERED_ROLES);
         for w in warnings {
             tracing::warn!("components: {w}");
         }

@@ -34,6 +34,13 @@ prepare() {
 _target="$srcdir/cargo-target"
 
 build() {
+	# One target folder for all our packages in a build run, so the crates
+	# they share (Qt bindings, cxx-qt, zbus, ...) compile once: pmbootstrap
+	# keeps /mnt/pmbootstrap/rust (CARGO_HOME) from one package to the next.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		_target=/mnt/pmbootstrap/rust/phoneos-target
+	fi
+	msg "cargo target folder: $_target"
 	# cxx-qt-build finds Qt through qmake.
 	if [ -x /usr/lib/qt6/bin/qmake ]; then
 		export QMAKE=/usr/lib/qt6/bin/qmake

@@ -1934,6 +1934,7 @@ dependencies = [
  "jiff",
  "libseat",
  "phoneos-compd",
+ "phoneos-keyboard",
  "phoneos-locale",
  "phoneos-roles",
  "png",

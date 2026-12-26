@@ -37,6 +37,7 @@ fn image_role_files_pick_our_components() {
             "phoneos-notification-panel",
             "org.phoneos.notifications.toml",
         ),
+        ("phoneos-keyboard-screen", "org.phoneos.keyboard.toml"),
     ] {
         std::fs::copy(format!("{root}/{pkg}/{file}"), dir.path().join(file)).unwrap();
     }
@@ -47,14 +48,25 @@ fn image_role_files_pick_our_components() {
         require_root: false,
     };
     let v1 = InterfaceVersion::new(1, 0);
-    let (reg, warnings) =
-        load_registry(&paths, &[(Role::LockScreen, v1), (Role::Notifications, v1)]);
+    let (reg, warnings) = load_registry(
+        &paths,
+        &[
+            (Role::LockScreen, v1),
+            (Role::Notifications, v1),
+            (Role::Keyboard, v1),
+        ],
+    );
     assert!(warnings.is_empty(), "{warnings:?}");
     let lock = reg.active(Role::LockScreen).unwrap();
     assert_eq!(lock.id, "org.phoneos.lockscreen");
     assert_eq!(
         lock.exec.as_deref(),
         Some(&["/usr/bin/phoneos-lockscreen".to_string()][..])
+    );
+    let kb = reg.active(Role::Keyboard).unwrap();
+    assert_eq!(
+        kb.exec.as_deref(),
+        Some(&["/usr/bin/phoneos-keyboard-screen".to_string()][..])
     );
     let notif = reg.active(Role::Notifications).unwrap();
     assert_eq!(notif.id, "org.phoneos.notifications");

@@ -5,6 +5,8 @@
 //! - Swipe up from the gesture area: go home (and close the panel).
 //! - Swipe sideways along the gesture area: previous or next app. The
 //!   direction mirrors in right-to-left languages, like the rest of the screen.
+//! - Tap the end of the gesture bar (right in English, left in Arabic): show
+//!   or hide the on-screen keyboard.
 //!
 //! A touch that starts anywhere else goes to the app as usual.
 
@@ -27,7 +29,15 @@ pub enum Gesture {
     NextApp,
     /// Pull the notifications panel down.
     OpenPanel,
+    /// Show or hide the on-screen keyboard.
+    ToggleKeyboard,
 }
+
+/// Most a finger may move and still count as a tap, in logical pixels.
+pub const TAP_SLOP: f64 = 20.0;
+/// Share of the screen width, at the end of the gesture bar, where a tap
+/// toggles the keyboard.
+pub const KEYBOARD_TAP_SHARE: f64 = 0.2;
 
 /// Follows one finger that started on the bottom edge. `S` identifies the
 /// finger (the touch slot).
@@ -77,6 +87,14 @@ pub fn classify(
     let min_side = (f64::from(screen_w) * 0.2).max(60.0);
     if up >= min_up && up >= dx.abs() {
         return Some(Gesture::Home);
+    }
+    if up.abs() < TAP_SLOP && dx.abs() < TAP_SLOP {
+        let edge = f64::from(screen_w) * KEYBOARD_TAP_SHARE;
+        let at_end = match dir {
+            Direction::Ltr => start.0 >= f64::from(screen_w) - edge,
+            Direction::Rtl => start.0 <= edge,
+        };
+        return at_end.then_some(Gesture::ToggleKeyboard);
     }
     if dx.abs() >= min_side && dx.abs() > up {
         // Left to right: a swipe to the right brings back the previous app.
@@ -206,6 +224,23 @@ mod tests {
             classify(left.0, left.1, W, H, Direction::Rtl),
             Some(Gesture::PreviousApp)
         );
+    }
+
+    #[test]
+    fn tap_at_the_end_of_the_bar_toggles_the_keyboard() {
+        let right = (350.0, 712.0);
+        let left = (10.0, 712.0);
+        assert_eq!(
+            classify(right, right, W, H, Direction::Ltr),
+            Some(Gesture::ToggleKeyboard)
+        );
+        assert_eq!(classify(left, left, W, H, Direction::Ltr), None);
+        assert_eq!(
+            classify(left, (14.0, 709.0), W, H, Direction::Rtl),
+            Some(Gesture::ToggleKeyboard),
+            "mirrored in Arabic"
+        );
+        assert_eq!(classify(right, right, W, H, Direction::Rtl), None);
     }
 
     #[test]

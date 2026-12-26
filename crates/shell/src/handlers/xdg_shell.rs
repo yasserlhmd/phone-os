@@ -68,6 +68,21 @@ impl XdgShellHandler for ShellState {
             self.raise_lock();
             return;
         }
+        if pid.is_some_and(|p| self.keyboard.owns_pid(p)) {
+            // The on-screen keyboard: its size at the bottom, hidden until
+            // wanted, never maximized.
+            self.space.unmap_elem(&window);
+            if let (Some((w, h)), Some(t)) = (self.screen_size(), window.toplevel()) {
+                let a = crate::kbd::area(w, h);
+                t.with_pending_state(|state| {
+                    state.size = Some((a.w, a.h).into());
+                    state.states.unset(xdg_toplevel::State::Maximized);
+                });
+            }
+            tracing::info!("keyboard ready");
+            self.keyboard.set_window(window);
+            return;
+        }
         if pid.is_some_and(|p| self.panel.owns_pid(p)) {
             self.space.unmap_elem(&window);
             if self.panel.add_window(window.clone()) {
@@ -105,6 +120,22 @@ impl XdgShellHandler for ShellState {
             // until then nothing else may show.
             self.raise_lock();
             self.check_lock();
+            return;
+        }
+        let kb = self
+            .keyboard
+            .window()
+            .filter(|w| w.toplevel() == Some(&surface))
+            .cloned();
+        if let Some(w) = kb {
+            let was_shown = self.keyboard.is_shown();
+            self.popup_space.unmap_elem(&w);
+            self.keyboard.window_closed(&w);
+            if was_shown {
+                if let Some(app) = self.apps.current().cloned() {
+                    self.fit_app(&app);
+                }
+            }
             return;
         }
         let popup = self

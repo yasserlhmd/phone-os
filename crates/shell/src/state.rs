@@ -69,6 +69,12 @@ pub struct ShellState {
     pub panel: crate::panel::Panel<Window>,
     /// A finger that went down on a notification pop-up.
     pub popup_press: Option<smithay::backend::input::TouchSlot>,
+    /// The on-screen keyboard (keyboard role).
+    pub keyboard: crate::kbd::Keyboard<Window>,
+    /// The keymap we type the keyboard's characters with.
+    pub typer: phoneos_keyboard::keymap::Keymap,
+    /// Whether apps have our typing keymap now (instead of the normal one).
+    pub typer_active: bool,
 }
 
 impl ShellState {
@@ -143,6 +149,9 @@ impl ShellState {
             lock: crate::lock::Lock::new(),
             panel: crate::panel::Panel::default(),
             popup_press: None,
+            keyboard: crate::kbd::Keyboard::default(),
+            typer: phoneos_keyboard::keymap::Keymap::new(),
+            typer_active: false,
         }
     }
 
@@ -197,6 +206,24 @@ impl ShellState {
         &self,
         pos: Point<f64, Logical>,
     ) -> Option<(WlSurface, Point<f64, Logical>)> {
+        self.keyboard_under(pos).or_else(|| self.app_under(pos))
+    }
+
+    /// The on-screen keyboard's surface under this point, when it shows.
+    pub fn keyboard_under(
+        &self,
+        pos: Point<f64, Logical>,
+    ) -> Option<(WlSurface, Point<f64, Logical>)> {
+        let kb = self
+            .keyboard
+            .window()
+            .filter(|_| self.keyboard.is_shown())?;
+        let loc = self.popup_space.element_location(kb)?;
+        kb.surface_under(pos - loc.to_f64(), WindowSurfaceType::ALL)
+            .map(|(s, p)| (s, (p + loc).to_f64()))
+    }
+
+    fn app_under(&self, pos: Point<f64, Logical>) -> Option<(WlSurface, Point<f64, Logical>)> {
         self.space
             .element_under(pos)
             .and_then(|(window, location)| {
@@ -247,6 +274,7 @@ impl ShellState {
                     })
                     .unwrap_or((0, 0));
                 self.space.map_element(w.clone(), (x, y), true);
+                self.fit_app(&w);
                 if let (Some(k), Some(t)) = (keyboard, w.toplevel()) {
                     k.set_focus(self, Some(t.wl_surface().clone()), serial);
                     t.send_pending_configure();
@@ -298,6 +326,9 @@ impl ShellState {
         if !self.lock.is_locked() {
             return;
         }
+        // The keyboard is drawn above everything, so it never shows while
+        // locked (the lock screen has its own PIN pad).
+        self.hide_keyboard();
         let Some(lock) = self.lock.window().cloned() else {
             let shown: Vec<Window> = self.space.elements().cloned().collect();
             for w in shown {
@@ -357,6 +388,7 @@ impl ShellState {
         if self.lock.is_locked() || self.panel.is_shown() {
             return;
         }
+        self.hide_keyboard();
         let Some(w) = self.panel.show() else {
             tracing::info!("notifications panel not ready yet");
             return;
@@ -419,6 +451,13 @@ impl ShellState {
             self.open_panel();
             return;
         }
+        if g == Gesture::ToggleKeyboard {
+            self.toggle_keyboard();
+            return;
+        }
+        if g == Gesture::Home {
+            self.hide_keyboard();
+        }
         if self.panel.is_shown() {
             // Any bottom-edge gesture first puts the panel away.
             self.close_panel();
@@ -432,8 +471,147 @@ impl ShellState {
             Gesture::Home => self.apps.home(),
             Gesture::PreviousApp => self.apps.previous(),
             Gesture::NextApp => self.apps.next(),
-            Gesture::OpenPanel => return,
+            Gesture::OpenPanel | Gesture::ToggleKeyboard => return,
         };
         self.apply_switch(sw);
+    }
+
+    /// Give an app the space above the keyboard while it shows, or the
+    /// whole app area otherwise.
+    pub fn fit_app(&self, w: &Window) {
+        let Some((sw, sh)) = self.screen_size() else {
+            return;
+        };
+        let a = crate::layout::app_area(sw, sh);
+        let h = if self.keyboard.is_shown() {
+            a.h - crate::kbd::area(sw, sh).h
+        } else {
+            a.h
+        };
+        if let Some(t) = w.toplevel() {
+            t.with_pending_state(|state| state.size = Some((a.w, h.max(1)).into()));
+            t.send_pending_configure();
+        }
+    }
+
+    /// Show or hide the on-screen keyboard (a tap on the end of the
+    /// gesture bar).
+    pub fn toggle_keyboard(&mut self) {
+        if self.keyboard.is_shown() {
+            self.hide_keyboard();
+        } else {
+            self.show_keyboard();
+        }
+    }
+
+    /// Put the keyboard on screen at the bottom. Never while locked; it
+    /// never gets the keyboard focus (the app keeps it).
+    pub fn show_keyboard(&mut self) {
+        if self.lock.is_locked() || self.keyboard.is_shown() {
+            return;
+        }
+        if self.panel.is_shown() {
+            self.close_panel();
+        }
+        let Some(w) = self.keyboard.show() else {
+            tracing::info!("keyboard not ready yet");
+            return;
+        };
+        let Some((sw, sh)) = self.screen_size() else {
+            return;
+        };
+        let a = crate::kbd::area(sw, sh);
+        // Drawn with the pop-up, above home and apps.
+        self.popup_space.map_element(w.clone(), (a.x, a.y), false);
+        if let Some(app) = self.apps.current().cloned() {
+            self.fit_app(&app);
+        }
+        tracing::info!("keyboard shown");
+        self.raise_lock();
+    }
+
+    /// Take the keyboard off screen and give the app its full height back.
+    pub fn hide_keyboard(&mut self) {
+        let Some(w) = self.keyboard.hide() else {
+            return;
+        };
+        self.popup_space.unmap_elem(&w);
+        if let Some(app) = self.apps.current().cloned() {
+            self.fit_app(&app);
+        }
+        tracing::info!("keyboard hidden");
+    }
+
+    /// Check on the keyboard program (restart it if it ended).
+    pub fn check_keyboard(&mut self) {
+        let window = self.keyboard.window().cloned();
+        if self.keyboard.poll() {
+            if let Some(w) = window {
+                self.popup_space.unmap_elem(&w);
+            }
+        }
+    }
+
+    /// Type what the keyboard sent into the app in front. Never logs the
+    /// text. Nothing is typed while the phone is locked.
+    pub fn type_from_keyboard(&mut self) {
+        use phoneos_keyboard::keymap::Sym;
+        use phoneos_keyboard::message::Message;
+        for m in self.keyboard.take_messages() {
+            if self.lock.is_locked() {
+                continue;
+            }
+            match m {
+                Message::Text(t) => {
+                    tracing::info!("typed from the keyboard");
+                    for c in t.chars() {
+                        self.type_sym(Sym::Char(c));
+                    }
+                }
+                Message::Key(k) => {
+                    tracing::info!("typed from the keyboard");
+                    self.type_sym(Sym::Special(k));
+                }
+                Message::Hide => self.hide_keyboard(),
+            }
+        }
+    }
+
+    /// Press and release one key for this symbol, switching apps to our
+    /// typing keymap first if needed.
+    fn type_sym(&mut self, sym: phoneos_keyboard::keymap::Sym) {
+        use smithay::backend::input::KeyState;
+        use smithay::input::keyboard::FilterResult;
+        let Some(k) = self.seat.get_keyboard() else {
+            return;
+        };
+        let (code, changed) = self.typer.code(sym);
+        if changed || !self.typer_active {
+            if let Err(e) = k.set_keymap_from_string(self, self.typer.to_xkb()) {
+                tracing::warn!("typing keymap rejected: {e:?}");
+                return;
+            }
+            self.typer_active = true;
+        }
+        let time = u32::try_from(self.start_time.elapsed().as_millis()).unwrap_or(0);
+        for state in [KeyState::Pressed, KeyState::Released] {
+            let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+            k.input::<(), _>(self, code.into(), state, serial, time, |_, _, _| {
+                FilterResult::Forward
+            });
+        }
+    }
+
+    /// A real keyboard was used: give apps the normal keymap back.
+    pub fn restore_keymap(&mut self) {
+        if !self.typer_active {
+            return;
+        }
+        if let Some(k) = self.seat.get_keyboard() {
+            if let Err(e) = k.set_xkb_config(self, Default::default()) {
+                tracing::warn!("could not restore the keymap: {e:?}");
+            }
+        }
+        self.typer_active = false;
     }
 }

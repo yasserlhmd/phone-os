@@ -1,0 +1,66 @@
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
+#
+# The on-screen keyboard in Arabic and English (QML, logic in Rust via
+# CXX-Qt). The shell starts it, shows it at the bottom and types what it
+# sends into the app in front (RFC-0004).
+# image/build.sh builds this from the local checkout (pmbootstrap build --src).
+pkgname=phoneos-keyboard-screen
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="phone-os on-screen keyboard, Arabic and English (QML)"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+depends="qt6-qtdeclarative qt6-qtwayland"
+makedepends="
+	cargo
+	cargo-auditable
+	qt6-qtbase-dev
+	qt6-qtdeclarative-dev
+	"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+# net: cargo fetch needs the network. !check: the unit tests run in CI on the
+# build machine; building them again here, under an emulated CPU, doubles a
+# long C++ and Rust build.
+options="net !check"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+_target="$srcdir/cargo-target"
+
+build() {
+	# One target folder for all our packages in a build run, so the crates
+	# they share (Qt bindings, cxx-qt, zbus, ...) compile once: pmbootstrap
+	# keeps /mnt/pmbootstrap/rust (CARGO_HOME) from one package to the next.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		_target=/mnt/pmbootstrap/rust/phoneos-target
+	fi
+	msg "cargo target folder: $_target"
+	# cxx-qt-build finds Qt through qmake.
+	if [ -x /usr/lib/qt6/bin/qmake ]; then
+		export QMAKE=/usr/lib/qt6/bin/qmake
+	fi
+	cargo auditable build --frozen --release --target-dir "$_target" -p phoneos-keyboard-screen
+	mkdir -p "$srcdir"/bin
+	local dir
+	for dir in "$_target"/*/release "$_target"/release; do
+		if [ -f "$dir/phoneos-keyboard-screen" ]; then
+			cp "$dir/phoneos-keyboard-screen" "$srcdir"/bin/
+			break
+		fi
+	done
+	[ -f "$srcdir"/bin/phoneos-keyboard-screen ] || die "phoneos-keyboard-screen binary not found"
+}
+
+package() {
+	install -Dm755 "$srcdir"/bin/phoneos-keyboard-screen -t "$pkgdir"/usr/bin/
+	# Fills the keyboard role (RFC-0004).
+	install -Dm644 "$builddir"/image/packages/phoneos-keyboard-screen/org.phoneos.keyboard.toml \
+		-t "$pkgdir"/usr/share/phoneos/components/
+}
+
+sha512sums="SKIP"

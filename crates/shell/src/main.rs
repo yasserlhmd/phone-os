@@ -17,6 +17,7 @@ mod gestures;
 mod handlers;
 mod home;
 mod icons;
+mod kbd;
 mod launcher;
 mod layout;
 mod lock;
@@ -28,6 +29,17 @@ mod input;
 mod state;
 mod udev;
 mod winit;
+
+/// Every role interface this shell offers, so loading the components for
+/// one role does not warn about manifests that fill another.
+pub const OFFERED_ROLES: &[(phoneos_roles::Role, phoneos_roles::InterfaceVersion)] = &[
+    (phoneos_roles::Role::LockScreen, lock::LOCK_INTERFACE),
+    (
+        phoneos_roles::Role::Notifications,
+        panel::NOTIFICATIONS_INTERFACE,
+    ),
+    (phoneos_roles::Role::Keyboard, kbd::KEYBOARD_INTERFACE),
+];
 
 use smithay::reexports::{
     calloop::EventLoop,
@@ -55,6 +67,8 @@ struct Options {
     lock_command: Option<String>,
     /// Run the notifications role (panel pulled down from the top).
     notifications: bool,
+    /// Run the keyboard role (on-screen keyboard).
+    keyboard: bool,
 }
 
 impl Options {
@@ -67,6 +81,7 @@ impl Options {
                 }
                 "--lock" => o.lock = true,
                 "--notifications" => o.notifications = true,
+                "--keyboard" => o.keyboard = true,
                 "-l" | "--lock-command" => {
                     o.lock_command = Some(args.next().ok_or("--lock-command needs a value")?)
                 }
@@ -131,6 +146,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if opts.notifications {
         data.state.panel.start_from_system();
     }
+    if opts.keyboard {
+        data.state.keyboard.start_from_system();
+        // Type what the keyboard sends without a noticeable delay.
+        event_loop.handle().insert_source(
+            smithay::reexports::calloop::timer::Timer::from_duration(
+                std::time::Duration::from_millis(20),
+            ),
+            |_, _, data| {
+                data.state.type_from_keyboard();
+                smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
+                    std::time::Duration::from_millis(20),
+                )
+            },
+        )?;
+    }
     // Watch the lock screen: unlock when it accepts the PIN, start it again
     // if it ends any other way. Also restart the notifications panel if it ended.
     event_loop.handle().insert_source(
@@ -140,6 +170,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         |_, _, data| {
             data.state.check_lock();
             data.state.check_panel();
+            data.state.check_keyboard();
             smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
                 std::time::Duration::from_millis(250),
             )
