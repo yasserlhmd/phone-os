@@ -385,14 +385,24 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
 		fail=1
 	fi
-	# The on-screen keyboard (RFC-0004): a sideways swipe on the bottom edge
-	# puts the panel away (the app stays), a tap on the end of the gesture bar
-	# (left in Arabic) shows the keyboard, and keys type into the app.
-	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 4)) $((h - 5)) $((w * 3 / 4)) $((h - 5))" >/dev/null 2>&1 || true
+	# The on-screen keyboard (RFC-0004). The terminal (foot) has a text field
+	# that is active whenever it has focus, so the keyboard should have come
+	# up by itself after the unlock (text-input-v3).
+	if shell_log | grep -q "keyboard shown for a text field"; then
+		echo "PASS  the keyboard opens by itself for a text field (terminal)"
+	else
+		echo "FAIL  the keyboard opens by itself for a text field (terminal)"
+		shell_log | grep -iE "keyboard|text field" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	# Go home (that puts the keyboard away), then a tap on the end of the
+	# gesture bar (left in Arabic) shows it by hand, and keys type into the app.
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	sleep 3
+	shown_before=$(shell_log | grep -c "keyboard shown$" || true)
 	as_root "python3 /tmp/fake-touch.py $w $h tap 20 $((h - 5))" > "$OUT/touch-keyboard.txt" 2>&1 || true
 	sleep 8
-	if shell_log | grep -q "keyboard shown"; then
+	if [ "$(shell_log | grep -c "keyboard shown$" || true)" -gt "$shown_before" ]; then
 		echo "PASS  a tap on the end of the gesture bar shows the keyboard"
 	else
 		echo "FAIL  a tap on the end of the gesture bar shows the keyboard"
@@ -418,9 +428,10 @@ if command -v expect >/dev/null; then
 		sleep 3
 		shot screen-keyboard-typed
 		# The key that puts the keyboard away (bottom right in English).
+		hidden_before=$(shell_log | grep -c "keyboard hidden$" || true)
 		as_root "python3 /tmp/fake-touch.py $w $h tap 1131 737" >/dev/null 2>&1 || true
 		sleep 3
-		if shell_log | grep -q "keyboard hidden"; then
+		if [ "$(shell_log | grep -c "keyboard hidden$" || true)" -gt "$hidden_before" ]; then
 			echo "PASS  the keyboard's hide key puts it away"
 		else
 			echo "FAIL  the keyboard's hide key puts it away"

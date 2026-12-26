@@ -132,6 +132,8 @@ broken update rolls back by itself.
 - The keyboard runs as the keyboard role: tap the end of the gesture bar
   (left in Arabic) to show it at the bottom; the app shrinks to fit above
   it, and keys type into the app.
+- The keyboard opens by itself when a text field in an app is active, and
+  goes away when the field is left (text-input-v3).
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

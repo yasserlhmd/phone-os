@@ -71,6 +71,12 @@ pub struct ShellState {
     pub popup_press: Option<smithay::backend::input::TouchSlot>,
     /// The on-screen keyboard (keyboard role).
     pub keyboard: crate::kbd::Keyboard<Window>,
+    /// Text fields in apps (text-input-v3), to show the keyboard by itself.
+    pub text_inputs: crate::textin::TextInputs,
+    /// The keyboard is showing because a text field asked for it.
+    pub keyboard_for_field: bool,
+    /// A text field in the focused app is active now.
+    pub field_active: bool,
     /// The keymap we type the keyboard's characters with.
     pub typer: phoneos_keyboard::keymap::Keymap,
     /// Whether apps have our typing keymap now (instead of the normal one).
@@ -150,6 +156,9 @@ impl ShellState {
             panel: crate::panel::Panel::default(),
             popup_press: None,
             keyboard: crate::kbd::Keyboard::default(),
+            text_inputs: Default::default(),
+            keyboard_for_field: false,
+            field_active: false,
             typer: phoneos_keyboard::keymap::Keymap::new(),
             typer_active: false,
         }
@@ -532,6 +541,7 @@ impl ShellState {
 
     /// Take the keyboard off screen and give the app its full height back.
     pub fn hide_keyboard(&mut self) {
+        self.keyboard_for_field = false;
         let Some(w) = self.keyboard.hide() else {
             return;
         };
@@ -540,6 +550,42 @@ impl ShellState {
             self.fit_app(&app);
         }
         tracing::info!("keyboard hidden");
+    }
+
+    /// Show the keyboard when a text field in the app in front becomes
+    /// active, and put it away when that field is left (unless the user
+    /// opened the keyboard by hand).
+    pub fn follow_text_fields(&mut self) {
+        use crate::textin::Change;
+        for c in self.text_inputs.take_changes() {
+            match c {
+                Change::Enabled => {
+                    self.field_active = true;
+                    self.show_keyboard_for_field();
+                }
+                Change::Disabled => {
+                    self.field_active = false;
+                    if self.keyboard_for_field {
+                        self.hide_keyboard();
+                        tracing::info!("keyboard put away: the text field was left");
+                    }
+                }
+            }
+        }
+    }
+
+    /// Show the keyboard for the active text field, if it is not showing.
+    /// Also called when the keyboard program's window first appears, so a
+    /// field that became active before then still gets the keyboard.
+    pub fn show_keyboard_for_field(&mut self) {
+        if !self.field_active || self.keyboard.is_shown() {
+            return;
+        }
+        self.show_keyboard();
+        if self.keyboard.is_shown() {
+            self.keyboard_for_field = true;
+            tracing::info!("keyboard shown for a text field");
+        }
     }
 
     /// Check on the keyboard program (restart it if it ended).

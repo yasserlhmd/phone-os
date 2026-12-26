@@ -38,6 +38,8 @@ impl SeatHandler for ShellState {
         let dh = &self.display_handle;
         let client = focused.and_then(|s| dh.get_client(s.id()).ok());
         set_data_device_focus(dh, seat, client);
+        let dh = dh.clone();
+        self.text_inputs.set_focus(&dh, focused);
     }
 }
 
