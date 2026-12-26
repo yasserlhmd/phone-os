@@ -81,6 +81,7 @@ impl XdgShellHandler for ShellState {
             }
             tracing::info!("keyboard ready");
             self.keyboard.set_window(window);
+            self.show_keyboard_for_field();
             return;
         }
         if pid.is_some_and(|p| self.panel.owns_pid(p)) {

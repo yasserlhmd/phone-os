@@ -49,8 +49,12 @@ A component filling the role:
 
 - Interface 1: a tap on the right end of the gesture bar shows or hides
   it; `hide` from the component hides it; going home hides it.
-- Later (interface 1.1): shown and hidden automatically when an app's text
-  field gets or loses focus (the `text-input-v3` protocol).
+- The shell also shows it by itself when a text field in the focused app
+  becomes active, and puts it away when that field is left, unless the
+  user opened it by hand. Apps say this with the `text-input-v3` Wayland
+  protocol (enable and disable). The shell only listens for that; it does
+  not read the field's text, and typing still goes through the keymap, so
+  the component's interface does not change.
 
 While it shows, the app in front is resized to the space above it.
 
@@ -106,6 +110,7 @@ Arabic.
 
 ## Open questions
 
-- Automatic show and hide with `text-input-v3` (next step after the first
-  keyboard works).
+- Sending text over `text-input-v3` (commit_string) instead of the keymap
+  for apps that support it, and using the field's content type (numbers,
+  email, password) to pick a page.
 - Word suggestions, swipe typing and voice input are later work.
