@@ -137,6 +137,8 @@ broken update rolls back by itself.
 - Lock screens can use the standard ext-session-lock protocol (lock-screen
   interface 1.1), so swaylock and similar lock screens can fill the role;
   only the lock screen the shell started may use it.
+- Our shell is the phone's session: it starts at boot for the phone's user
+  and Phosh is no longer installed. The image keeps the everyday apps.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

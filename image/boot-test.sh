@@ -7,7 +7,7 @@
 #   - our programs phoneos-hwprobe and phoneos-compd are installed and run
 #   - an Arabic font is installed
 #   - systemd (not OpenRC) runs the system
-#   - the interim shell (Phosh) starts
+#   - our screen manager starts at boot (Phosh is gone)
 # Also saves phoneos-hwprobe's JSON report to image/out/boot-test/.
 #
 # On a computer with no KVM (like GitHub's runners) the phone CPU is fully
@@ -87,9 +87,10 @@ check "phoneos-compd installed" "command -v phoneos-compd"
 check "Arabic font installed" "fc-list | grep -qi 'arabic'"
 check "systemd is the service manager" "test -d /run/systemd/system"
 # The home screen is slow to start on a fully emulated CPU: allow 8 minutes.
-check "interim shell (Phosh) is running" "for i in \$(seq 1 96); do pgrep -f /phosh >/dev/null && exit 0; sleep 5; done; ps -o pid,args | grep -iE 'phoc|phosh|gnome-session' | grep -v grep; exit 1"
+check "our screen manager starts at boot" "for i in \$(seq 1 96); do pgrep -f /usr/bin/phoneos-shell >/dev/null && exit 0; sleep 5; done; systemctl status --no-pager phoneos-session 'phoneos-shell@*' 2>&1 | tail -n 20; exit 1"
+check "Phosh is not installed" "! command -v phosh && ! test -e /usr/libexec/phosh"
 # Evidence for why the shell did or did not start (saved with the artifact).
-phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager tinydm greetd 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phosh|tinydm|greetd|phoc|drm|gpu' | tail -n 60" \
+phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager phoneos-session 'phoneos-shell@*' 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phoneos|drm|gpu' | tail -n 60" \
 	> "$OUT/shell-diagnostics.txt" 2>&1 || true
 # Screenshots and recordings: only the virtual phone's own window, not the
 # whole virtual X screen (the window does not sit at the screen's corner).
@@ -118,8 +119,8 @@ fi
 echo "--- shell diagnostics (first lines) ---"
 head -n 40 "$OUT/shell-diagnostics.txt"
 
-# Phase 4: start our own screen manager in place of Phosh (opt-in session)
-# in Arabic, and check that it takes the screen and shows an app (the foot
+# Phase 4: our own screen manager is the phone's session. Restart it in
+# Arabic and check that it takes the screen and shows an app (the foot
 # terminal). The screenshot should show the clock on the right in Arabic digits.
 as_root() { # command, run with doas (or sudo) on the phone; answers both password prompts
 	PHONE_PW="$PASSWORD" PHONE_PORT="$PORT" PHONE_CMD="$1" expect <<'EXP'
@@ -135,26 +136,13 @@ exit [lindex $result 3]
 EXP
 }
 if command -v expect >/dev/null; then
-	if as_root "systemctl set-environment PHONEOS_LANG=ar; systemctl start phoneos-shell@user.service" > "$OUT/our-shell-start.txt" 2>&1; then
-		echo "PASS  asked systemd to start our screen manager"
+	if as_root "systemctl set-environment PHONEOS_LANG=ar; systemctl restart phoneos-shell@user.service" > "$OUT/our-shell-start.txt" 2>&1; then
+		echo "PASS  asked systemd to restart our screen manager in Arabic"
 	else
-		echo "FAIL  could not start our screen manager"
+		echo "FAIL  could not restart our screen manager"
 		sed 's/^/      /' "$OUT/our-shell-start.txt"
 		fail=1
 	fi
-	check "Phosh stopped when our screen manager took over" "for i in \$(seq 1 12); do pgrep -x phoc >/dev/null || exit 0; sleep 5; done; ps -o pid,args | grep -E 'phoc|phosh' | grep -v grep; exit 1"
-	# When Phosh's session ends, GNOME's session manager restarts the user's
-	# message bus (D-Bus) a few seconds later. An app started in that moment
-	# loses its bus and never opens a window, so wait for the restart first.
-	for i in $(seq 1 24); do
-		j=$(as_root "journalctl -b --no-pager -o cat" 2>/dev/null | tr -d '\r')
-		if printf '%s\n' "$j" | grep -q "Stopping GNOME Session Manager"; then
-			printf '%s\n' "$j" | grep -q "Stopped D-Bus User Message Bus" && { echo "user message bus restarted after Phosh's session ended"; break; }
-		elif [ "$i" -ge 12 ]; then
-			break # no GNOME session ended within a minute: nothing to wait for
-		fi
-		sleep 5
-	done
 	sleep 5
 	check "our screen manager is running with an app on screen" "for i in \$(seq 1 36); do pgrep -f /usr/bin/phoneos-shell >/dev/null && pgrep -x foot >/dev/null && exit 0; sleep 5; done; exit 1"
 	as_root "journalctl -b --no-pager -o cat -u phoneos-shell@user.service; systemctl status --no-pager -l phoneos-shell@user.service; echo; loginctl list-sessions --no-legend; for s in \$(loginctl list-sessions --no-legend | cut -c1-8); do echo == session \$s; loginctl show-session \$s -p Seat -p VTNr -p TTY -p Active -p State -p Type -p Class -p Service; done; echo; p=\$(systemctl show -p MainPID --value phoneos-shell@user.service); echo main pid \$p; cat /proc/\$p/comm; grep -E \"^(State|PPid)\" /proc/\$p/status; cat /proc/\$p/wchan; echo; cat /proc/\$p/stack; ls -l /proc/\$p/fd; echo; ps -o pid,ppid,stat,comm,args | grep -vE \"\\[|grep\"; echo; systemctl is-active seatd; ls -l /run/seatd.sock /run/user/10000 2>&1; fgconsole 2>&1" \
@@ -292,14 +280,13 @@ if command -v expect >/dev/null; then
 		shell_log | grep "home screen" | sed 's/^/      /'
 		fail=1
 	fi
-	# Tap Calculator: in Arabic it is the third app from the right on the third
-	# row (apps are sorted by name). Cells are a quarter of the screen wide and
-	# 110 px tall; the tile starts 10 px into a cell, below the 32 px status bar.
-	# (Not the first app, Chats: Phosh left it running in the background, so a
-	# tap only wakes the old copy and no window opens on our screen.)
+	# Tap Calculator: the shell logs where each app sits on the home screen.
 	windows_before=$(shell_log | grep -c "app window opened" || true)
-	tap_x=$((w - 2 * w / 4 - w / 8))
-	tap_y=$((32 + 2 * 110 + 10 + 32))
+	calc=$(shell_log | grep "home app" | grep 'program="gnome-calculator"' | tail -n 1)
+	tap_x=$(printf '%s\n' "$calc" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+	tap_y=$(printf '%s\n' "$calc" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+	echo "Calculator is at ${tap_x:-?},${tap_y:-?}"
+	: "${tap_x:=$((w - 2 * w / 4 - w / 8))}" "${tap_y:=$((32 + 2 * 110 + 10 + 32))}"
 	as_root "python3 /tmp/fake-touch.py $w $h tap $tap_x $tap_y" > "$OUT/touch-tap.txt" 2>&1 || true
 	sleep 3
 	if shell_log | grep -q "launching app"; then

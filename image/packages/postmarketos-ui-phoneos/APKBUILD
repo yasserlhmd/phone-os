@@ -1,17 +1,19 @@
 # Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
 # The "UI" package Nura's build tool uses to choose what goes on the phone.
-# Phase 1: an interim shell (Phosh) plus our own services and Arabic support.
-# Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
+# Our own shell (phoneos-shell, started at boot) with our lock screen,
+# notifications panel and keyboard, our services and Arabic support. Phosh is
+# no longer installed.
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=10
-pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
+pkgrel=11
+pkgdesc="phone-os: private by default, Arabic built in"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
 license="MIT OR Apache-2.0"
 depends="
-	postmarketos-ui-phosh
+	postmarketos-base-ui
+	foot
 	phoneos-services
 	phoneos-shell
 	phoneos-lockscreen
@@ -20,6 +22,38 @@ depends="
 	swaylock
 	font-noto-arabic
 	font-noto
+	"
+# Apps put on the phone by default (pmbootstrap installs these; people can
+# remove them). The same everyday apps the Phosh image had, without Phosh's
+# own settings tools.
+_pmb_recommends="
+	calls
+	chatty
+	decibels
+	ffmpegthumbnailer
+	firefox-esr
+	font-droid
+	font-droid-nonlatin
+	font-twemoji
+	g4music
+	gnome-calculator
+	gnome-calendar
+	gnome-clocks
+	gnome-console
+	gnome-contacts
+	gnome-maps
+	gnome-text-editor
+	gnome-weather
+	gst-libav
+	gst-plugins-bad
+	gst-plugins-good
+	gst-plugins-rs-dav1d
+	loupe
+	mobile-config-firefox
+	nautilus
+	papers
+	showtime
+	snapshot
 	"
 source="phoneos-release
 	50-phoneos-device-timeout.conf
