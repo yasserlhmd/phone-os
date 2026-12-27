@@ -140,8 +140,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing::info!(socket = ?data.state.socket_name, window = use_window, "shell started");
 
     if let Some(lock) = opts.lock_command {
+        let dh = data.state.display_handle.clone();
+        data.state.session_lock = Some(handlers::session_lock::offer(
+            &dh,
+            data.state.lock.pid_cell(),
+        ));
         data.state.lock.start(lock::Source::Fixed(vec![lock]));
     } else if opts.lock {
+        let dh = data.state.display_handle.clone();
+        data.state.session_lock = Some(handlers::session_lock::offer(
+            &dh,
+            data.state.lock.pid_cell(),
+        ));
         data.state.lock.start(lock::Source::from_system());
     }
     if opts.notifications {

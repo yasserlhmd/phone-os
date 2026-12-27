@@ -5,7 +5,7 @@
 # Phase 2 replaces Phosh with our own Rust shell (role: phone-shell).
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=9
+pkgrel=10
 pkgdesc="phone-os: private by default, Arabic built in (interim Phosh shell)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -17,12 +17,14 @@ depends="
 	phoneos-lockscreen
 	phoneos-notification-panel
 	phoneos-keyboard-screen
+	swaylock
 	font-noto-arabic
 	font-noto
 	"
 source="phoneos-release
 	50-phoneos-device-timeout.conf
 	roles.toml
+	org.swaywm.swaylock.toml
 	"
 # Our design relies on systemd. pmbootstrap 3.x reads these options: with
 # pmb:support-systemd and no pmb:support-openrc, it always picks systemd.
@@ -36,10 +38,14 @@ package() {
 		-t "$pkgdir"/usr/lib/systemd/system.conf.d/
 	# Default component for each role (RFC-0002).
 	install -Dm644 "$srcdir"/roles.toml "$pkgdir"/usr/share/phoneos/roles.toml
+	# An optional lock screen on ext-session-lock (not the default).
+	install -Dm644 "$srcdir"/org.swaywm.swaylock.toml \
+		"$pkgdir"/usr/share/phoneos/components/org.swaywm.swaylock.toml
 }
 
 sha512sums="
 50da6934e921e336567739e19224629125b436b4dff5d1eb59461ecd716fd696d6daf2aa6b6727ef74915f271aab4f1b0f27e19e4224a0a3241505d6e95cea8c  phoneos-release
 474d5697decdea1f90e3a80cfd4955e73cb6376f88906915f432f3ba7705d921ef5b76bc8abf23be85037b8fb6d8ddf44e0c2994047ed6f9e7663fef9b234335  50-phoneos-device-timeout.conf
 0f5646c6b3537df1e96512598734fd2cf165a689fd33e809e3aa7eb7badf7462f62817b68c8f92de640e9c2aa1fe9509780d82103769b26bac2eb9fc99caaabb  roles.toml
+d515c7a3283601a4031528df52921090e0fd26ceb7c33f2c4eb9c85e23b97dba0a964db5efb8b51363cd20e10bed7a8b68d1ef27cb07150a2c904000737c7a89  org.swaywm.swaylock.toml
 "

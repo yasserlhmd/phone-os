@@ -65,6 +65,10 @@ pub struct ShellState {
     pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
     /// The lock screen, while the phone is locked.
     pub lock: crate::lock::Lock<Window>,
+    /// The ext-session-lock global (made when the shell locks the phone).
+    pub session_lock: Option<smithay::wayland::session_lock::SessionLockManagerState>,
+    /// The lock screen's ext-session-lock surface, while it shows one.
+    pub lock_surface: Option<smithay::wayland::session_lock::LockSurface>,
     /// The notifications panel (pulled down from the top).
     pub panel: crate::panel::Panel<Window>,
     /// A finger that went down on a notification pop-up.
@@ -153,6 +157,8 @@ impl ShellState {
             apps: Default::default(),
             gestures: Default::default(),
             lock: crate::lock::Lock::new(),
+            session_lock: None,
+            lock_surface: None,
             panel: crate::panel::Panel::default(),
             popup_press: None,
             keyboard: crate::kbd::Keyboard::default(),
@@ -182,10 +188,16 @@ impl ShellState {
                 // Inside the callback, you should insert the client into the display.
                 //
                 // You may also associate some data with the client when inserting the client.
-                state
+                let data = Arc::new(ClientState::default());
+                let client = state
                     .display_handle
-                    .insert_client(client_stream, Arc::new(ClientState::default()))
+                    .insert_client(client_stream, data.clone())
                     .unwrap();
+                // Remember the process id now: global filters run while the
+                // display is busy and must not ask it (that would deadlock).
+                if let Ok(c) = client.get_credentials(&state.display_handle) {
+                    let _ = data.pid.set(c.pid);
+                }
             })
             .expect("Failed to init the wayland event source.");
 
@@ -215,6 +227,17 @@ impl ShellState {
         &self,
         pos: Point<f64, Logical>,
     ) -> Option<(WlSurface, Point<f64, Logical>)> {
+        if self.lock.is_locked() {
+            if let Some(s) = self.live_lock_surface() {
+                return smithay::desktop::utils::under_from_surface_tree(
+                    s.wl_surface(),
+                    pos,
+                    (0, 0),
+                    WindowSurfaceType::ALL,
+                )
+                .map(|(s, p)| (s, p.to_f64()));
+            }
+        }
         self.keyboard_under(pos).or_else(|| self.app_under(pos))
     }
 
@@ -246,6 +269,8 @@ impl ShellState {
 #[derive(Default)]
 pub struct ClientState {
     pub compositor_state: CompositorClientState,
+    /// The client's process id, read when it connected.
+    pub pid: std::sync::OnceLock<i32>,
 }
 
 impl ClientData for ClientState {
@@ -345,9 +370,12 @@ impl ShellState {
             for w in shown {
                 self.space.unmap_elem(&w);
             }
+            // A lock screen on ext-session-lock gets the keys; otherwise
+            // nobody does until the lock screen is back.
+            let focus = self.live_lock_surface().map(|s| s.wl_surface().clone());
             if let Some(k) = self.seat.get_keyboard() {
                 let serial = smithay::utils::SERIAL_COUNTER.next_serial();
-                k.set_focus(self, Option::<WlSurface>::None, serial);
+                k.set_focus(self, focus, serial);
             }
             return;
         };
@@ -360,9 +388,22 @@ impl ShellState {
 
     /// Act on what the lock noticed (see [`crate::lock::Lock::poll`]).
     pub fn check_lock(&mut self) {
+        let event = self.lock.poll();
+        self.after_lock_event(event);
+    }
+
+    /// The lock screen's ext-session-lock surface, if it is alive.
+    pub fn live_lock_surface(&self) -> Option<&smithay::wayland::session_lock::LockSurface> {
+        self.lock_surface.as_ref().filter(|s| s.alive())
+    }
+
+    /// Act on a change of the lock (from polling the program or from
+    /// ext-session-lock).
+    pub fn after_lock_event(&mut self, event: crate::lock::Event) {
         let lock_window = self.lock.window().cloned();
-        match self.lock.poll() {
+        match event {
             crate::lock::Event::Unlocked => {
+                self.lock_surface = None;
                 tracing::info!("unlocked");
                 if let Some(w) = lock_window {
                     self.space.unmap_elem(&w);
@@ -374,7 +415,11 @@ impl ShellState {
                 };
                 self.apply_switch(sw);
             }
-            crate::lock::Event::Restarted => self.raise_lock(),
+            crate::lock::Event::Restarted => {
+                // The old program's lock surface went with it.
+                self.lock_surface = None;
+                self.raise_lock();
+            }
             crate::lock::Event::None => {}
         }
     }

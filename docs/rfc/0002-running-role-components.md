@@ -84,8 +84,26 @@ What a lock screen component must do to fill `lock-screen@1`:
    other exit code, closed window) keeps the phone locked, and the shell
    starts the lock screen again.
 
-Version 2 is expected to move to the standard `ext-session-lock-v1` Wayland
-protocol, so lock screens made for other Linux systems can fill the role.
+### 4a. Lock-screen interface 1.1: ext-session-lock
+
+Version 1.1 adds the standard `ext-session-lock-v1` Wayland protocol, so lock
+screens made for other Linux systems (swaylock, gtklock, ...) can fill the
+role. A component that provides `lock-screen@1.1` may, instead of step 1,
+lock the session with `ext-session-lock-v1` and show a lock surface:
+
+- Only the lock screen program the shell started can see the protocol (the
+  shell compares the client's process id, read when it connected, with the
+  program it started). No other app can lock or unlock.
+- While locked, the shell draws only that lock surface and sends it all
+  input.
+- `unlock_and_destroy` from that program unlocks, the same as ending with
+  status 0. Ending any other way, or the lock surface going away, keeps the
+  phone locked and the shell starts the lock screen again (fail closed, as
+  in version 1).
+
+Version 1 components keep working unchanged (same major version). The image
+ships swaylock with a manifest (`org.swaywm.swaylock`, not the default) that
+can be picked in `/etc/phoneos/roles.toml`; the boot test does that.
 
 ## Privacy, security and Arabic/RTL
 

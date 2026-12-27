@@ -54,6 +54,7 @@ smithay::backend::renderer::element::render_elements! {
     pub ShellElement<=GlesRenderer>;
     Bar=BarElement<GlesRenderer>,
     Space=SpaceRenderElements<GlesRenderer, WaylandSurfaceRenderElement<GlesRenderer>>,
+    Lock=WaylandSurfaceRenderElement<GlesRenderer>,
 }
 
 /// Background colour behind apps (dark grey, same as the winit mode).
@@ -325,6 +326,57 @@ fn render(data: &mut CalloopData) {
     let Some(mode) = udev.output.current_mode() else {
         return;
     };
+    // A lock screen on ext-session-lock: only its surface is drawn.
+    let lock_surface = if state.lock.is_locked() {
+        state.live_lock_surface().map(|s| s.wl_surface().clone())
+    } else {
+        None
+    };
+    if let Some(surface) = lock_surface {
+        let elements: Vec<Elem> =
+            smithay::backend::renderer::element::surface::render_elements_from_surface_tree(
+                &mut udev.renderer,
+                &surface,
+                (0, 0),
+                1.0,
+                1.0,
+                smithay::backend::renderer::element::Kind::Unspecified,
+            )
+            .into_iter()
+            .map(ShellElement::Lock)
+            .collect();
+        let mut queued = false;
+        match udev.drm_output.render_frame(
+            &mut udev.renderer,
+            &elements,
+            CLEAR,
+            smithay::backend::drm::compositor::FrameFlags::DEFAULT,
+        ) {
+            Ok(result) if !result.is_empty => match udev.drm_output.queue_frame(()) {
+                Ok(()) => queued = true,
+                Err(e) => tracing::warn!("could not queue frame: {e}"),
+            },
+            Ok(_) => {}
+            Err(e) => tracing::warn!("render failed: {e}"),
+        }
+        let output = udev.output.clone();
+        smithay::desktop::utils::send_frames_surface_tree(
+            &surface,
+            &output,
+            state.start_time.elapsed(),
+            Some(Duration::ZERO),
+            |_, _| Some(output.clone()),
+        );
+        let _ = data.display_handle.flush_clients();
+        if !queued {
+            let timer = Timer::from_duration(Duration::from_millis(16));
+            let _ = udev.handle.insert_source(timer, |_, _, data| {
+                render(data);
+                TimeoutAction::Drop
+            });
+        }
+        return;
+    }
     // Front to back: a notification pop-up, our bars (and the home
     // screen), then apps.
     let mut elements: Vec<Elem> =
