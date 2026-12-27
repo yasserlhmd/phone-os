@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 52108656701 (branch claude/project-thread-pif1sk), 2026-12-27 17:37 UTC.
+Latest run: 52155227088 (branch claude/project-thread-pif1sk), 2026-12-27 22:24 UTC.
 
 - gestures.gif
 
