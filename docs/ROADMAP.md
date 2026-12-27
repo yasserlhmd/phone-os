@@ -143,6 +143,9 @@ broken update rolls back by itself.
   airplane mode and Do Not Disturb tiles and a brightness slider. Switches
   go to NetworkManager, brightness to logind; a tile is hidden when the
   phone has nothing behind it. The boot test switches Wi-Fi off and on.
+- Our Settings app (QML): Wi-Fi networks (join with a password, forget,
+  switch off) through NetworkManager, and the language (Arabic or English),
+  which the shell applies to itself and every app at the next start.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

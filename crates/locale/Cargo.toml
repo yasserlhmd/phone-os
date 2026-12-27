@@ -12,5 +12,8 @@ publish.workspace = true
 serde.workspace = true
 unicode-bidi.workspace = true
 
+[dev-dependencies]
+tempfile.workspace = true
+
 [lints]
 workspace = true

@@ -1691,6 +1691,7 @@ name = "phoneos-locale"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "tempfile",
  "unicode-bidi",
 ]
 
@@ -1743,6 +1744,21 @@ dependencies = [
  "serde",
  "thiserror 2.0.21",
  "toml",
+]
+
+[[package]]
+name = "phoneos-settings"
+version = "0.1.0"
+dependencies = [
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "phoneos-locale",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
 ]
 
 [[package]]

@@ -96,7 +96,18 @@ impl Options {
     }
 }
 
+/// The language picked in Settings wins over the session's default: set it
+/// for us and for everything we start. Runs first, before any thread.
+fn apply_user_language() -> Option<&'static str> {
+    let tag = phoneos_locale::choice::read(&phoneos_locale::choice::user_file()?)?;
+    for (key, value) in phoneos_locale::choice::environment(tag) {
+        std::env::set_var(key, value);
+    }
+    Some(tag)
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let picked_language = apply_user_language();
     // Colours only on a terminal; plain text in the journal.
     let ansi = std::io::IsTerminal::is_terminal(&std::io::stdout());
     if let Ok(env_filter) = tracing_subscriber::EnvFilter::try_from_default_env() {
@@ -106,6 +117,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .init();
     } else {
         tracing_subscriber::fmt().with_ansi(ansi).init();
+    }
+    if let Some(tag) = picked_language {
+        tracing::info!(language = tag, "language picked in settings");
     }
 
     let mut event_loop: EventLoop<'static, CalloopData> = EventLoop::try_new()?;

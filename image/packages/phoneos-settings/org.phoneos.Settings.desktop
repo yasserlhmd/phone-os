@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[ar]=الإعدادات
+Comment=Wi-Fi and language
+Comment[ar]=الواي فاي واللغة
+Exec=phoneos-settings
+Icon=preferences-system
+Categories=Settings;
+Terminal=false

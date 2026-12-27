@@ -467,6 +467,64 @@ if command -v expect >/dev/null; then
 		ffmpeg -nostdin -loglevel error -y -i "$OUT/gestures.mp4" -vf "fps=6,scale=640:-1:flags=lanczos" "$OUT/gestures.gif" \
 			&& echo "recording saved: $OUT/gestures.mp4 and gestures.gif"
 	fi
+	# Our Settings app: open it from the home screen, pick English on the
+	# Language page and check the choice is saved for the shell; then put
+	# the Arabic choice back and remove the file so later steps keep using
+	# the session's language. Apps start under the status bar (32 px).
+	at_xy() { # "x y" from the last log line matching $1 and $2
+		line=$(shell_log | grep "$1" | grep -- "$2" | tail -n 1)
+		x=$(printf '%s' "$line" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+		y=$(printf '%s' "$line" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+		[ -n "$x" ] && [ -n "$y" ] && echo "$x $y"
+	}
+	windows_before=$(shell_log | grep -c "app window opened" || true)
+	settings_at=$(at_xy "home app" 'program="phoneos-settings"' || true)
+	if [ -n "$settings_at" ]; then
+		as_root "python3 /tmp/fake-touch.py $w $h tap $settings_at" > "$OUT/touch-settings.txt" 2>&1 || true
+	fi
+	opened=no
+	for _ in $(seq 1 18); do
+		if [ "$(shell_log | grep -c "app window opened" || true)" -gt "$windows_before" ] \
+			&& at_xy "settings control" "control=row-language" >/dev/null; then
+			opened=yes
+			break
+		fi
+		sleep 5
+	done
+	if [ "$opened" = yes ]; then
+		echo "PASS  the Settings app opens from the home screen"
+	else
+		echo "FAIL  the Settings app opens from the home screen (icon at ${settings_at:-?})"
+		shell_log | grep -iE "home app.*settings|launching|settings" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	picked=""
+	if [ "$opened" = yes ]; then
+		sleep 3 # let it settle at full size; it logs where its rows are again
+		xy=$(at_xy "settings control" "control=row-language")
+		as_root "python3 /tmp/fake-touch.py $w $h tap ${xy% *} $((${xy#* } + 32))" >/dev/null 2>&1 || true
+		sleep 5
+		if xy=$(at_xy "settings control" "control=lang-en"); then
+			as_root "python3 /tmp/fake-touch.py $w $h tap ${xy% *} $((${xy#* } + 32))" >/dev/null 2>&1 || true
+			sleep 4
+			picked=$(phone "cat ~/.config/phoneos/language 2>/dev/null" | tr -d '\r\n')
+			shot screen-settings-language
+			if xy=$(at_xy "settings control" "control=lang-ar"); then
+				as_root "python3 /tmp/fake-touch.py $w $h tap ${xy% *} $((${xy#* } + 32))" >/dev/null 2>&1 || true
+				sleep 3
+			fi
+		fi
+	fi
+	if [ "$picked" = en ] && shell_log | grep -q "language picked language=en"; then
+		echo "PASS  picking English in Settings saves it for the next start"
+	else
+		echo "FAIL  picking English in Settings saves it for the next start (file says \"$picked\")"
+		shell_log | grep -iE "settings control|language" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+	phone "rm -f ~/.config/phoneos/language" >/dev/null 2>&1 || true
+	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
+	sleep 3
 	# The same home screen in English, for comparison.
 	shown=$(shell_log | grep -c "lock screen showing" || true)
 	as_root "systemctl set-environment PHONEOS_LANG=en; systemctl restart phoneos-shell@user.service" >/dev/null 2>&1 || true
@@ -548,6 +606,22 @@ if command -v expect >/dev/null; then
 			tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
 			fail=1
 		fi
+	done
+	# The Settings app: pictures straight from Qt with sample networks.
+	for lang in ar en; do
+		for page in wifi language; do
+			name=settings-$page-$lang
+			if phone "PHONEOS_LANG=$lang PHONEOS_SETTINGS_DEMO=1 PHONEOS_SETTINGS_PAGE=$page QT_QPA_PLATFORM=offscreen PHONEOS_SETTINGS_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-settings" \
+				> "$OUT/$name.txt" 2>&1 \
+				&& sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+					-o LogLevel=ERROR "user@localhost:/tmp/$name.png" "$OUT/$name.png"; then
+				echo "PASS  Settings $page page draws in $lang (QML)"
+			else
+				echo "FAIL  Settings $page page draws in $lang (QML)"
+				tail -n 10 "$OUT/$name.txt" | sed 's/^/      /'
+				fail=1
+			fi
+		done
 	done
 	# The keyboard: a picture straight from Qt in each language.
 	for lang in ar en; do

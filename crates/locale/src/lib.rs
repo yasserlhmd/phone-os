@@ -5,6 +5,8 @@
 use serde::{Deserialize, Serialize};
 use unicode_bidi::{bidi_class, BidiClass};
 
+pub mod choice;
+
 /// Which way a piece of text or a whole screen runs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Direction {
