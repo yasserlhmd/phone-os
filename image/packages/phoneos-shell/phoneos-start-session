@@ -1,0 +1,13 @@
+#!/bin/sh
+# Start our screen manager for the phone's user at boot: the first normal
+# account (postmarketOS makes it with id 10000; fall back to 1000 and up).
+set -eu
+pick() { awk -F: -v lo="$1" '$3 >= lo && $3 < 60000 && $7 !~ /(nologin|false)$/ { print $1; exit }' /etc/passwd; }
+user=$(pick 10000)
+[ -n "$user" ] || user=$(pick 1000)
+if [ -z "$user" ]; then
+	echo "phoneos-start-session: no user account to start the screen for" >&2
+	exit 1
+fi
+echo "phoneos-start-session: starting the screen for $user"
+exec systemctl start --no-block "phoneos-shell@$user.service"

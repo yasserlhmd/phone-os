@@ -1,8 +1,8 @@
 # Our own screen manager as a full-screen session for the user named after
-# the @ (for example phoneos-shell@user). Opt-in: nothing starts it by default.
-# Starting it stops the interim shell (Phosh) because both need the screen.
+# the @ (for example phoneos-shell@user). phoneos-session.service starts it at
+# boot for the phone's user. It ends any other screen session on seat 0.
 [Unit]
-Description=phone-os screen manager (experiment) for %i
+Description=phone-os screen manager for %i
 After=systemd-user-sessions.service plymouth-quit-wait.service
 Conflicts=tinydm.service greetd.service phosh.service display-manager.service getty@tty7.service
 
@@ -28,4 +28,6 @@ ExecStartPre=+/usr/libexec/phoneos/phoneos-stop-seat-sessions
 # Bring tty7 to the front so our session is the active one (runs as root).
 ExecStartPre=+-/bin/chvt 7
 ExecStart=/usr/bin/phoneos-shell --backend screen --command foot --lock --notifications --keyboard
-Restart=no
+# Come back if it crashes (the phone starts locked again).
+Restart=on-failure
+RestartSec=2

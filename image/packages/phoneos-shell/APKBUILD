@@ -1,13 +1,11 @@
 # Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
-# Our own screen manager (Wayland compositor), still an experiment. It is
-# installed next to the interim shell (Phosh) but not started by default.
-# Start it with:  doas systemctl start phoneos-shell@user
-# (this stops Phosh; reboot to get Phosh back).
+# Our own screen manager (Wayland compositor): the phone's session.
+# phoneos-session.service starts phoneos-shell@<user> at boot.
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-shell
 pkgver=0.1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="phone-os screen manager (experiment, opt-in session)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
@@ -66,6 +64,14 @@ package() {
 		"$pkgdir"/etc/pam.d/phoneos-shell
 	install -Dm755 "$builddir"/image/packages/phoneos-shell/phoneos-stop-seat-sessions \
 		-t "$pkgdir"/usr/libexec/phoneos/
+	# The phone's normal session: start our screen at boot.
+	install -Dm755 "$builddir"/image/packages/phoneos-shell/phoneos-start-session \
+		-t "$pkgdir"/usr/libexec/phoneos/
+	install -Dm644 "$builddir"/image/packages/phoneos-shell/phoneos-session.service \
+		-t "$pkgdir"/usr/lib/systemd/system/
+	mkdir -p "$pkgdir"/usr/lib/systemd/system/multi-user.target.wants
+	ln -s ../phoneos-session.service \
+		"$pkgdir"/usr/lib/systemd/system/multi-user.target.wants/phoneos-session.service
 }
 
 sha512sums="SKIP"

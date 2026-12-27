@@ -1,0 +1,12 @@
+# Starts our screen manager (phoneos-shell@<user>) at boot for the phone's
+# user. This is the phone's normal session; Phosh is no longer installed.
+[Unit]
+Description=phone-os screen for the phone's user
+After=systemd-user-sessions.service plymouth-quit-wait.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/phoneos/phoneos-start-session
+
+[Install]
+WantedBy=multi-user.target

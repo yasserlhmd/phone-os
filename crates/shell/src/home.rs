@@ -159,6 +159,14 @@ impl Home {
     {
         if self.drawn_for != screen_w || self.drawn.len() != self.apps.len() {
             self.redraw(screen_w);
+            // Where each app sits, so tests can tap one by its program.
+            for (i, a) in self.apps.iter().enumerate() {
+                if let Some(cell) = launcher::cell_rect(i, screen_w, screen_h, self.lang.dir) {
+                    let t = launcher::tile_rect(cell);
+                    let program = a.exec.first().map(String::as_str).unwrap_or("");
+                    tracing::info!(program, x = t.x + t.w / 2, y = t.y + t.h / 2, "home app");
+                }
+            }
         }
         let mut out = Vec::new();
         let mut tiles = Vec::new();
