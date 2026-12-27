@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
 use zbus::object_server::SignalEmitter;
-use zbus::zvariant::OwnedValue;
+use zbus::OwnedVariant;
 
 /// The bus name and object path the spec fixes.
 pub const BUS_NAME: &str = "org.freedesktop.Notifications";
@@ -34,7 +34,7 @@ pub struct Server {
     pub store: Shared,
 }
 
-fn urgency(hints: &HashMap<String, OwnedValue>) -> Urgency {
+fn urgency(hints: &HashMap<String, OwnedVariant>) -> Urgency {
     hints
         .get("urgency")
         .and_then(|v| u8::try_from(v).ok())
@@ -53,7 +53,7 @@ impl Server {
         summary: String,
         body: String,
         _actions: Vec<String>,
-        hints: HashMap<String, OwnedValue>,
+        hints: HashMap<String, OwnedVariant>,
         expire_timeout: i32,
         #[zbus(signal_emitter)] emitter: SignalEmitter<'_>,
     ) -> u32 {
@@ -117,28 +117,33 @@ impl Server {
 
 /// Tell apps these notifications closed (for closes that do not come from a
 /// D-Bus call, such as expiry or the user dismissing them in the panel).
-pub fn announce_closed(
-    conn: &zbus::blocking::Connection,
-    ids: &[u32],
-    reason: Reason,
-) -> zbus::Result<()> {
-    let iface = conn.object_server().interface::<_, Server>(PATH)?;
-    for &id in ids {
-        zbus::block_on(Server::notification_closed(
-            iface.signal_emitter(),
-            id,
-            reason as u32,
-        ))?;
+///
+/// Synchronous: call it from plain threads, not from inside zbus's tasks.
+pub fn announce_closed(conn: &zbus::Connection, ids: &[u32], reason: Reason) -> zbus::Result<()> {
+    if ids.is_empty() {
+        return Ok(());
     }
-    Ok(())
+    zbus::block_on(async {
+        let iface = conn.object_server().interface::<_, Server>(PATH).await?;
+        for &id in ids {
+            Server::notification_closed(iface.signal_emitter(), id, reason as u32).await?;
+        }
+        Ok(())
+    })
 }
 
 /// Start the service on the session bus.
-pub fn start(store: Shared) -> zbus::Result<zbus::blocking::Connection> {
-    let conn = zbus::blocking::connection::Builder::session()?
-        .serve_at(PATH, Server { store })?
-        .name(BUS_NAME)?
-        .build()?;
+///
+/// The connection keeps serving calls between calls to [`zbus::block_on`]
+/// (zbus hands its work to a helper thread then).
+pub fn start(store: Shared) -> zbus::Result<zbus::Connection> {
+    let conn = zbus::block_on(async {
+        zbus::connection::Builder::session()
+            .serve_at(PATH, Server { store })
+            .name(BUS_NAME)
+            .build()
+            .await
+    })?;
     tracing::info!("notifications service ready on {BUS_NAME}");
     Ok(conn)
 }
@@ -146,13 +151,13 @@ pub fn start(store: Shared) -> zbus::Result<zbus::blocking::Connection> {
 /// Close expired notifications and tell their apps, forever (run on its
 /// own thread). Returns an error when the bus goes away (for example the
 /// user's D-Bus restarted), so the caller can exit and be started again.
-pub fn run_expiry(conn: &zbus::blocking::Connection, store: &Shared) -> zbus::Result<()> {
+pub fn run_expiry(conn: &zbus::Connection, store: &Shared) -> zbus::Result<()> {
     use std::time::{Duration, Instant};
-    let bus = zbus::blocking::fdo::DBusProxy::new(conn)?;
+    let bus = zbus::block_on(zbus::fdo::DBusProxy::new(conn))?;
     let mut last_ping = Instant::now();
     loop {
         if last_ping.elapsed() >= Duration::from_secs(5) {
-            bus.get_id()?;
+            zbus::block_on(bus.get_id())?;
             last_ping = Instant::now();
         }
         let wait = lock(store)

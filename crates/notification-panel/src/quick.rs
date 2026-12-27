@@ -120,46 +120,64 @@ impl Radio {
 const NM: &str = "org.freedesktop.NetworkManager";
 const NM_PATH: &str = "/org/freedesktop/NetworkManager";
 
-/// Talks to NetworkManager and logind on the system bus.
+/// Talks to NetworkManager and logind on the system bus. Its calls are
+/// synchronous (each runs in [`zbus::block_on`]); call them from the Qt
+/// thread, never from inside zbus's own tasks.
 pub struct System {
-    conn: zbus::blocking::Connection,
+    conn: zbus::Connection,
 }
 
 impl System {
     /// Connect to the system bus.
     pub fn connect() -> zbus::Result<Self> {
         Ok(System {
-            conn: zbus::blocking::Connection::system()?,
+            conn: zbus::block_on(zbus::Connection::system())?,
         })
     }
 
-    fn nm(&self) -> zbus::Result<zbus::blocking::Proxy<'_>> {
-        zbus::blocking::Proxy::new(&self.conn, NM, NM_PATH, NM)
+    async fn nm(&self) -> zbus::Result<zbus::Proxy<'_>> {
+        zbus::Proxy::new(&self.conn, NM, NM_PATH, NM).await
     }
 
     /// Whether this radio is switched on (None when NetworkManager is not
     /// there or does not know it).
     pub fn radio(&self, r: Radio) -> Option<bool> {
-        self.nm().ok()?.get_property::<bool>(r.property()).ok()
+        zbus::block_on(async {
+            self.nm()
+                .await
+                .ok()?
+                .get_property::<bool>(r.property())
+                .await
+                .ok()
+        })
     }
 
     /// Switch a radio on or off.
     pub fn set_radio(&self, r: Radio, on: bool) -> zbus::Result<()> {
-        self.nm()?
-            .set_property(r.property(), on)
-            .map_err(zbus::Error::from)
+        zbus::block_on(async {
+            self.nm()
+                .await?
+                .set_property(r.property(), on)
+                .await
+                .map_err(zbus::Error::from)
+        })
     }
 
     /// Set the backlight through logind (allowed for the active session).
     pub fn set_brightness(&self, b: &Backlight, value: u32) -> zbus::Result<()> {
-        let session = zbus::blocking::Proxy::new(
-            &self.conn,
-            "org.freedesktop.login1",
-            "/org/freedesktop/login1/session/auto",
-            "org.freedesktop.login1.Session",
-        )?;
-        session.call_method("SetBrightness", &("backlight", b.name.as_str(), value))?;
-        Ok(())
+        zbus::block_on(async {
+            let session = zbus::Proxy::new(
+                &self.conn,
+                "org.freedesktop.login1",
+                "/org/freedesktop/login1/session/auto",
+                "org.freedesktop.login1.Session",
+            )
+            .await?;
+            session
+                .call_method("SetBrightness", &("backlight", b.name.as_str(), value))
+                .await?;
+            Ok(())
+        })
     }
 }
 
