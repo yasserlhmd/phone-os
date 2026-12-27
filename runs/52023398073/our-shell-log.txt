@@ -1,0 +1,369 @@
+spawn ssh -tt -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR user@localhost $(command -v doas || command -v sudo) sh -c 'journalctl -b --no-pager -o cat SYSLOG_IDENTIFIER=phoneos-shell'
+(user@localhost) Password: 
+doas (user@phoneos) password: 
+2026-12-27T02:03:18.504059Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+2026-12-27T02:03:18.704373Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+2026-12-27T02:03:18.755801Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+2026-12-27T02:03:18.765392Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Rtl, digits: ArabicIndic }
+2026-12-27T02:03:18.960720Z  INFO phoneos_shell::home: home screen apps count=28
+2026-12-27T02:03:18.977766Z  INFO phoneos_shell::udev: opening a seat session
+2026-12-27T02:03:18.984712Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+2026-12-27T02:03:18.985134Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+2026-12-27T02:03:19.171063Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+2026-12-27T02:03:19.175772Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+2026-12-27T02:03:19.206369Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+2026-12-27T02:03:19.233392Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+2026-12-27T02:03:19.233943Z  INFO smithay::backend::drm::device: DrmDevice initializing
+2026-12-27T02:03:19.922519Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+2026-12-27T02:03:19.933534Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+2026-12-27T02:03:19.963555Z  INFO smithay::backend::egl::display: EGL Initialized
+2026-12-27T02:03:19.963894Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+2026-12-27T02:03:19.965380Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+2026-12-27T02:03:19.997609Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}: smithay::backend::egl::context: EGL context created priority=None
+2026-12-27T02:03:20.024743Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+2026-12-27T02:03:20.025081Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+2026-12-27T02:03:20.025878Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+2026-12-27T02:03:20.026062Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+2026-12-27T02:03:20.028657Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473591948864}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+2026-12-27T02:03:21.120519Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+2026-12-27T02:03:21.128245Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+2026-12-27T02:03:21.138439Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+2026-12-27T02:03:21.146686Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+2026-12-27T02:03:21.170470Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+2026-12-27T02:03:21.332764Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+2026-12-27T02:03:21.338441Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+2026-12-27T02:03:21.339818Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+2026-12-27T02:03:21.371777Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+2026-12-27T02:03:21.701124Z  INFO smithay::backend::libinput: Initializing a libinput backend
+2026-12-27T02:03:24.666660Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+2026-12-27T02:03:25.814311Z  WARN resvg::image: Images decoding was disabled by a build feature.
+2026-12-27T02:03:26.310748Z  INFO phoneos_shell::home: home screen drawn apps=28 icons=28
+2026-12-27T02:03:26.479893Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+2026-12-27T02:03:26.516649Z  INFO phoneos_shell::lock: lock screen component component=org.phoneos.lockscreen
+2026-12-27T02:03:26.527939Z  INFO phoneos_shell::lock: lock screen started pid=2795 command="/usr/bin/phoneos-lockscreen"
+2026-12-27T02:03:26.536412Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+2026-12-27T02:03:26.550773Z  INFO phoneos_shell::panel: notifications panel started pid=2797 program="/usr/bin/phoneos-notification-panel"
+2026-12-27T02:03:26.555763Z  INFO phoneos_shell::kbd: keyboard component component=org.phoneos.keyboard
+2026-12-27T02:03:26.577078Z  INFO phoneos_shell::kbd: keyboard started pid=2798 program="/usr/bin/phoneos-keyboard-screen"
+warn: wayland.c:1777: compositor does not implement the primary selection interface
+warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+warn: wayland.c:1786: compositor does not implement fractional scaling
+warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+2026-12-27T02:03:29.024670Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:03:29.574393Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:03:33.686539Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:03:33.687002Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+2026-12-27T02:03:33.725849Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:03:33.726693Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+2026-12-27T02:03:34.736298Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:03:34.737444Z  INFO phoneos_shell::handlers::xdg_shell: keyboard ready
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2798/root")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2797/root")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2795/root")
+2026-12-27T02:04:47.855961Z  WARN monitor_name_lost{name=org.freedesktop.Notifications}: zbus::connection: Failed to parse `NameLost` signal: I/O error: failed to read from socket
+2026-12-27T02:04:49.836484Z ERROR phoneos_notification_panel: notifications service lost D-Bus: I/O error: Broken pipe (os error 32)
+2026-12-27T02:04:50.182854Z  WARN phoneos_shell::panel: notifications panel ended status=exit status: 1
+2026-12-27T02:04:50.183531Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+2026-12-27T02:04:50.185313Z  INFO phoneos_shell::panel: notifications panel started pid=3206 program="/usr/bin/phoneos-notification-panel"
+2026-12-27T02:04:50.439420Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:04:51.312240Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:04:51.312563Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+2026-12-27T02:05:43.439995Z  WARN phoneos_shell::lock: lock screen ended without unlocking; staying locked status=signal: 9 (SIGKILL)
+2026-12-27T02:05:43.442824Z  WARN phoneos_shell::lock: lock screen crashes in a row count=1
+2026-12-27T02:05:43.443002Z  INFO phoneos_shell::lock: lock screen component component=org.phoneos.lockscreen
+2026-12-27T02:05:43.448571Z  INFO phoneos_shell::lock: lock screen started pid=3449 command="/usr/bin/phoneos-lockscreen"
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:05:44.699605Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:05:44.699874Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+2026-12-27T02:05:48.051991Z  INFO smithay::backend::libinput: New device "event0"
+2026-12-27T02:05:48.052727Z  INFO smithay::backend::libinput: New device "event1"
+2026-12-27T02:05:48.052811Z  INFO smithay::backend::libinput: New device "event2"
+2026-12-27T02:05:48.170468Z  INFO smithay::backend::libinput: New device "event3"
+qml: phoneos-lockscreen: PIN pad
+2026-12-27T02:05:50.766138Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:06:05.593251Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:06:08.548449Z  INFO smithay::backend::libinput: Removed device "event3"
+phoneos-lockscreen: wrong PIN
+2026-12-27T02:06:28.411258Z  INFO smithay::backend::libinput: New device "event3"
+phoneos-lockscreen: right PIN, unlocking
+qml: phoneos-lockscreen: unlocked
+QThreadStorage: entry 3 destroyed before end of thread 0xffffb9a5ced0
+QThreadStorage: entry 2 destroyed before end of thread 0xffffb9a5ced0
+QThreadStorage: entry 1 destroyed before end of thread 0xffffb9a5ced0
+2026-12-27T02:06:31.591992Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:06:31.891334Z  INFO phoneos_shell::lock: lock screen accepted the PIN
+2026-12-27T02:06:31.891651Z  INFO phoneos_shell::state: unlocked
+2026-12-27T02:06:32.039194Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:06:32.039596Z  INFO phoneos_shell::state: keyboard shown for a text field
+2026-12-27T02:06:33.712845Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:06:35.772901Z  INFO phoneos_shell::state: gesture g=Home
+2026-12-27T02:06:35.773658Z  INFO phoneos_shell::state: keyboard hidden
+2026-12-27T02:06:36.296525Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:06:52.800244Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:06:54.731351Z  INFO phoneos_shell::state: launching app name=آلة حاسبة cmd=["gnome-calculator"]
+2026-12-27T02:06:55.267471Z  INFO smithay::backend::libinput: Removed device "event3"
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:08:14.028378Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:08:14.028930Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:08:14.028988Z  INFO phoneos_shell::state: keyboard shown for a text field
+2026-12-27T02:08:14.038978Z  INFO phoneos_shell::state: keyboard hidden
+2026-12-27T02:08:14.039428Z  INFO phoneos_shell::state: keyboard put away: the text field was left
+2026-12-27T02:08:36.710403Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:08:36.710619Z  INFO phoneos_shell::state: keyboard shown for a text field
+2026-12-27T02:08:47.296396Z  INFO phoneos_notifications::server: notification id=1 app=الرسائل urgency=Critical pop_up=true
+2026-12-27T02:08:47.327915Z  INFO phoneos_notification_panel::panel: pop-up shown id=1
+2026-12-27T02:08:47.414514Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:08:47.415061Z  INFO phoneos_shell::handlers::xdg_shell: notification pop-up opened
+2026-12-27T02:08:53.810338Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:08:55.742426Z  INFO phoneos_shell::input: notification pop-up tapped
+2026-12-27T02:08:55.743049Z  INFO phoneos_shell::state: keyboard hidden
+2026-12-27T02:08:55.743993Z  INFO phoneos_shell::state: notifications panel shown
+2026-12-27T02:08:56.164730Z  INFO phoneos_shell::handlers::xdg_shell: notification pop-up closed
+2026-12-27T02:08:56.282773Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:09:18.712276Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:09:20.757392Z  INFO phoneos_shell::state: gesture g=Home
+2026-12-27T02:09:20.758057Z  INFO phoneos_shell::state: notifications panel hidden
+2026-12-27T02:09:21.285045Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:09:25.569085Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:09:27.604703Z  INFO phoneos_shell::state: gesture g=OpenPanel
+2026-12-27T02:09:27.605418Z  INFO phoneos_shell::state: notifications panel shown
+2026-12-27T02:09:28.127996Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:09:34.916995Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:09:36.941965Z  INFO phoneos_shell::state: gesture g=Home
+2026-12-27T02:09:36.942532Z  INFO phoneos_shell::state: notifications panel hidden
+2026-12-27T02:09:37.466981Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:09:42.197274Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:09:44.119274Z  INFO phoneos_shell::state: gesture g=ToggleKeyboard
+2026-12-27T02:09:44.119501Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:09:44.641587Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:10:04.481323Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:10:06.921727Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:10:10.924763Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:10:13.374607Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:10:17.382909Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:10:19.350875Z  INFO phoneos_shell::state: typed from the keyboard
+2026-12-27T02:10:19.836731Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:10:38.708613Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:10:40.662054Z  INFO phoneos_shell::state: keyboard hidden
+2026-12-27T02:10:41.156564Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:10:46.150925Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:10:48.188359Z  INFO phoneos_shell::state: gesture g=Home
+2026-12-27T02:10:48.715628Z  INFO smithay::backend::libinput: Removed device "event3"
+ err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+ err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+2026-12-27T02:10:59.022288Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+2026-12-27T02:10:59.065544Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+2026-12-27T02:10:59.075202Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+2026-12-27T02:10:59.075529Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+2026-12-27T02:10:59.105214Z  INFO phoneos_shell::home: home screen apps count=28
+2026-12-27T02:10:59.108437Z  INFO phoneos_shell::udev: opening a seat session
+2026-12-27T02:10:59.108993Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+2026-12-27T02:10:59.109249Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+2026-12-27T02:10:59.140611Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+2026-12-27T02:10:59.141291Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+2026-12-27T02:10:59.155526Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+2026-12-27T02:10:59.162272Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+2026-12-27T02:10:59.162505Z  INFO smithay::backend::drm::device: DrmDevice initializing
+2026-12-27T02:10:59.350279Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+2026-12-27T02:10:59.354014Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+2026-12-27T02:10:59.366044Z  INFO smithay::backend::egl::display: EGL Initialized
+2026-12-27T02:10:59.366209Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+2026-12-27T02:10:59.366506Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+2026-12-27T02:10:59.378633Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}: smithay::backend::egl::context: EGL context created priority=None
+2026-12-27T02:10:59.383775Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+2026-12-27T02:10:59.383914Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+2026-12-27T02:10:59.383984Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+2026-12-27T02:10:59.384027Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+2026-12-27T02:10:59.384068Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281472746821184}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+2026-12-27T02:10:59.556085Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+2026-12-27T02:10:59.556397Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+2026-12-27T02:10:59.556752Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+2026-12-27T02:10:59.557718Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+2026-12-27T02:10:59.558703Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+2026-12-27T02:10:59.611503Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+2026-12-27T02:10:59.611760Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+2026-12-27T02:10:59.612483Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+2026-12-27T02:10:59.628034Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+2026-12-27T02:10:59.742159Z  INFO smithay::backend::libinput: Initializing a libinput backend
+2026-12-27T02:10:59.762015Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+2026-12-27T02:11:00.049839Z  WARN resvg::image: Images decoding was disabled by a build feature.
+2026-12-27T02:11:00.265665Z  INFO phoneos_shell::home: home screen drawn apps=28 icons=28
+2026-12-27T02:11:00.356357Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+2026-12-27T02:11:00.359502Z  INFO phoneos_shell::lock: lock screen component component=org.phoneos.lockscreen
+2026-12-27T02:11:00.361665Z  INFO phoneos_shell::lock: lock screen started pid=4532 command="/usr/bin/phoneos-lockscreen"
+2026-12-27T02:11:00.364991Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+2026-12-27T02:11:00.367202Z  INFO phoneos_shell::panel: notifications panel started pid=4533 program="/usr/bin/phoneos-notification-panel"
+2026-12-27T02:11:00.370955Z  INFO phoneos_shell::kbd: keyboard component component=org.phoneos.keyboard
+2026-12-27T02:11:00.373226Z  INFO phoneos_shell::kbd: keyboard started pid=4534 program="/usr/bin/phoneos-keyboard-screen"
+warn: wayland.c:1777: compositor does not implement the primary selection interface
+warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+warn: wayland.c:1786: compositor does not implement fractional scaling
+warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+2026-12-27T02:11:00.924672Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+2026-12-27T02:11:00.940538Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:11:02.202201Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:11:02.203477Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+2026-12-27T02:11:02.284249Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:11:02.284623Z  INFO phoneos_shell::handlers::xdg_shell: keyboard ready
+2026-12-27T02:11:02.409937Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:11:02.413493Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/4533/root")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/4532/root")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/4534/root")
+2026-12-27T02:11:21.126012Z  INFO smithay::backend::libinput: New device "event0"
+2026-12-27T02:11:21.126488Z  INFO smithay::backend::libinput: New device "event1"
+2026-12-27T02:11:21.126545Z  INFO smithay::backend::libinput: New device "event2"
+2026-12-27T02:11:21.243412Z  INFO smithay::backend::libinput: New device "event3"
+qml: phoneos-lockscreen: PIN pad
+2026-12-27T02:11:23.817804Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27T02:11:38.191773Z  INFO smithay::backend::libinput: New device "event3"
+phoneos-lockscreen: right PIN, unlocking
+qml: phoneos-lockscreen: unlocked
+2026-12-27T02:11:41.365077Z  INFO smithay::backend::libinput: Removed device "event3"
+QThreadStorage: entry 3 destroyed before end of thread 0xffffafe10ed0
+QThreadStorage: entry 2 destroyed before end of thread 0xffffafe10ed0
+QThreadStorage: entry 1 destroyed before end of thread 0xffffafe10ed0
+2026-12-27T02:11:41.729493Z  INFO phoneos_shell::lock: lock screen accepted the PIN
+2026-12-27T02:11:41.729732Z  INFO phoneos_shell::state: unlocked
+2026-12-27T02:11:41.792606Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:11:41.792805Z  INFO phoneos_shell::state: keyboard shown for a text field
+2026-12-27T02:11:43.547956Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:11:45.606436Z  INFO phoneos_shell::state: gesture g=Home
+2026-12-27T02:11:45.606957Z  INFO phoneos_shell::state: keyboard hidden
+2026-12-27T02:11:46.127365Z  INFO smithay::backend::libinput: Removed device "event3"
+ err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+ err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+ err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+2026-12-27T02:11:58.601224Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+2026-12-27T02:11:58.654213Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+2026-12-27T02:11:58.678897Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+2026-12-27T02:11:58.679515Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+2026-12-27T02:11:58.724894Z  INFO phoneos_shell::home: home screen apps count=28
+2026-12-27T02:11:58.730439Z  INFO phoneos_shell::udev: opening a seat session
+2026-12-27T02:11:58.731353Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+2026-12-27T02:11:58.731602Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+2026-12-27T02:11:58.781460Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+2026-12-27T02:11:58.782289Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+2026-12-27T02:11:58.800455Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+2026-12-27T02:11:58.812647Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+2026-12-27T02:11:58.812854Z  INFO smithay::backend::drm::device: DrmDevice initializing
+2026-12-27T02:11:59.019522Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+2026-12-27T02:11:59.023030Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+2026-12-27T02:11:59.034633Z  INFO smithay::backend::egl::display: EGL Initialized
+2026-12-27T02:11:59.034730Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+2026-12-27T02:11:59.034940Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+2026-12-27T02:11:59.047025Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}: smithay::backend::egl::context: EGL context created priority=None
+2026-12-27T02:11:59.052096Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+2026-12-27T02:11:59.052276Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+2026-12-27T02:11:59.052357Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+2026-12-27T02:11:59.052401Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+2026-12-27T02:11:59.052441Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473390184000}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+2026-12-27T02:11:59.280760Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+2026-12-27T02:11:59.280989Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+2026-12-27T02:11:59.281692Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+2026-12-27T02:11:59.283340Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+2026-12-27T02:11:59.285647Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+2026-12-27T02:11:59.316331Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+2026-12-27T02:11:59.316532Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+2026-12-27T02:11:59.316825Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+2026-12-27T02:11:59.345573Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+2026-12-27T02:11:59.533988Z  INFO smithay::backend::libinput: Initializing a libinput backend
+2026-12-27T02:11:59.553937Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+2026-12-27T02:11:59.834373Z  WARN resvg::image: Images decoding was disabled by a build feature.
+2026-12-27T02:12:00.047542Z  INFO phoneos_shell::home: home screen drawn apps=28 icons=28
+2026-12-27T02:12:00.124690Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+2026-12-27T02:12:00.129540Z  INFO phoneos_shell::lock: lock screen component component=org.swaywm.swaylock
+2026-12-27T02:12:00.132525Z  INFO phoneos_shell::lock: lock screen started pid=4802 command="/usr/bin/swaylock"
+2026-12-27T02:12:00.138349Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+2026-12-27T02:12:00.140448Z  INFO phoneos_shell::panel: notifications panel started pid=4803 program="/usr/bin/phoneos-notification-panel"
+2026-12-27T02:12:00.144971Z  INFO phoneos_shell::kbd: keyboard component component=org.phoneos.keyboard
+2026-12-27T02:12:00.147706Z  INFO phoneos_shell::kbd: keyboard started pid=4804 program="/usr/bin/phoneos-keyboard-screen"
+2026-12-27T02:12:00.252710Z  INFO phoneos_shell::handlers::session_lock: lock screen locked the session (ext-session-lock)
+warn: wayland.c:1777: compositor does not implement the primary selection interface
+warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+warn: wayland.c:1786: compositor does not implement fractional scaling
+warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+2026-12-27T02:12:00.744489Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:12:00.785024Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: failed to get driver name for fd -1
+libEGL warning: MESA-LOADER: failed to retrieve device information
+libEGL warning: failed to get driver name for fd -1
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+libEGL warning: egl: failed to create dri2 screen
+2026-12-27T02:12:01.859265Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:12:01.859645Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+2026-12-27T02:12:02.067877Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+2026-12-27T02:12:02.068609Z  INFO phoneos_shell::handlers::xdg_shell: keyboard ready
+2026-12-27T02:12:17.654723Z  INFO smithay::backend::libinput: New device "event0"
+2026-12-27T02:12:17.655133Z  INFO smithay::backend::libinput: New device "event1"
+2026-12-27T02:12:17.655197Z  INFO smithay::backend::libinput: New device "event2"
+2026-12-27T02:12:17.719257Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:12:20.763548Z  INFO smithay::backend::libinput: Removed device "event3"
+2026-12-27 02:12:22 - [pam.c:110] pam_authenticate failed: invalid credentials
+2026-12-27T02:12:30.481859Z  INFO smithay::backend::libinput: New device "event3"
+2026-12-27T02:12:33.302559Z  INFO phoneos_shell::lock: lock screen unlocked the session
+2026-12-27T02:12:33.302941Z  INFO phoneos_shell::state: unlocked
+2026-12-27T02:12:33.454956Z  INFO phoneos_shell::state: keyboard shown
+2026-12-27T02:12:33.455403Z  INFO phoneos_shell::state: keyboard shown for a text field
+2026-12-27T02:12:33.672770Z  INFO smithay::backend::libinput: Removed device "event3"
