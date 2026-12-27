@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 52074987135 (branch claude/project-thread-pif1sk), 2026-12-27 12:20 UTC.
+Latest run: 52108656701 (branch claude/project-thread-pif1sk), 2026-12-27 17:37 UTC.
 
 - gestures.gif
 
@@ -76,6 +76,9 @@ Latest run: 52074987135 (branch claude/project-thread-pif1sk), 2026-12-27 12:20 
 - screen-popup.png
 
   ![screen-popup.png](latest/screen-popup.png)
+- screen-quick-settings.png
+
+  ![screen-quick-settings.png](latest/screen-quick-settings.png)
 - screen-swaylock.png
 
   ![screen-swaylock.png](latest/screen-swaylock.png)

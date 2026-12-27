@@ -1,0 +1,400 @@
+[  718.752616] phoneos phoneos-shell[2034]: 2026-12-27T17:32:27.313032Z  INFO phoneos_shell::state: gesture g=OpenPanel
+[  718.752616] phoneos phoneos-shell[2034]: 2026-12-27T17:32:27.313766Z  INFO phoneos_shell::state: notifications panel shown
+[  719.324976] phoneos phoneos-shell[2034]: 2026-12-27T17:32:27.885152Z  INFO smithay::backend::libinput: Removed device "event3"
+[  719.391525] phoneos sshd-session.pam[2849]: Received disconnect from 10.0.2.2 port 54804:11: disconnected by user
+[  719.401946] phoneos sshd-session.pam[2849]: Disconnected from user user 10.0.2.2 port 54804
+[  719.743421] phoneos phoneos-shell[2043]: 2026-12-27T17:32:28.303777Z  INFO phoneos_notification_panel::panel: quick tile tile=wifiTile x=1112 y=84
+[  719.743421] phoneos phoneos-shell[2043]: 2026-12-27T17:32:28.304390Z  INFO phoneos_notification_panel::panel: quick tile tile=dataTile x=831 y=84
+[  719.756330] phoneos phoneos-shell[2043]: 2026-12-27T17:32:28.310048Z  INFO phoneos_notification_panel::panel: quick tile tile=airplaneTile x=551 y=84
+[  719.756330] phoneos phoneos-shell[2043]: 2026-12-27T17:32:28.310667Z  INFO phoneos_notification_panel::panel: quick tile tile=dndTile x=270 y=84
+[  724.643990] phoneos sshd-session.pam[2873]: Received disconnect from 10.0.2.2 port 45404:11: disconnected by user
+[  724.655921] phoneos sshd-session.pam[2873]: Disconnected from user user 10.0.2.2 port 45404
+[  726.135415] phoneos sshd-session.pam[2886]: Received disconnect from 10.0.2.2 port 45410:11: disconnected by user
+[  726.144602] phoneos sshd-session.pam[2886]: Disconnected from user user 10.0.2.2 port 45410
+[  728.285419] phoneos sshd-session.pam[2900]: Received disconnect from 10.0.2.2 port 45426:11: disconnected by user
+[  728.294386] phoneos sshd-session.pam[2900]: Disconnected from user user 10.0.2.2 port 45426
+[  730.013017] phoneos phoneos-shell[2034]: 2026-12-27T17:32:38.573779Z  INFO smithay::backend::libinput: New device "event3"
+[  731.962838] phoneos phoneos-shell[2043]: 2026-12-27T17:32:40.523341Z  INFO phoneos_notification_panel::panel: radio switched radio=Wifi on=false
+[  732.421795] phoneos phoneos-shell[2034]: 2026-12-27T17:32:40.981923Z  INFO smithay::backend::libinput: Removed device "event3"
+[  732.477833] phoneos sshd-session.pam[2914]: Received disconnect from 10.0.2.2 port 58514:11: disconnected by user
+[  732.488607] phoneos sshd-session.pam[2914]: Disconnected from user user 10.0.2.2 port 58514
+[  738.804879] phoneos sshd-session.pam[2943]: Received disconnect from 10.0.2.2 port 38822:11: disconnected by user
+[  738.811967] phoneos sshd-session.pam[2943]: Disconnected from user user 10.0.2.2 port 38822
+[  750.628462] phoneos phoneos-shell[2034]: 2026-12-27T17:32:59.188303Z  INFO smithay::backend::libinput: New device "event3"
+[  752.559775] phoneos phoneos-shell[2043]: 2026-12-27T17:33:01.120069Z  INFO phoneos_notification_panel::panel: radio switched radio=Wifi on=true
+[  753.067491] phoneos phoneos-shell[2034]: 2026-12-27T17:33:01.627800Z  INFO smithay::backend::libinput: Removed device "event3"
+[  753.104863] phoneos sshd-session.pam[2968]: Received disconnect from 10.0.2.2 port 43776:11: disconnected by user
+[  753.116268] phoneos sshd-session.pam[2968]: Disconnected from user user 10.0.2.2 port 43776
+[  759.354704] phoneos sshd-session.pam[2994]: Received disconnect from 10.0.2.2 port 50452:11: disconnected by user
+[  759.361655] phoneos sshd-session.pam[2994]: Disconnected from user user 10.0.2.2 port 50452
+[  760.679632] phoneos sshd-session.pam[3007]: Received disconnect from 10.0.2.2 port 50458:11: disconnected by user
+[  760.685277] phoneos sshd-session.pam[3007]: Disconnected from user user 10.0.2.2 port 50458
+[  762.516867] phoneos phoneos-shell[2034]: 2026-12-27T17:33:11.077515Z  INFO smithay::backend::libinput: New device "event3"
+[  764.472725] phoneos phoneos-shell[2034]: 2026-12-27T17:33:13.033372Z  INFO phoneos_shell::state: gesture g=Home
+[  764.472725] phoneos phoneos-shell[2034]: 2026-12-27T17:33:13.033780Z  INFO phoneos_shell::state: notifications panel hidden
+[  765.006652] phoneos phoneos-shell[2034]: 2026-12-27T17:33:13.567038Z  INFO smithay::backend::libinput: Removed device "event3"
+[  765.055398] phoneos sshd-session.pam[3019]: Received disconnect from 10.0.2.2 port 50474:11: disconnected by user
+[  765.061790] phoneos sshd-session.pam[3019]: Disconnected from user user 10.0.2.2 port 50474
+[  769.320667] phoneos sshd-session.pam[3045]: Received disconnect from 10.0.2.2 port 60232:11: disconnected by user
+[  769.328723] phoneos sshd-session.pam[3045]: Disconnected from user user 10.0.2.2 port 60232
+[  770.990976] phoneos systemd[1777]: Created slice User Background Tasks Slice.
+[  771.020374] phoneos systemd[1777]: Starting Cleanup of User's Temporary Files and Directories...
+[  771.042232] phoneos phoneos-shell[2034]: 2026-12-27T17:33:19.600474Z  INFO smithay::backend::libinput: New device "event3"
+[  771.149577] phoneos systemd[1777]: Finished Cleanup of User's Temporary Files and Directories.
+[  772.879522] phoneos phoneos-shell[2034]: 2026-12-27T17:33:21.440016Z  INFO phoneos_shell::state: gesture g=ToggleKeyboard
+[  772.879522] phoneos phoneos-shell[2034]: 2026-12-27T17:33:21.440461Z  INFO phoneos_shell::state: keyboard shown
+[  773.422415] phoneos phoneos-shell[2034]: 2026-12-27T17:33:21.977752Z  INFO smithay::backend::libinput: Removed device "event3"
+[  773.499323] phoneos sshd-session.pam[3055]: Received disconnect from 10.0.2.2 port 60238:11: disconnected by user
+[  773.507422] phoneos sshd-session.pam[3055]: Disconnected from user user 10.0.2.2 port 60238
+[  782.822369] phoneos sshd-session.pam[3087]: Received disconnect from 10.0.2.2 port 42048:11: disconnected by user
+[  782.828887] phoneos sshd-session.pam[3087]: Disconnected from user user 10.0.2.2 port 42048
+[  795.287537] phoneos phoneos-shell[2034]: 2026-12-27T17:33:43.847818Z  INFO smithay::backend::libinput: New device "event3"
+[  797.693578] phoneos phoneos-shell[2034]: 2026-12-27T17:33:46.253101Z  INFO smithay::backend::libinput: Removed device "event3"
+[  797.783510] phoneos sshd-session.pam[3107]: Received disconnect from 10.0.2.2 port 50166:11: disconnected by user
+[  797.795243] phoneos sshd-session.pam[3107]: Disconnected from user user 10.0.2.2 port 50166
+[  802.422480] phoneos phoneos-shell[2034]: 2026-12-27T17:33:50.983109Z  INFO smithay::backend::libinput: New device "event3"
+[  804.826445] phoneos phoneos-shell[2034]: 2026-12-27T17:33:53.386764Z  INFO smithay::backend::libinput: Removed device "event3"
+[  804.869767] phoneos sshd-session.pam[3130]: Received disconnect from 10.0.2.2 port 55872:11: disconnected by user
+[  804.876198] phoneos sshd-session.pam[3130]: Disconnected from user user 10.0.2.2 port 55872
+[  809.562015] phoneos phoneos-shell[2034]: 2026-12-27T17:33:58.122685Z  INFO smithay::backend::libinput: New device "event3"
+[  811.504578] phoneos phoneos-shell[2034]: 2026-12-27T17:34:00.065175Z  INFO phoneos_shell::state: typed from the keyboard
+[  812.010450] phoneos phoneos-shell[2034]: 2026-12-27T17:34:00.568726Z  INFO smithay::backend::libinput: Removed device "event3"
+[  812.077949] phoneos sshd-session.pam[3153]: Received disconnect from 10.0.2.2 port 58098:11: disconnected by user
+[  812.091817] phoneos sshd-session.pam[3153]: Disconnected from user user 10.0.2.2 port 58098
+[  816.370672] phoneos sshd-session.pam[3178]: Received disconnect from 10.0.2.2 port 58104:11: disconnected by user
+[  816.377672] phoneos sshd-session.pam[3178]: Disconnected from user user 10.0.2.2 port 58104
+[  830.788044] phoneos sshd-session.pam[3198]: Received disconnect from 10.0.2.2 port 45706:11: disconnected by user
+[  830.794808] phoneos sshd-session.pam[3198]: Disconnected from user user 10.0.2.2 port 45706
+[  832.503972] phoneos phoneos-shell[2034]: 2026-12-27T17:34:21.064496Z  INFO smithay::backend::libinput: New device "event3"
+[  834.385704] phoneos phoneos-shell[2034]: 2026-12-27T17:34:22.945195Z  INFO phoneos_shell::state: keyboard hidden
+[  834.883420] phoneos phoneos-shell[2034]: 2026-12-27T17:34:23.443096Z  INFO smithay::backend::libinput: Removed device "event3"
+[  834.922668] phoneos sshd-session.pam[3211]: Received disconnect from 10.0.2.2 port 45722:11: disconnected by user
+[  834.929992] phoneos sshd-session.pam[3211]: Disconnected from user user 10.0.2.2 port 45722
+[  839.182286] phoneos sshd-session.pam[3238]: Received disconnect from 10.0.2.2 port 37822:11: disconnected by user
+[  839.191532] phoneos sshd-session.pam[3238]: Disconnected from user user 10.0.2.2 port 37822
+[  840.939666] phoneos phoneos-shell[2034]: 2026-12-27T17:34:29.500328Z  INFO smithay::backend::libinput: New device "event3"
+[  842.914196] phoneos phoneos-shell[2034]: 2026-12-27T17:34:31.474900Z  INFO phoneos_shell::state: gesture g=Home
+[  843.460393] phoneos phoneos-shell[2034]: 2026-12-27T17:34:32.017078Z  INFO smithay::backend::libinput: Removed device "event3"
+[  843.524021] phoneos sshd-session.pam[3250]: Received disconnect from 10.0.2.2 port 37836:11: disconnected by user
+[  843.532984] phoneos sshd-session.pam[3250]: Disconnected from user user 10.0.2.2 port 37836
+[  855.095657] phoneos sshd-session.pam[3278]: Received disconnect from 10.0.2.2 port 38318:11: disconnected by user
+[  855.110093] phoneos sshd-session.pam[3278]: Disconnected from user user 10.0.2.2 port 38318
+[  856.585640] phoneos phoneos-shell[2046]:  err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+[  856.585640] phoneos phoneos-shell[2046]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  856.585640] phoneos phoneos-shell[2046]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  856.622880] phoneos phoneos-shell[2046]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  856.813706] phoneos phoneos-shell[2046]: warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+[  856.845757] phoneos phoneos-shell[2046]:  err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+[  857.586555] phoneos sshd-session.pam[3288]: Received disconnect from 10.0.2.2 port 38326:11: disconnected by user
+[  857.597524] phoneos sshd-session.pam[3288]: Disconnected from user user 10.0.2.2 port 38326
+[  858.182378] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.743020Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+[  858.260186] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.820675Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+[  858.282250] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.842888Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+[  858.283953] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.843482Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+[  858.339698] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.899988Z  INFO phoneos_shell::home: home screen apps count=24
+[  858.345866] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.906707Z  INFO phoneos_shell::udev: opening a seat session
+[  858.346813] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.907493Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+[  858.346813] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.907684Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+[  858.387869] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.948550Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+[  858.389336] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.949698Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+[  858.411628] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.972458Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+[  858.420580] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.980492Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+[  858.420580] phoneos phoneos-shell[3308]: 2026-12-27T17:34:46.980807Z  INFO smithay::backend::drm::device: DrmDevice initializing
+[  858.741524] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.301681Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+[  858.746806] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.307711Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+[  858.767030] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.327847Z  INFO smithay::backend::egl::display: EGL Initialized
+[  858.767030] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.327971Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+[  858.768606] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.328413Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+[  858.787391] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.348003Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}: smithay::backend::egl::context: EGL context created priority=None
+[  858.797518] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.358274Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+[  858.797518] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.358478Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+[  858.797518] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.358606Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+[  858.799530] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.358688Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+[  858.800213] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.358784Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473383179840}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+[  859.116818] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.676991Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+[  859.116818] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.677300Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+[  859.116818] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.677717Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+[  859.118942] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.678956Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+[  859.120887] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.680299Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+[  859.152217] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.712704Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+[  859.152217] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.712948Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+[  859.153635] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.713449Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+[  859.185621] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.746349Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+[  859.361019] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.921660Z  INFO smithay::backend::libinput: Initializing a libinput backend
+[  859.387190] phoneos phoneos-shell[3308]: 2026-12-27T17:34:47.946758Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+[  859.828031] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.388667Z  WARN resvg::image: Images decoding was disabled by a build feature.
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634626Z  INFO phoneos_shell::home: home screen drawn apps=24 icons=24
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634806Z  INFO phoneos_shell::home: home app program="org.gnome.Decibels" x=160 y=74
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634865Z  INFO phoneos_shell::home: home app program="gnome-calculator" x=480 y=74
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634906Z  INFO phoneos_shell::home: home app program="gnome-calendar" x=800 y=74
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634940Z  INFO phoneos_shell::home: home app program="gnome-calls" x=1120 y=74
+[  860.073803] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.634972Z  INFO phoneos_shell::home: home app program="snapshot" x=160 y=184
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635009Z  INFO phoneos_shell::home: home app program="chatty" x=480 y=184
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635043Z  INFO phoneos_shell::home: home app program="gnome-clocks" x=800 y=184
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635075Z  INFO phoneos_shell::home: home app program="kgx" x=1120 y=184
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635294Z  INFO phoneos_shell::home: home app program="gnome-contacts" x=160 y=294
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635387Z  INFO phoneos_shell::home: home app program="papers" x=480 y=294
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635445Z  INFO phoneos_shell::home: home app program="nautilus" x=800 y=294
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635483Z  INFO phoneos_shell::home: home app program="/usr/lib/firefox-esr/firefox-esr" x=1120 y=294
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635516Z  INFO phoneos_shell::home: home app program="foot" x=160 y=404
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635546Z  INFO phoneos_shell::home: home app program="footclient" x=480 y=404
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635577Z  INFO phoneos_shell::home: home app program="foot" x=800 y=404
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635616Z  INFO phoneos_shell::home: home app program="g4music" x=1120 y=404
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635651Z  INFO phoneos_shell::home: home app program="ibus-setup" x=160 y=514
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635683Z  INFO phoneos_shell::home: home app program="loupe" x=480 y=514
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635715Z  INFO phoneos_shell::home: home app program="gapplication" x=800 y=514
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635780Z  INFO phoneos_shell::home: home app program="gnome-control-center" x=1120 y=514
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635817Z  INFO phoneos_shell::home: home app program="gnome-text-editor" x=160 y=624
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635857Z  INFO phoneos_shell::home: home app program="postmarketos-upgrade" x=480 y=624
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635898Z  INFO phoneos_shell::home: home app program="showtime" x=800 y=624
+[  860.079930] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.635937Z  INFO phoneos_shell::home: home app program="gapplication" x=1120 y=624
+[  860.189879] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.750577Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+[  860.194950] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.755814Z  INFO phoneos_shell::lock: lock screen component component=org.phoneos.lockscreen
+[  860.197542] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.758304Z  INFO phoneos_shell::lock: lock screen started pid=3316 command="/usr/bin/phoneos-lockscreen"
+[  860.202221] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.763022Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+[  860.204670] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.765499Z  INFO phoneos_shell::panel: notifications panel started pid=3317 program="/usr/bin/phoneos-notification-panel"
+[  860.210134] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.770903Z  INFO phoneos_shell::kbd: keyboard component component=org.phoneos.keyboard
+[  860.215685] phoneos phoneos-shell[3308]: 2026-12-27T17:34:48.774675Z  INFO phoneos_shell::kbd: keyboard started pid=3318 program="/usr/bin/phoneos-keyboard-screen"
+[  861.059990] phoneos phoneos-shell[3320]: warn: wayland.c:1777: compositor does not implement the primary selection interface
+[  861.071754] phoneos phoneos-shell[3320]: warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+[  861.071754] phoneos phoneos-shell[3320]: warn: wayland.c:1786: compositor does not implement fractional scaling
+[  861.071754] phoneos phoneos-shell[3320]: warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+[  861.071754] phoneos phoneos-shell[3320]: warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+[  861.101483] phoneos phoneos-shell[3320]: warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+[  861.355244] phoneos phoneos-shell[3308]: 2026-12-27T17:34:49.914511Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  861.390468] phoneos phoneos-shell[3317]: 2026-12-27T17:34:49.950796Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+[  862.264174] phoneos phoneos-shell[3318]: libEGL warning: failed to get driver name for fd -1
+[  862.297865] phoneos phoneos-shell[3318]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  862.297865] phoneos phoneos-shell[3318]: libEGL warning: failed to get driver name for fd -1
+[  862.413934] phoneos phoneos-shell[3317]: libEGL warning: failed to get driver name for fd -1
+[  862.420534] phoneos phoneos-shell[3318]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  862.422686] phoneos phoneos-shell[3318]: libEGL warning: egl: failed to create dri2 screen
+[  862.441495] phoneos phoneos-shell[3317]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  862.441495] phoneos phoneos-shell[3317]: libEGL warning: failed to get driver name for fd -1
+[  862.565529] phoneos phoneos-shell[3316]: libEGL warning: failed to get driver name for fd -1
+[  862.585621] phoneos phoneos-shell[3317]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  862.586833] phoneos phoneos-shell[3317]: libEGL warning: egl: failed to create dri2 screen
+[  862.600287] phoneos phoneos-shell[3316]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  862.600287] phoneos phoneos-shell[3316]: libEGL warning: failed to get driver name for fd -1
+[  862.727812] phoneos phoneos-shell[3316]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  862.729904] phoneos phoneos-shell[3316]: libEGL warning: egl: failed to create dri2 screen
+[  863.266440] phoneos phoneos-shell[3308]: 2026-12-27T17:34:51.826279Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  863.266440] phoneos phoneos-shell[3308]: 2026-12-27T17:34:51.826670Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+[  863.406564] phoneos phoneos-shell[3308]: 2026-12-27T17:34:51.966397Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  863.410463] phoneos phoneos-shell[3308]: 2026-12-27T17:34:51.969493Z  INFO phoneos_shell::handlers::xdg_shell: keyboard ready
+[  863.648201] phoneos phoneos-shell[3308]: 2026-12-27T17:34:52.205585Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  863.648201] phoneos phoneos-shell[3308]: 2026-12-27T17:34:52.206749Z  INFO phoneos_shell::handlers::xdg_shell: lock screen showing
+[  868.992758] phoneos sshd-session.pam[3388]: Received disconnect from 10.0.2.2 port 35546:11: disconnected by user
+[  869.004480] phoneos sshd-session.pam[3388]: Disconnected from user user 10.0.2.2 port 35546
+[  870.336753] phoneos sshd-session.pam[3401]: Received disconnect from 10.0.2.2 port 35562:11: disconnected by user
+[  870.345593] phoneos sshd-session.pam[3401]: Disconnected from user user 10.0.2.2 port 35562
+[  882.106554] phoneos phoneos-shell[3308]: 2026-12-27T17:35:10.666941Z  INFO smithay::backend::libinput: New device "event0"
+[  882.106554] phoneos phoneos-shell[3308]: 2026-12-27T17:35:10.667504Z  INFO smithay::backend::libinput: New device "event1"
+[  882.106554] phoneos phoneos-shell[3308]: 2026-12-27T17:35:10.667609Z  INFO smithay::backend::libinput: New device "event2"
+[  882.266969] phoneos phoneos-shell[3308]: 2026-12-27T17:35:10.827577Z  INFO smithay::backend::libinput: New device "event3"
+[  884.443436] phoneos phoneos-shell[3316]: qml: phoneos-lockscreen: PIN pad
+[  884.839495] phoneos phoneos-shell[3308]: 2026-12-27T17:35:13.399811Z  INFO smithay::backend::libinput: Removed device "event3"
+[  884.919912] phoneos sshd-session.pam[3418]: Received disconnect from 10.0.2.2 port 45524:11: disconnected by user
+[  884.939318] phoneos sshd-session.pam[3418]: Disconnected from user user 10.0.2.2 port 45524
+[  899.647789] phoneos phoneos-shell[3308]: 2026-12-27T17:35:28.208482Z  INFO smithay::backend::libinput: New device "event3"
+[  902.883497] phoneos phoneos-shell[3308]: 2026-12-27T17:35:31.431621Z  INFO smithay::backend::libinput: Removed device "event3"
+[  902.923383] phoneos sshd-session.pam[3453]: Received disconnect from 10.0.2.2 port 47586:11: disconnected by user
+[  902.942709] phoneos sshd-session.pam[3453]: Disconnected from user user 10.0.2.2 port 47586
+[  903.753913] phoneos [3474]: pam_unix(phoneos-lock:account): setuid failed: Operation not permitted
+[  903.784720] phoneos phoneos-shell[3316]: phoneos-lockscreen: right PIN, unlocking
+[  903.793708] phoneos phoneos-shell[3316]: qml: phoneos-lockscreen: unlocked
+[  903.828836] phoneos phoneos-shell[3316]: QThreadStorage: entry 3 destroyed before end of thread 0xffff8846ded0
+[  903.831698] phoneos phoneos-shell[3316]: QThreadStorage: entry 2 destroyed before end of thread 0xffff8846ded0
+[  903.831698] phoneos phoneos-shell[3316]: QThreadStorage: entry 1 destroyed before end of thread 0xffff8846ded0
+[  904.441404] phoneos phoneos-shell[3308]: 2026-12-27T17:35:33.000927Z  INFO phoneos_shell::lock: lock screen accepted the PIN
+[  904.441404] phoneos phoneos-shell[3308]: 2026-12-27T17:35:33.001440Z  INFO phoneos_shell::state: unlocked
+[  904.631868] phoneos phoneos-shell[3308]: 2026-12-27T17:35:33.192452Z  INFO phoneos_shell::state: keyboard shown
+[  904.631868] phoneos phoneos-shell[3308]: 2026-12-27T17:35:33.192668Z  INFO phoneos_shell::state: keyboard shown for a text field
+[  905.393492] phoneos sshd-session.pam[3483]: Received disconnect from 10.0.2.2 port 47598:11: disconnected by user
+[  905.401677] phoneos sshd-session.pam[3483]: Disconnected from user user 10.0.2.2 port 47598
+[  907.143697] phoneos phoneos-shell[3308]: 2026-12-27T17:35:35.704442Z  INFO smithay::backend::libinput: New device "event3"
+[  909.117875] phoneos phoneos-shell[3308]: 2026-12-27T17:35:37.678596Z  INFO phoneos_shell::state: gesture g=Home
+[  909.117875] phoneos phoneos-shell[3308]: 2026-12-27T17:35:37.678985Z  INFO phoneos_shell::state: keyboard hidden
+[  909.659433] phoneos phoneos-shell[3308]: 2026-12-27T17:35:38.219787Z  INFO smithay::backend::libinput: Removed device "event3"
+[  909.695912] phoneos sshd-session.pam[3493]: Received disconnect from 10.0.2.2 port 47614:11: disconnected by user
+[  909.702510] phoneos sshd-session.pam[3493]: Disconnected from user user 10.0.2.2 port 47614
+[  920.943842] phoneos sshd-session.pam[3524]: Received disconnect from 10.0.2.2 port 44562:11: disconnected by user
+[  920.950998] phoneos sshd-session.pam[3524]: Disconnected from user user 10.0.2.2 port 44562
+[  922.282886] phoneos phoneos-shell[3320]:  err: wayland.c:1675: failed to read events from the Wayland socket: Broken pipe
+[  922.282886] phoneos phoneos-shell[3320]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  922.299009] phoneos phoneos-shell[3320]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  922.299009] phoneos phoneos-shell[3320]:  err: wayland.c:2318: failed to roundtrip Wayland display: Broken pipe
+[  922.486636] phoneos phoneos-shell[3320]: warn: terminal.c:2029: slave exited with signal 1 (Hangup)
+[  922.548933] phoneos phoneos-shell[3320]:  err: wayland.c:2283: failed to flush wayland socket: Broken pipe
+[  923.384534] phoneos sshd-session.pam[3533]: Received disconnect from 10.0.2.2 port 44570:11: disconnected by user
+[  923.405748] phoneos sshd-session.pam[3533]: Disconnected from user user 10.0.2.2 port 44570
+[  924.399996] phoneos phoneos-shell[3553]: 2026-12-27T17:35:52.959621Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Initializing a xkbcommon handler with keymap query
+[  924.502047] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.062653Z  INFO input_seat{name="winit"}:add_keyboard{xkb_config=XkbConfig { rules: "", model: "", layout: "", variant: "", options: None } repeat_delay=200 repeat_rate=25}:input_keyboard: smithay::input::keyboard: Loaded Keymap name="English (US)"
+[  924.532647] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.093103Z  INFO smithay::wayland::socket: Created new socket name=Some("wayland-1")
+[  924.534649] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.093843Z  INFO phoneos_shell::bars: bars language lang=Lang { dir: Ltr, digits: Western }
+[  924.614651] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.175296Z  INFO phoneos_shell::home: home screen apps count=24
+[  924.635571] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.196107Z  INFO phoneos_shell::udev: opening a seat session
+[  924.637875] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.197304Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory
+[  924.637875] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.197561Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping
+[  924.720830] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.276848Z  INFO backend_session{type="libseat"}: libseat::log_handler: [libseat/libseat.c:73] Seat opened with backend 'logind'
+[  924.720830] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.278195Z  INFO phoneos_shell::udev: seat session opened seat=seat0 active=true
+[  924.775966] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.335914Z  INFO phoneos_shell::udev: using graphics card path="/dev/dri/card0"
+[  924.831838] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.359218Z  WARN smithay::backend::drm::device::fd: Unable to become drm master, assuming unprivileged mode
+[  924.831838] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.359571Z  INFO smithay::backend::drm::device: DrmDevice initializing
+[  925.286443] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.846725Z  INFO phoneos_shell::udev: graphics card opened; starting OpenGL ES
+[  925.295714] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.855794Z  INFO smithay::backend::egl::display: Successfully selected EGL platform: PLATFORM_GBM_KHR
+[  925.338557] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.899152Z  INFO smithay::backend::egl::display: EGL Initialized
+[  925.338557] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.899461Z  INFO smithay::backend::egl::display: EGL Version: (1, 5)
+[  925.350695] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.899813Z  INFO smithay::backend::egl::display: Supported EGL display extensions: ["EGL_ANDROID_blob_cache", "EGL_ANDROID_native_fence_sync", "EGL_EXT_buffer_age", "EGL_EXT_config_select_group", "EGL_EXT_image_dma_buf_import", "EGL_EXT_image_dma_buf_import_modifiers", "EGL_EXT_surface_compression", "EGL_KHR_cl_event2", "EGL_KHR_config_attribs", "EGL_KHR_context_flush_control", "EGL_KHR_create_context", "EGL_KHR_create_context_no_error", "EGL_KHR_fence_sync", "EGL_KHR_get_all_proc_addresses", "EGL_KHR_gl_colorspace", "EGL_KHR_gl_renderbuffer_image", "EGL_KHR_gl_texture_2D_image", "EGL_KHR_gl_texture_3D_image", "EGL_KHR_gl_texture_cubemap_image", "EGL_KHR_image", "EGL_KHR_image_base", "EGL_KHR_image_pixmap", "EGL_KHR_no_config_context", "EGL_KHR_reusable_sync", "EGL_KHR_surfaceless_context", "EGL_EXT_pixel_format_float", "EGL_KHR_wait_sync", "EGL_MESA_configless_context", "EGL_MESA_gl_interop", "EGL_MESA_image_dma_buf_export", "EGL_MESA_query_driver", "EGL_MESA_x11_native_visual_id", ""]
+[  925.375225] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.935779Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}: smithay::backend::egl::context: EGL context created priority=None
+[  925.393489] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.952965Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}:renderer_gles2: smithay::backend::renderer::gles: Initializing OpenGL ES Renderer
+[  925.393489] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.953223Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}:renderer_gles2: smithay::backend::renderer::gles: GL Version: "OpenGL ES 3.2 Mesa 25.2.7"
+[  925.393489] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.953373Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}:renderer_gles2: smithay::backend::renderer::gles: GL Vendor: "Mesa"
+[  925.393489] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.953465Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}:renderer_gles2: smithay::backend::renderer::gles: GL Renderer: "virgl (LLVMPIPE (LLVM 21.1.2, 256 bits))"
+[  925.423608] phoneos phoneos-shell[3553]: 2026-12-27T17:35:53.953580Z  INFO egl{native="/dev/dri/card0" platform="PLATFORM_GBM_KHR" version=(1, 5)}:egl_context{ptr=281473317979712}:renderer_gles2: smithay::backend::renderer::gles: Supported GL Extensions: ["GL_EXT_blend_minmax", "GL_EXT_multi_draw_arrays", "GL_EXT_texture_filter_anisotropic", "GL_EXT_texture_compression_s3tc", "GL_EXT_texture_compression_dxt1", "GL_EXT_texture_compression_rgtc", "GL_EXT_texture_format_BGRA8888", "GL_OES_compressed_ETC1_RGB8_texture", "GL_OES_depth24", "GL_OES_element_index_uint", "GL_OES_fbo_render_mipmap", "GL_OES_mapbuffer", "GL_OES_rgb8_rgba8", "GL_OES_standard_derivatives", "GL_OES_stencil8", "GL_OES_texture_3D", "GL_OES_texture_float", "GL_OES_texture_float_linear", "GL_OES_texture_half_float", "GL_OES_texture_half_float_linear", "GL_OES_texture_npot", "GL_OES_vertex_half_float", "GL_EXT_draw_instanced", "GL_EXT_texture_sRGB_decode", "GL_OES_EGL_image", "GL_OES_depth_texture", "GL_OES_packed_depth_stencil", "GL_EXT_texture_type_2_10_10_10_REV", "GL_NV_conditional_render", "GL_OES_get_program_binary", "GL_APPLE_texture_max_level", "GL_EXT_discard_framebuffer", "GL_EXT_read_format_bgra", "GL_EXT_texture_storage", "GL_NV_pack_subimage", "GL_NV_texture_barrier", "GL_EXT_frag_depth", "GL_NV_fbo_color_attachments", "GL_OES_EGL_image_external", "GL_OES_EGL_sync", "GL_OES_vertex_array_object", "GL_OES_viewport_array", "GL_ANGLE_pack_reverse_row_order", "GL_ANGLE_texture_compression_dxt3", "GL_ANGLE_texture_compression_dxt5", "GL_EXT_occlusion_query_boolean", "GL_EXT_robustness", "GL_EXT_texture_rg", "GL_EXT_unpack_subimage", "GL_NV_draw_buffers", "GL_NV_read_buffer", "GL_NV_read_depth", "GL_NV_read_depth_stencil", "GL_NV_read_stencil", "GL_APPLE_sync", "GL_EXT_draw_buffers", "GL_EXT_instanced_arrays", "GL_EXT_map_buffer_range", "GL_EXT_shadow_samplers", "GL_KHR_debug", "GL_KHR_robustness", "GL_KHR_texture_compression_astc_ldr", "GL_NV_generate_mipmap_sRGB", "GL_NV_pixel_buffer_object", "GL_OES_depth_texture_cube_map", "GL_OES_required_internalformat", "GL_OES_surfaceless_context", "GL_EXT_color_buffer_float", "GL_EXT_debug_label", "GL_EXT_sRGB_write_control", "GL_EXT_separate_shader_objects", "GL_EXT_shader_group_vote", "GL_EXT_shader_implicit_conversions", "GL_EXT_shader_integer_mix", "GL_EXT_tessellation_point_size", "GL_EXT_tessellation_shader", "GL_ANDROID_extension_pack_es31a", "GL_EXT_base_instance", "GL_EXT_compressed_ETC1_RGB8_sub_texture", "GL_EXT_copy_image", "GL_EXT_draw_buffers_indexed", "GL_EXT_draw_elements_base_vertex", "GL_EXT_gpu_shader5", "GL_EXT_multi_draw_indirect", "GL_EXT_polygon_offset_clamp", "GL_EXT_primitive_bounding_box", "GL_EXT_render_snorm", "GL_EXT_shader_io_blocks", "GL_EXT_texture_border_clamp", "GL_EXT_texture_buffer", "GL_EXT_texture_cube_map_array", "GL_EXT_texture_norm16", "GL_EXT_texture_view", "GL_KHR_blend_equation_advanced", "GL_KHR_context_flush_control", "GL_KHR_robust_buffer_access_behavior", "GL_NV_image_formats", "GL_NV_shader_noperspective_interpolation", "GL_OES_copy_image", "GL_OES_draw_buffers_indexed", "GL_OES_draw_elements_base_vertex", "GL_OES_gpu_shader5", "GL_OES_primitive_bounding_box", "GL_OES_sample_shading", "GL_OES_sample_variables", "GL_OES_shader_io_blocks", "GL_OES_shader_multisample_interpolation", "GL_OES_tessellation_point_size", "GL_OES_tessellation_shader", "GL_OES_texture_border_clamp", "GL_OES_texture_buffer", "GL_OES_texture_cube_map_array", "GL_OES_texture_stencil8", "GL_OES_texture_storage_multisample_2d_array", "GL_OES_texture_view", "GL_EXT_blend_func_extended", "GL_EXT_float_blend", "GL_EXT_geometry_point_size", "GL_EXT_geometry_shader", "GL_EXT_texture_sRGB_R8", "GL_EXT_texture_sRGB_RG8", "GL_KHR_no_error", "GL_KHR_texture_compression_astc_sliced_3d", "GL_OES_EGL_image_external_essl3", "GL_OES_geometry_point_size", "GL_OES_geometry_shader", "GL_OES_shader_image_atomic", "GL_EXT_clear_texture", "GL_EXT_clip_cull_distance", "GL_EXT_conservative_depth", "GL_EXT_disjoint_timer_query", "GL_EXT_texture_compression_s3tc_srgb", "GL_MESA_shader_integer_functions", "GL_EXT_clip_control", "GL_EXT_color_buffer_half_float", "GL_EXT_texture_compression_bptc", "GL_EXT_texture_mirror_clamp_to_edge", "GL_KHR_parallel_shader_compile", "GL_EXT_EGL_image_storage", "GL_EXT_texture_shadow_lod", "GL_MESA_framebuffer_flip_y", "GL_EXT_depth_clamp", "GL_EXT_texture_query_lod", "GL_MESA_sampler_objects", "GL_EXT_EGL_image_storage_compression", "GL_EXT_texture_storage_compression", "GL_MESA_bgra", "GL_EXT_shader_clock", ""]
+[  926.040922] phoneos sshd-session.pam[3568]: Received disconnect from 10.0.2.2 port 44586:11: disconnected by user
+[  926.060728] phoneos sshd-session.pam[3568]: Disconnected from user user 10.0.2.2 port 44586
+[  926.127858] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.686287Z  INFO new{name="Virtual-1" physical=PhysicalProperties { size: Size<smithay::utils::geometry::Raw> { w: 320, h: 200 }, subpixel: Unknown, make: "phone-os", model: "screen" }}: smithay::output: Creating new Output name="Virtual-1"
+[  926.127858] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.686530Z  INFO smithay::wayland::output: Creating new wl_output output="Virtual-1"
+[  926.127858] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.686990Z  INFO phoneos_shell::udev: not offering GPU buffers to apps on this graphics card driver=virtio_gpu
+[  926.127858] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.688162Z  INFO drm_atomic:create_surface{crtc=crtc::Handle(37) mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } connectors=[connector::Handle(38)]}:drm_atomic{crtc=crtc::Handle(37)}: smithay::backend::drm::surface::atomic: Initializing drm surface (crtc::Handle(37):plane::Handle(33)) with mode Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) } and connectors [connector::Handle(38)]
+[  926.145845] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.689599Z  WARN new: smithay::backend::drm::compositor: Preferred format AB24 not available: NoSupportedPlaneFormat
+[  926.180007] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.740533Z  INFO smithay::backend::drm::surface::atomic: Adding connector: Virtual
+[  926.180007] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.740878Z  INFO smithay::backend::drm::surface::atomic: Setting new mode: "1280x800"
+[  926.208311] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.741728Z  WARN smithay::backend::drm::surface::atomic: Failed to destroy old mode property blob: No such file or directory (os error 2)
+[  926.222368] phoneos phoneos-shell[3553]: 2026-12-27T17:35:54.769746Z  INFO phoneos_shell::udev: screen set up mode=Mode { name: "1280x800", clock: 107300, size: (1280, 800), hsync: (1600, 1638, 1728), vsync: (804, 808, 828), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+[  926.445519] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.005290Z  INFO smithay::backend::libinput: Initializing a libinput backend
+[  926.470842] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.031508Z  INFO phoneos_shell::udev: shared WAYLAND_DISPLAY with D-Bus and systemd
+[  926.906524] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.466824Z  WARN resvg::image: Images decoding was disabled by a build feature.
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.756705Z  INFO phoneos_shell::home: home screen drawn apps=24 icons=24
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.756911Z  INFO phoneos_shell::home: home app program="org.gnome.Decibels" x=160 y=74
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.756974Z  INFO phoneos_shell::home: home app program="gnome-calculator" x=480 y=74
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757009Z  INFO phoneos_shell::home: home app program="gnome-calendar" x=800 y=74
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757042Z  INFO phoneos_shell::home: home app program="gnome-calls" x=1120 y=74
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757075Z  INFO phoneos_shell::home: home app program="snapshot" x=160 y=184
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757128Z  INFO phoneos_shell::home: home app program="chatty" x=480 y=184
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757418Z  INFO phoneos_shell::home: home app program="gnome-clocks" x=800 y=184
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757454Z  INFO phoneos_shell::home: home app program="kgx" x=1120 y=184
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757486Z  INFO phoneos_shell::home: home app program="gnome-contacts" x=160 y=294
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757517Z  INFO phoneos_shell::home: home app program="papers" x=480 y=294
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757550Z  INFO phoneos_shell::home: home app program="nautilus" x=800 y=294
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757582Z  INFO phoneos_shell::home: home app program="/usr/lib/firefox-esr/firefox-esr" x=1120 y=294
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757616Z  INFO phoneos_shell::home: home app program="foot" x=160 y=404
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757646Z  INFO phoneos_shell::home: home app program="footclient" x=480 y=404
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757683Z  INFO phoneos_shell::home: home app program="foot" x=800 y=404
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757716Z  INFO phoneos_shell::home: home app program="g4music" x=1120 y=404
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757765Z  INFO phoneos_shell::home: home app program="ibus-setup" x=160 y=514
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757799Z  INFO phoneos_shell::home: home app program="loupe" x=480 y=514
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757830Z  INFO phoneos_shell::home: home app program="gapplication" x=800 y=514
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757860Z  INFO phoneos_shell::home: home app program="gnome-control-center" x=1120 y=514
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757894Z  INFO phoneos_shell::home: home app program="gnome-text-editor" x=160 y=624
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757926Z  INFO phoneos_shell::home: home app program="postmarketos-upgrade" x=480 y=624
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.757959Z  INFO phoneos_shell::home: home app program="showtime" x=800 y=624
+[  927.197539] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.758026Z  INFO phoneos_shell::home: home app program="gapplication" x=1120 y=624
+[  927.301361] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.857086Z  INFO phoneos_shell: shell started socket="wayland-1" window=false
+[  927.308987] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.869742Z  INFO phoneos_shell::lock: lock screen component component=org.swaywm.swaylock
+[  927.313461] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.874015Z  INFO phoneos_shell::lock: lock screen started pid=3575 command="/usr/bin/swaylock"
+[  927.322679] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.883278Z  INFO phoneos_shell::panel: notifications component component=org.phoneos.notifications
+[  927.328824] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.888685Z  INFO phoneos_shell::panel: notifications panel started pid=3576 program="/usr/bin/phoneos-notification-panel"
+[  927.339336] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.899765Z  INFO phoneos_shell::kbd: keyboard component component=org.phoneos.keyboard
+[  927.345659] phoneos phoneos-shell[3553]: 2026-12-27T17:35:55.905909Z  INFO phoneos_shell::kbd: keyboard started pid=3577 program="/usr/bin/phoneos-keyboard-screen"
+[  927.745050] phoneos phoneos-shell[3553]: 2026-12-27T17:35:56.301705Z  INFO phoneos_shell::handlers::session_lock: lock screen locked the session (ext-session-lock)
+[  928.445531] phoneos phoneos-shell[3579]: warn: wayland.c:1777: compositor does not implement the primary selection interface
+[  928.445531] phoneos phoneos-shell[3579]: warn: wayland.c:1780: compositor does not implement XDG activation, bell.urgent will fall back to coloring the window margins red
+[  928.445531] phoneos phoneos-shell[3579]: warn: wayland.c:1786: compositor does not implement fractional scaling
+[  928.445531] phoneos phoneos-shell[3579]: warn: wayland.c:1789: compositor does not implement server-side cursors, falling back to client-side cursors
+[  928.445531] phoneos phoneos-shell[3579]: warn: wayland.c:1794: compositor does not implement the XDG toplevel icon protocol
+[  928.497568] phoneos phoneos-shell[3579]: warn: wayland.c:2061: no decoration manager available - using CSDs unconditionally
+[  928.559847] phoneos phoneos-shell[3576]: 2026-12-27T17:35:57.120495Z  INFO phoneos_notifications::server: notifications service ready on org.freedesktop.Notifications
+[  928.711237] phoneos phoneos-shell[3553]: 2026-12-27T17:35:57.270087Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  929.456417] phoneos phoneos-shell[3576]: libEGL warning: failed to get driver name for fd -1
+[  929.476908] phoneos phoneos-shell[3576]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  929.476908] phoneos phoneos-shell[3576]: libEGL warning: failed to get driver name for fd -1
+[  929.580559] phoneos phoneos-shell[3576]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  929.580559] phoneos phoneos-shell[3576]: libEGL warning: egl: failed to create dri2 screen
+[  929.752305] phoneos phoneos-shell[3577]: libEGL warning: failed to get driver name for fd -1
+[  929.787533] phoneos phoneos-shell[3577]: libEGL warning: MESA-LOADER: failed to retrieve device information
+[  929.787533] phoneos phoneos-shell[3577]: libEGL warning: failed to get driver name for fd -1
+[  929.961427] phoneos phoneos-shell[3577]: MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)
+[  929.965849] phoneos phoneos-shell[3577]: libEGL warning: egl: failed to create dri2 screen
+[  930.238596] phoneos phoneos-shell[3553]: 2026-12-27T17:35:58.794861Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  930.238596] phoneos phoneos-shell[3553]: 2026-12-27T17:35:58.795220Z  INFO phoneos_shell::handlers::xdg_shell: notifications panel ready
+[  930.508724] phoneos sshd-session.pam[3610]: Received disconnect from 10.0.2.2 port 40650:11: disconnected by user
+[  930.520110] phoneos sshd-session.pam[3610]: Disconnected from user user 10.0.2.2 port 40650
+[  931.293508] phoneos phoneos-shell[3553]: 2026-12-27T17:35:59.853948Z  INFO phoneos_shell::handlers::xdg_shell: app window opened
+[  931.293508] phoneos phoneos-shell[3553]: 2026-12-27T17:35:59.854611Z  INFO phoneos_shell::handlers::xdg_shell: keyboard ready
+[  947.107400] phoneos phoneos-shell[3553]: 2026-12-27T17:36:15.666609Z  INFO smithay::backend::libinput: New device "event0"
+[  947.107400] phoneos phoneos-shell[3553]: 2026-12-27T17:36:15.668270Z  INFO smithay::backend::libinput: New device "event1"
+[  947.107400] phoneos phoneos-shell[3553]: 2026-12-27T17:36:15.668377Z  INFO smithay::backend::libinput: New device "event2"
+[  947.207361] phoneos phoneos-shell[3553]: 2026-12-27T17:36:15.767982Z  INFO smithay::backend::libinput: New device "event3"
+[  950.089905] phoneos unix_chkpwd[3665]: password check failed for user (user)
+[  950.093243] phoneos [3580]: pam_unix(swaylock:auth): authentication failure; logname=user uid=10000 euid=10000 tty= ruser= rhost=  user=user
+[  950.157546] phoneos [3580]: gkr-pam: unlocked login keyring
+[  950.202477] phoneos gnome-keyring-daemon[1789]: couldn't initialize slot with master password: The password or PIN is incorrect
+[  950.202893] phoneos gnome-keyring-daemon[1789]: couldn't initialize slot with master password: The password or PIN is incorrect
+[  950.214814] phoneos phoneos-shell[3553]: 2026-12-27T17:36:18.773608Z  INFO smithay::backend::libinput: Removed device "event3"
+[  950.215835] phoneos [3580]: gkr-pam: unlocked login keyring
+[  950.276191] phoneos sshd-session.pam[3656]: Received disconnect from 10.0.2.2 port 49396:11: disconnected by user
+[  950.284000] phoneos sshd-session.pam[3656]: Disconnected from user user 10.0.2.2 port 49396
+[  952.206325] phoneos phoneos-shell[3580]: 2026-12-27 17:36:20 - [pam.c:110] pam_authenticate failed: invalid credentials
+[  959.571657] phoneos sshd-session.pam[3687]: Received disconnect from 10.0.2.2 port 58496:11: disconnected by user
+[  959.577393] phoneos sshd-session.pam[3687]: Disconnected from user user 10.0.2.2 port 58496
+[  961.161674] phoneos phoneos-shell[3553]: 2026-12-27T17:36:29.722234Z  INFO smithay::backend::libinput: New device "event3"
+[  964.304667] phoneos phoneos-shell[3553]: 2026-12-27T17:36:32.856809Z  INFO smithay::backend::libinput: Removed device "event3"
+[  964.384852] phoneos phoneos-shell[3553]: 2026-12-27T17:36:32.922104Z  INFO phoneos_shell::lock: lock screen unlocked the session
+[  964.384852] phoneos phoneos-shell[3553]: 2026-12-27T17:36:32.928071Z  INFO phoneos_shell::state: unlocked
+[  964.307717] phoneos [3580]: gkr-pam: the password for the login keyring was invalid.
+[  964.342612] phoneos [3580]: gkr-pam: the password for the login keyring was invalid.
+[  964.365534] phoneos sshd-session.pam[3697]: Received disconnect from 10.0.2.2 port 58500:11: disconnected by user
+[  964.376850] phoneos sshd-session.pam[3697]: Disconnected from user user 10.0.2.2 port 58500
+[  964.922701] phoneos phoneos-shell[3553]: 2026-12-27T17:36:33.482070Z  INFO phoneos_shell::state: keyboard shown
+[  964.922701] phoneos phoneos-shell[3553]: 2026-12-27T17:36:33.482383Z  INFO phoneos_shell::state: keyboard shown for a text field
+[  966.629636] phoneos sshd-session.pam[3726]: Received disconnect from 10.0.2.2 port 58510:11: disconnected by user
+[  966.635503] phoneos sshd-session.pam[3726]: Disconnected from user user 10.0.2.2 port 58510
+[  967.803412] phoneos sshd-session.pam[3736]: Received disconnect from 10.0.2.2 port 44164:11: disconnected by user
+[  967.809923] phoneos sshd-session.pam[3736]: Disconnected from user user 10.0.2.2 port 44164
+[  971.604000] phoneos sshd-session.pam[3746]: Received disconnect from 10.0.2.2 port 44170:11: disconnected by user
+[  971.609820] phoneos sshd-session.pam[3746]: Disconnected from user user 10.0.2.2 port 44170
+[  972.815007] phoneos sshd-session.pam[3763]: Received disconnect from 10.0.2.2 port 44186:11: disconnected by user
+[  972.821459] phoneos sshd-session.pam[3763]: Disconnected from user user 10.0.2.2 port 44186
+[  976.646063] phoneos sshd-session.pam[3772]: Received disconnect from 10.0.2.2 port 44188:11: disconnected by user
+[  976.658955] phoneos sshd-session.pam[3772]: Disconnected from user user 10.0.2.2 port 44188
+[  977.827180] phoneos sshd-session.pam[3787]: Received disconnect from 10.0.2.2 port 48862:11: disconnected by user
+[  977.832584] phoneos sshd-session.pam[3787]: Disconnected from user user 10.0.2.2 port 48862
+[  981.246362] phoneos sshd-session.pam[3798]: Received disconnect from 10.0.2.2 port 48878:11: disconnected by user
+147147
+147147
+147147
+147147
+147147
+147147
+147147
+[  981.253376] phoneos sshd-session.pam[3798]: Disconnected from user user 10.0.2.2 port 48878
+[  982.445817] phoneos sshd-session.pam[3813]: Received disconnect from 10.0.2.2 port 48884:11: disconnected by user
+[  982.452341] phoneos sshd-session.pam[3813]: Disconnected from user user 10.0.2.2 port 48884
+[  985.792783] phoneos sshd-session.pam[3822]: Received disconnect from 10.0.2.2 port 48898:11: disconnected by user
+[  985.804418] phoneos sshd-session.pam[3822]: Disconnected from user user 10.0.2.2 port 48898
+[  986.957592] phoneos sshd-session.pam[3836]: Received disconnect from 10.0.2.2 port 48902:11: disconnected by user
+[  986.962248] phoneos sshd-session.pam[3836]: Disconnected from user user 10.0.2.2 port 48902
+[  991.207633] phoneos sshd-session.pam[3848]: Received disconnect from 10.0.2.2 port 50424:11: disconnected by user
+[  991.214679] phoneos sshd-session.pam[3848]: Disconnected from user user 10.0.2.2 port 50424
+[  992.376286] phoneos sshd-session.pam[3862]: Received disconnect from 10.0.2.2 port 50440:11: disconnected by user
+[  992.382945] phoneos sshd-session.pam[3862]: Disconnected from user user 10.0.2.2 port 50440
+[  993.531408] phoneos sshd-session.pam[3871]: Received disconnect from 10.0.2.2 port 50444:11: disconnected by user
+[  993.537465] phoneos sshd-session.pam[3871]: Disconnected from user user 10.0.2.2 port 50444
+[  997.527625] phoneos sshd-session.pam[3883]: Received disconnect from 10.0.2.2 port 50456:11: disconnected by user
+[  997.533895] phoneos sshd-session.pam[3883]: Disconnected from user user 10.0.2.2 port 50456
+[  998.683390] phoneos sshd-session.pam[3897]: Received disconnect from 10.0.2.2 port 49620:11: disconnected by user
+[  998.689015] phoneos sshd-session.pam[3897]: Disconnected from user user 10.0.2.2 port 49620
+[  999.808491] phoneos sshd-session.pam[3906]: Received disconnect from 10.0.2.2 port 49636:11: disconnected by user
+[  999.815870] phoneos sshd-session.pam[3906]: Disconnected from user user 10.0.2.2 port 49636
+[ 1003.857277] phoneos sshd-session.pam[3918]: Received disconnect from 10.0.2.2 port 49644:11: disconnected by user
+[ 1003.865506] phoneos sshd-session.pam[3918]: Disconnected from user user 10.0.2.2 port 49644
+[ 1004.989717] phoneos sshd-session.pam[3932]: Received disconnect from 10.0.2.2 port 49658:11: disconnected by user
+[ 1005.000417] phoneos sshd-session.pam[3932]: Disconnected from user user 10.0.2.2 port 49658
+[ 1008.910923] phoneos sshd-session.pam[3941]: Received disconnect from 10.0.2.2 port 49660:11: disconnected by user
+[ 1008.923382] phoneos sshd-session.pam[3941]: Disconnected from user user 10.0.2.2 port 49660
+[ 1010.081548] phoneos sshd-session.pam[3958]: Received disconnect from 10.0.2.2 port 60516:11: disconnected by user
+[ 1010.091638] phoneos sshd-session.pam[3958]: Disconnected from user user 10.0.2.2 port 60516
+[ 1011.517509] phoneos sshd-session.pam[3967]: Received disconnect from 10.0.2.2 port 60522:11: disconnected by user
+[ 1011.524265] phoneos sshd-session.pam[3967]: Disconnected from user user 10.0.2.2 port 60522
