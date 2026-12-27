@@ -25,7 +25,7 @@ pub struct State {
     /// The list.
     pub store: Shared,
     /// The D-Bus connection (none in demo mode).
-    pub conn: Option<zbus::blocking::Connection>,
+    pub conn: Option<zbus::Connection>,
     /// The system bus for quick settings (none in demo mode or without it).
     pub system: Option<quick::System>,
 }
