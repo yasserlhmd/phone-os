@@ -2,7 +2,8 @@
 //! drawn with QML, with the notifications service running inside it.
 //!
 //! It owns `org.freedesktop.Notifications` on the session bus, keeps the
-//! list, and shows it with a Do Not Disturb switch and "Clear all". The
+//! list, and shows it under the quick settings (Wi-Fi, mobile data,
+//! airplane mode, Do Not Disturb, brightness) with "Clear all". The
 //! shell decides when the panel is on screen (a swipe down from the top).
 //!
 //! Test switches: PHONEOS_NOTIFICATIONS_DEMO=1 adds sample notifications and
@@ -10,6 +11,7 @@
 //! QT_QPA_PLATFORM=offscreen) saves a picture and quits.
 
 mod panel;
+mod quick;
 mod words;
 
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QUrl};
@@ -24,6 +26,8 @@ pub struct State {
     pub store: Shared,
     /// The D-Bus connection (none in demo mode).
     pub conn: Option<zbus::blocking::Connection>,
+    /// The system bus for quick settings (none in demo mode or without it).
+    pub system: Option<quick::System>,
 }
 
 /// Set once at start.
@@ -64,7 +68,18 @@ fn main() {
             }
         });
     }
-    let _ = STATE.set(State { store, conn });
+    let system = if demo {
+        None
+    } else {
+        quick::System::connect()
+            .map_err(|e| tracing::warn!("no system bus, quick settings hidden: {e}"))
+            .ok()
+    };
+    let _ = STATE.set(State {
+        store,
+        conn,
+        system,
+    });
 
     let mut app = QGuiApplication::new();
     let mut engine = QQmlApplicationEngine::new();

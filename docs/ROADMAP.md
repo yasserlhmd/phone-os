@@ -139,6 +139,10 @@ broken update rolls back by itself.
   only the lock screen the shell started may use it.
 - Our shell is the phone's session: it starts at boot for the phone's user
   and Phosh is no longer installed. The image keeps the everyday apps.
+- Quick settings at the top of the notifications panel: Wi-Fi, mobile data,
+  airplane mode and Do Not Disturb tiles and a brightness slider. Switches
+  go to NetworkManager, brightness to logind; a tile is hidden when the
+  phone has nothing behind it. The boot test switches Wi-Fi off and on.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
