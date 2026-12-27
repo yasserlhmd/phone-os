@@ -6,7 +6,7 @@
 # no longer installed.
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=11
+pkgrel=12
 pkgdesc="phone-os: private by default, Arabic built in"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -14,6 +14,10 @@ license="MIT OR Apache-2.0"
 depends="
 	postmarketos-base-ui
 	foot
+	networkmanager
+	networkmanager-wifi
+	networkmanager-wwan
+	dnsmasq
 	phoneos-services
 	phoneos-shell
 	phoneos-lockscreen
