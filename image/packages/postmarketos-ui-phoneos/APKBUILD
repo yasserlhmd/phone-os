@@ -25,7 +25,8 @@ depends="
 	"
 # Apps put on the phone by default (pmbootstrap installs these; people can
 # remove them). The same everyday apps the Phosh image had, without Phosh's
-# own settings tools.
+# own settings tools. GNOME Settings stays for Wi-Fi and the like until our
+# quick settings and settings app exist.
 _pmb_recommends="
 	calls
 	chatty
@@ -38,6 +39,7 @@ _pmb_recommends="
 	g4music
 	gnome-calculator
 	gnome-calendar
+	gnome-control-center
 	gnome-clocks
 	gnome-console
 	gnome-contacts
