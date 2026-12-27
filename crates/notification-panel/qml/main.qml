@@ -19,6 +19,20 @@ Window {
     }
 
     property var items: JSON.parse(panel.items)
+
+    // Say where each quick-settings tile is when the panel comes on screen,
+    // so tests (and later, accessibility tools) can find them.
+    function reportTiles() {
+        var tiles = [wifiTile, dataTile, airplaneTile, dndTile];
+        for (var i = 0; i < tiles.length; i++) {
+            var t = tiles[i];
+            if (!t.visible)
+                continue;
+            var c = t.mapToItem(root.contentItem, t.width / 2, t.height / 2);
+            panel.report_tile(t.objectName, Math.round(c.x), Math.round(c.y));
+        }
+    }
+    onActiveChanged: if (active) reportTiles()
     readonly property real unit: Math.max(8, Math.min(width, height) / 40)
 
     Rectangle {
@@ -131,25 +145,90 @@ Window {
         anchors.margins: root.unit * 2
         spacing: root.unit * 1.5
 
-        // Quick settings: one tile for now (Do Not Disturb).
-        Row {
+        // Quick settings: a tile per switch, then the brightness slider.
+        // A tile is hidden when the phone has nothing behind it (no Wi-Fi,
+        // no modem, no backlight on the virtual phone).
+        Flow {
+            width: parent.width
             spacing: root.unit
-            Rectangle {
+
+            QuickTile {
+                id: wifiTile
+                objectName: "wifiTile"
+                visible: panel.has_wifi
+                label: panel.wifi_label
+                on: panel.wifi_on
+                onToggled: panel.set_wifi(!panel.wifi_on)
+            }
+            QuickTile {
+                id: dataTile
+                objectName: "dataTile"
+                visible: panel.has_data
+                label: panel.data_label
+                on: panel.data_on
+                onToggled: panel.set_mobile_data(!panel.data_on)
+            }
+            QuickTile {
+                id: airplaneTile
+                objectName: "airplaneTile"
+                visible: panel.has_wifi || panel.has_data
+                label: panel.airplane_label
+                on: panel.airplane_on
+                onToggled: panel.set_airplane(!panel.airplane_on)
+            }
+            QuickTile {
                 id: dndTile
-                width: root.unit * 14
-                height: root.unit * 5
+                objectName: "dndTile"
+                label: panel.dnd_label
+                on: panel.dnd
+                onToggled: panel.set_do_not_disturb(!panel.dnd)
+            }
+        }
+
+        // Brightness: drag or tap along the bar. Fills from the start side
+        // (the right in Arabic).
+        Item {
+            id: brightnessRow
+            visible: panel.brightness >= 0
+            width: parent.width
+            height: root.unit * 5
+            Text {
+                id: brightnessName
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                text: panel.brightness_label
+                textFormat: Text.PlainText
+                color: "#c9d1d9"
+                font.pixelSize: root.unit * 1.6
+            }
+            Rectangle {
+                id: track
+                anchors.left: brightnessName.right
+                anchors.leftMargin: root.unit * 1.5
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                height: root.unit * 1.2
                 radius: height / 2
-                color: panel.dnd ? "#4f8cff" : "#21262d"
-                Text {
-                    anchors.centerIn: parent
-                    text: panel.dnd_label
-                    textFormat: Text.PlainText
-                    color: panel.dnd ? "#ffffff" : "#c9d1d9"
-                    font.pixelSize: root.unit * 1.6
+                color: "#21262d"
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: parent.width * Math.max(0, panel.brightness) / 100
+                    radius: parent.radius
+                    color: "#4f8cff"
                 }
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: panel.set_do_not_disturb(!panel.dnd)
+                    anchors.margins: -root.unit * 1.5
+                    function pick(mx) {
+                        var f = Math.min(1, Math.max(0, (mx - root.unit * 1.5) / track.width));
+                        if (panel.rtl)
+                            f = 1 - f;
+                        panel.change_brightness(Math.round(f * 100));
+                    }
+                    onPressed: mouse => pick(mouse.x)
+                    onPositionChanged: mouse => pick(mouse.x)
                 }
             }
         }

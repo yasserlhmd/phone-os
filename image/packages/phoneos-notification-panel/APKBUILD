@@ -6,7 +6,7 @@
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-notification-panel
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="phone-os notifications panel (QML)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"

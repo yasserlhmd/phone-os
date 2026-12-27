@@ -372,6 +372,35 @@ if command -v expect >/dev/null; then
 		shell_log | grep -iE "notification|gesture" | tail -n 8 | sed 's/^/      /'
 		fail=1
 	fi
+	# Quick settings at the top of the panel: tap the Wi-Fi tile and
+	# NetworkManager's Wi-Fi switch follows; tap again to switch it back.
+	# The panel logs where each tile is when it comes on screen; the panel
+	# window starts under the status bar (32 px).
+	radio() { phone "nmcli radio wifi" | tr -d '\r'; }
+	tile=$(shell_log | grep "quick tile" | grep "tile=wifiTile" | tail -n 1)
+	tx=$(printf '%s' "$tile" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+	ty=$(printf '%s' "$tile" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+	wifi_before=$(radio)
+	if [ -n "$tx" ] && [ -n "$ty" ]; then
+		as_root "python3 /tmp/fake-touch.py $w $h tap $tx $((ty + 32))" > "$OUT/touch-wifi.txt" 2>&1 || true
+		sleep 5
+		wifi_after=$(radio)
+		shot screen-quick-settings
+		as_root "python3 /tmp/fake-touch.py $w $h tap $tx $((ty + 32))" >> "$OUT/touch-wifi.txt" 2>&1 || true
+		sleep 5
+		wifi_back=$(radio)
+	else
+		wifi_after=""
+		wifi_back=""
+	fi
+	if [ "$wifi_before" = "enabled" ] && [ "$wifi_after" = "disabled" ] && [ "$wifi_back" = "enabled" ]; then
+		echo "PASS  the Wi-Fi tile in quick settings switches Wi-Fi off and on"
+	else
+		echo "FAIL  the Wi-Fi tile in quick settings switches Wi-Fi off and on (before=$wifi_before after=$wifi_after back=$wifi_back tile=$tx,$ty)"
+		sed 's/^/      /' "$OUT/touch-wifi.txt" 2>/dev/null || true
+		shell_log | grep -iE "quick tile|radio|airplane" | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
 	# The on-screen keyboard (RFC-0004). The terminal (foot) has a text field
 	# that is active whenever it has focus, so the keyboard should have come
 	# up by itself after the unlock (text-input-v3).
