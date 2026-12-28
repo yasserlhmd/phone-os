@@ -515,7 +515,7 @@ if command -v expect >/dev/null; then
 			fi
 		fi
 	fi
-	if [ "$picked" = en ] && shell_log | grep -q "language picked language=en"; then
+	if [ "$picked" = en ] && shell_log | grep -qE 'language picked language="?en'; then
 		echo "PASS  picking English in Settings saves it for the next start"
 	else
 		echo "FAIL  picking English in Settings saves it for the next start (file says \"$picked\")"
