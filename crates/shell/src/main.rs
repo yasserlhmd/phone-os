@@ -108,6 +108,8 @@ fn apply_user_language() -> Option<&'static str> {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let picked_language = apply_user_language();
+    // A phone has no window title bars: Qt apps we start draw none.
+    std::env::set_var("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1");
     // Colours only on a terminal; plain text in the journal.
     let ansi = std::io::IsTerminal::is_terminal(&std::io::stdout());
     if let Ok(env_filter) = tracing_subscriber::EnvFilter::try_from_default_env() {

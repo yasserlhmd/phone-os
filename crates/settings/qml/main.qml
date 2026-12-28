@@ -345,7 +345,8 @@ Window {
                 height: root.unit * 2
             }
             Text {
-                x: root.unit * 2
+                anchors.left: parent.left
+                anchors.leftMargin: root.unit * 2
                 width: parent.width - root.unit * 4
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignLeft
@@ -361,7 +362,9 @@ Window {
             Rectangle {
                 objectName: "restart"
                 visible: settings.restart_needed
-                x: root.unit * 2
+                // Anchors (not x) so the button moves to the right in Arabic.
+                anchors.left: parent.left
+                anchors.leftMargin: root.unit * 2
                 width: restartText.implicitWidth + root.unit * 4
                 height: root.unit * 5
                 radius: height / 2
