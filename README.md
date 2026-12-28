@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 52264904811 (branch main), 2026-12-28 11:46 UTC.
+Latest run: 52282301065 (branch claude/project-thread-pif1sk), 2026-12-28 14:16 UTC.
 
 - gestures.gif
 
@@ -79,10 +79,25 @@ Latest run: 52264904811 (branch main), 2026-12-28 11:46 UTC.
 - screen-quick-settings.png
 
   ![screen-quick-settings.png](latest/screen-quick-settings.png)
+- screen-settings-language.png
+
+  ![screen-settings-language.png](latest/screen-settings-language.png)
 - screen-swaylock.png
 
   ![screen-swaylock.png](latest/screen-swaylock.png)
 - screen.png
 
   ![screen.png](latest/screen.png)
+- settings-language-ar.png
+
+  ![settings-language-ar.png](latest/settings-language-ar.png)
+- settings-language-en.png
+
+  ![settings-language-en.png](latest/settings-language-en.png)
+- settings-wifi-ar.png
+
+  ![settings-wifi-ar.png](latest/settings-wifi-ar.png)
+- settings-wifi-en.png
+
+  ![settings-wifi-en.png](latest/settings-wifi-en.png)
 - [user-journal.txt](latest/user-journal.txt)
