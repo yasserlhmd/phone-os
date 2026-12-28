@@ -103,19 +103,27 @@ pub fn split_exec(exec: &str) -> Vec<String> {
         .collect()
 }
 
-/// All apps in a folder of `.desktop` files, sorted by name.
+/// Desktop files of phone-os's own apps start with this; they come first,
+/// so they stay on screen while the home screen has only one page.
+pub const OWN_APP_PREFIX: &str = "org.phoneos.";
+
+/// All apps in a folder of `.desktop` files: phone-os's own first, then
+/// the rest, each part sorted by name.
 pub fn load_dir(dir: &Path, lang: &str) -> Vec<AppEntry> {
-    let mut apps: Vec<AppEntry> = std::fs::read_dir(dir)
+    let mut apps: Vec<(bool, AppEntry)> = std::fs::read_dir(dir)
         .into_iter()
         .flatten()
         .flatten()
         .filter(|e| e.path().extension().is_some_and(|x| x == "desktop"))
-        .filter_map(|e| std::fs::read_to_string(e.path()).ok())
-        .filter_map(|t| parse_desktop(&t, lang))
+        .filter_map(|e| {
+            let own = e.file_name().to_string_lossy().starts_with(OWN_APP_PREFIX);
+            let text = std::fs::read_to_string(e.path()).ok()?;
+            Some((own, parse_desktop(&text, lang)?))
+        })
         .collect();
-    apps.sort_by_key(|a| a.name.to_lowercase());
-    apps.dedup_by(|a, b| a.name == b.name);
-    apps
+    apps.sort_by_key(|(own, a)| (!own, a.name.to_lowercase()));
+    apps.dedup_by(|a, b| a.1.name == b.1.name);
+    apps.into_iter().map(|(_, a)| a).collect()
 }
 
 /// Grid size settings.
@@ -239,6 +247,27 @@ mod tests {
             None,
             "status bar"
         );
+    }
+
+    #[test]
+    fn our_own_apps_come_first() {
+        let dir = tempfile::tempdir().unwrap();
+        for (file, name) in [
+            ("a.calc.desktop", "Calculator"),
+            ("org.phoneos.Settings.desktop", "Settings"),
+            ("b.maps.desktop", "Maps"),
+        ] {
+            std::fs::write(
+                dir.path().join(file),
+                format!("[Desktop Entry]\nType=Application\nName={name}\nExec=x"),
+            )
+            .unwrap();
+        }
+        let names: Vec<String> = load_dir(dir.path(), "en")
+            .into_iter()
+            .map(|a| a.name)
+            .collect();
+        assert_eq!(names, ["Settings", "Calculator", "Maps"]);
     }
 
     #[test]
