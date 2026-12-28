@@ -98,6 +98,7 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-lockscreen
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-notification-panel
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-keyboard-screen
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-settings
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
 pmb install --password "$PASSWORD"
 
