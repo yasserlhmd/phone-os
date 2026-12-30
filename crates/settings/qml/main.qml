@@ -29,6 +29,8 @@ Window {
 
     function open(p) {
         page = p;
+        if (p === "pin")
+            pinPage.reset();
         if (p === "wifi") {
             settings.scan();
             settings.refresh();
@@ -43,7 +45,7 @@ Window {
         onTriggered: {
             var items = [];
             if (root.page === "home")
-                items = [rowWifi, rowLanguage, rowAbout];
+                items = [rowWifi, rowLanguage, rowPin, rowAbout];
             else if (root.page === "language")
                 for (var i = 0; i < langList.count; i++)
                     items.push(langList.itemAtIndex(i));
@@ -110,7 +112,7 @@ Window {
             anchors.left: backButton.visible ? backButton.right : parent.left
             anchors.leftMargin: root.unit * 2
             anchors.verticalCenter: parent.verticalCenter
-            text: root.page === "wifi" ? root.w.wifi : root.page === "language" ? root.w.language : root.page === "about" ? root.w.about : root.w.title
+            text: root.page === "wifi" ? root.w.wifi : root.page === "language" ? root.w.language : root.page === "pin" ? root.w.pin : root.page === "about" ? root.w.about : root.w.title
             textFormat: Text.PlainText
             color: "#f0f6fc"
             font.pixelSize: root.unit * 2.6
@@ -198,6 +200,13 @@ Window {
                     return "";
                 }
                 onTapped: root.open("language")
+            }
+            SettingRow {
+                id: rowPin
+                objectName: "row-pin"
+                label: root.w.pin
+                detail: root.w.pin_detail
+                onTapped: root.open("pin")
             }
             SettingRow {
                 id: rowAbout
@@ -380,6 +389,157 @@ Window {
                 MouseArea {
                     anchors.fill: parent
                     onClicked: settings.restart_phone()
+                }
+            }
+        }
+
+
+        // PIN: current, new, new again, on our own number pad (never the
+        // keyboard, so the PIN does not go through the shell's typing).
+        Item {
+            id: pinPage
+            anchors.fill: parent
+            visible: root.page === "pin"
+            property int step: 0          // 0 current, 1 new, 2 again
+            property string entered: ""
+            property string current: ""
+            property string fresh: ""
+            property string note: ""
+            property bool good: false
+            readonly property var arabicDigits: ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
+            function reset() {
+                step = 0;
+                entered = current = fresh = "";
+                note = "";
+                good = false;
+            }
+            function label(d) {
+                return settings.rtl ? arabicDigits[d] : String(d);
+            }
+            function next() {
+                if (entered.length === 0)
+                    return;
+                if (step === 0) {
+                    current = entered;
+                    step = 1;
+                } else if (step === 1) {
+                    fresh = entered;
+                    step = 2;
+                } else if (entered !== fresh) {
+                    note = root.w.pin_mismatch;
+                    good = false;
+                    step = 1;
+                    fresh = "";
+                } else {
+                    settings.change_pin(current, fresh);
+                }
+                entered = "";
+                if (step !== 0 || note === "")
+                    note = step === 1 && fresh === "" && note !== "" ? note : "";
+            }
+            Connections {
+                target: settings
+                function onPin_resultChanged() {
+                    var r = settings.pin_result;
+                    if (r === "")
+                        return;
+                    pinPage.good = r === "done";
+                    if (r === "done") {
+                        pinPage.note = root.w.pin_done;
+                        pinPage.step = 0;
+                        pinPage.current = pinPage.fresh = "";
+                    } else if (r === "wrong") {
+                        pinPage.note = root.w.pin_wrong;
+                        pinPage.step = 0;
+                    } else if (r === "weak") {
+                        pinPage.note = root.w.pin_weak;
+                        pinPage.step = 1;
+                    } else if (r.indexOf("wait:") === 0) {
+                        pinPage.note = root.w.pin_wait.replace("%1", r.substring(5));
+                        pinPage.step = 0;
+                    } else {
+                        pinPage.note = root.w.pin_failed;
+                        pinPage.step = 0;
+                    }
+                    pinPage.fresh = "";
+                }
+            }
+
+            Column {
+                id: pinTop
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.margins: root.unit * 2
+                spacing: root.unit
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: pinPage.step === 0 ? root.w.pin_current : pinPage.step === 1 ? root.w.pin_new : root.w.pin_again
+                    textFormat: Text.PlainText
+                    color: "#f0f6fc"
+                    font.pixelSize: root.unit * 2
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: pinPage.entered.length === 0 ? " " : "●".repeat(pinPage.entered.length)
+                    color: "#f0f6fc"
+                    font.pixelSize: root.unit * 2.4
+                    font.letterSpacing: root.unit * 0.6
+                }
+                Text {
+                    objectName: "pin-note"
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    text: pinPage.note === "" ? " " : pinPage.note
+                    textFormat: Text.PlainText
+                    color: pinPage.good ? "#3fb950" : "#d29922"
+                    font.pixelSize: root.unit * 1.5
+                }
+            }
+
+            Grid {
+                id: pad
+                anchors.top: pinTop.bottom
+                anchors.topMargin: root.unit
+                anchors.horizontalCenter: parent.horizontalCenter
+                columns: 3
+                spacing: root.unit
+                // Number pads keep 1 2 3 left to right in Arabic too, like the
+                // lock screen's pad.
+                LayoutMirroring.enabled: false
+                LayoutMirroring.childrenInherit: true
+                readonly property real key: Math.min(root.unit * 6, (pinPage.height - pinTop.height - root.unit * 8) / 4)
+                Repeater {
+                    // 1-9, then delete, 0, next
+                    model: [1, 2, 3, 4, 5, 6, 7, 8, 9, "del", 0, "ok"]
+                    Rectangle {
+                        required property var modelData
+                        width: pad.key * 1.6
+                        height: pad.key
+                        radius: height / 2
+                        color: keyTap.pressed ? "#30363d" : (modelData === "ok" ? "#4f8cff" : "#161b22")
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData === "del" ? "⌫" : modelData === "ok" ? root.w.next : pinPage.label(modelData)
+                            color: "#f0f6fc"
+                            font.pixelSize: typeof modelData === "number" ? pad.key * 0.45 : root.unit * 1.6
+                        }
+                        MouseArea {
+                            id: keyTap
+                            anchors.fill: parent
+                            onClicked: {
+                                if (modelData === "del")
+                                    pinPage.entered = pinPage.entered.slice(0, -1);
+                                else if (modelData === "ok")
+                                    pinPage.next();
+                                else if (pinPage.entered.length < 16)
+                                    pinPage.entered += String(modelData);
+                            }
+                        }
+                    }
                 }
             }
         }

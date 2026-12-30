@@ -1,0 +1,59 @@
+# Maintainer: phone-os project <phone-os@users.noreply.github.com>
+#
+# phoneos-pin (RFC-0005): a small root service on the system bus that
+# changes the calling user's own PIN after checking the current one. D-Bus
+# starts it on the first call; it exits when idle.
+# image/build.sh builds this from the local checkout (pmbootstrap build --src).
+pkgname=phoneos-pin
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="phone-os PIN change service"
+url="https://github.com/yasserlhmd/phone-os"
+arch="aarch64 x86_64"
+license="MIT OR Apache-2.0"
+# chpasswd (shadow) saves the new PIN; linux-pam checks the current one.
+depends="dbus linux-pam shadow"
+makedepends="
+	cargo
+	cargo-auditable
+	linux-pam-dev
+	"
+source="phone-os-$pkgver.tar.gz::https://github.com/yasserlhmd/phone-os/archive/v$pkgver.tar.gz"
+builddir="$srcdir/phone-os-$pkgver"
+# net: cargo fetch needs the network. !check: the unit tests run in CI.
+options="net !check"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+_target="$srcdir/cargo-target"
+
+build() {
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		_target=/mnt/pmbootstrap/rust/phoneos-target
+	fi
+	msg "cargo target folder: $_target"
+	cargo auditable build --frozen --release --target-dir "$_target" -p phoneos-pin
+	mkdir -p "$srcdir"/bin
+	local dir
+	for dir in "$_target"/*/release "$_target"/release; do
+		if [ -f "$dir/phoneos-pin" ]; then
+			cp "$dir/phoneos-pin" "$srcdir"/bin/
+			break
+		fi
+	done
+	[ -f "$srcdir"/bin/phoneos-pin ] || die "phoneos-pin binary not found"
+}
+
+package() {
+	local here="$builddir"/image/packages/phoneos-pin
+	install -Dm755 "$srcdir"/bin/phoneos-pin -t "$pkgdir"/usr/libexec/phoneos/
+	install -Dm644 "$here"/phoneos-pin.pam "$pkgdir"/etc/pam.d/phoneos-pin
+	install -Dm644 "$here"/org.phoneos.Pin1.conf -t "$pkgdir"/usr/share/dbus-1/system.d/
+	install -Dm644 "$here"/org.phoneos.Pin1.service -t "$pkgdir"/usr/share/dbus-1/system-services/
+	install -Dm644 "$here"/phoneos-pin.service -t "$pkgdir"/usr/lib/systemd/system/
+}
+
+sha512sums="SKIP"

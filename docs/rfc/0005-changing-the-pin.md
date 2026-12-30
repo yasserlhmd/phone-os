@@ -1,6 +1,6 @@
 # RFC-0005: Changing the PIN
 
-- Status: Proposed 2026-12-30. Waiting for Yaser to pick an option before any code is written.
+- Status: Proposed 2026-12-30. Built as option A with a 4-digit minimum under Yaser's standing merge rule, because the choice can be changed later. **Yaser has not reviewed this approach yet**; the minimum length and the helper are kept easy to change if he prefers another option.
 - Author: Claude, for Yaser
 - Date: 2026-12-30
 
@@ -48,9 +48,9 @@ terminal and `passwd`. It is also the first piece of our own PIN handling
 
 ### Limits
 
-- Wrong current PIN: the same growing waits as the lock screen (1 s, then
-  doubling up to 5 minutes), counted per uid in memory, plus a fixed 1 s
-  delay on every wrong try. The service keeps running while a wait is on,
+- Wrong current PIN: the same growing waits as the lock screen (5 free
+  tries, then 30 s, doubling up to 15 minutes), counted per uid in memory,
+  plus a fixed 1 s delay on every wrong try. The service keeps running while a wait is on,
   so the count is not lost by idling out.
 - Policy file `/usr/share/dbus-1/system.d/org.phoneos.Pin1.conf`: anyone
   may call `ChangePin`; nothing else is exposed. No polkit: the current PIN

@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T00:00:00Z",
+  "updated": "2026-12-30T08:00:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
   "current_phase": 4,
-  "headline": "Phase 4: our own Settings app (Wi-Fi networks, language) is on the phone, next to quick settings in the panel. Next: PIN and lock settings in the Settings app.",
+  "headline": "Phase 4: the PIN can now be changed in our Settings app (RFC-0005), next to Wi-Fi and language. Next: pages on the home screen so every app fits.",
   "next_steps": [
-    "Settings app: change the PIN, pick swappable roles (lock screen, keyboard)",
+    "Home screen pages, so every installed app fits",
+    "Settings: pick swappable roles (lock screen, keyboard)",
     "Order the phone for phase 1"
   ],
   "phases": [
@@ -198,7 +199,7 @@
         {
           "text": "QML screens: home, launcher, lock screen, notifications, keyboard",
           "status": "active",
-          "note": "First QML screen: lock screen with PIN pad (Arabic and English), Rust logic via CXX-Qt, PIN checked by PAM with growing waits after wrong tries; the shell unlocks only on a right PIN and stays locked if the lock screen crashes; notifications panel with the standard notifications service inside, swipe to dismiss, quick settings (Wi-Fi, mobile data, airplane mode, Do Not Disturb, brightness), opened by a swipe down from the top; new notifications pop up over apps and a tap opens the panel; Arabic-English on-screen keyboard (keyboard role) types into apps and opens by itself in text fields; Settings app with Wi-Fi networks and language"
+          "note": "First QML screen: lock screen with PIN pad (Arabic and English), Rust logic via CXX-Qt, PIN checked by PAM with growing waits after wrong tries; the shell unlocks only on a right PIN and stays locked if the lock screen crashes; notifications panel with the standard notifications service inside, swipe to dismiss, quick settings (Wi-Fi, mobile data, airplane mode, Do Not Disturb, brightness), opened by a swipe down from the top; new notifications pop up over apps and a tap opens the panel; Arabic-English on-screen keyboard (keyboard role) types into apps and opens by itself in text fields; Settings app with Wi-Fi networks, language and PIN change"
         },
         {
           "text": "Roles run as swappable components with crash fallback",

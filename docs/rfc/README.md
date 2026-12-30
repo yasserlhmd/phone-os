@@ -10,4 +10,4 @@ next number, and open a pull request. When it is merged, it is accepted.
 | 0002 | [Running role components](0002-running-role-components.md) | Accepted |
 | 0003 | [The notifications role, interface 1](0003-notifications-role.md) | Proposed (waiting for Yaser) |
 | 0004 | [The keyboard role, interface 1](0004-keyboard-role.md) | Proposed (waiting for Yaser) |
-| 0005 | [Changing the PIN](0005-changing-the-pin.md) | Proposed (waiting for Yaser) |
+| 0005 | [Changing the PIN](0005-changing-the-pin.md) | Proposed (built as option A; not yet reviewed by Yaser) |

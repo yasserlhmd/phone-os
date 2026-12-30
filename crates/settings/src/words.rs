@@ -70,6 +70,43 @@ pub fn words_json(arabic: bool) -> String {
         ),
         ("restart", "إعادة التشغيل الآن", "Restart now"),
         ("version", "الإصدار", "Version"),
+        ("pin", "رمز القفل", "PIN"),
+        (
+            "pin_detail",
+            "تغيير الرمز الذي يفتح الهاتف",
+            "Change the code that unlocks the phone",
+        ),
+        ("pin_current", "أدخل الرمز الحالي", "Enter your current PIN"),
+        ("pin_new", "أدخل رمزًا جديدًا", "Enter a new PIN"),
+        (
+            "pin_again",
+            "أدخل الرمز الجديد مرة أخرى",
+            "Enter the new PIN again",
+        ),
+        (
+            "pin_mismatch",
+            "الرمزان غير متطابقين، حاول من جديد",
+            "The PINs don't match. Try again",
+        ),
+        (
+            "pin_wrong",
+            "الرمز الحالي غير صحيح",
+            "The current PIN is wrong",
+        ),
+        (
+            "pin_weak",
+            "اختر رمزًا أصعب: ٤ أرقام على الأقل، وليس ١١١١ أو ١٢٣٤",
+            "Choose a harder PIN: at least 4 digits, not 1111 or 1234",
+        ),
+        (
+            "pin_wait",
+            "محاولات كثيرة. حاول بعد %1 ثانية",
+            "Too many tries. Try again in %1 seconds",
+        ),
+        ("pin_done", "تم تغيير الرمز", "PIN changed"),
+        ("pin_failed", "تعذّر تغيير الرمز", "Could not change the PIN"),
+        ("next", "التالي", "Next"),
+        ("delete", "حذف", "Delete"),
     ];
     let map: serde_json::Map<String, serde_json::Value> = pairs
         .iter()

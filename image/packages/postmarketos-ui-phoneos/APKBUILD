@@ -6,7 +6,7 @@
 # no longer installed.
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=14
+pkgrel=15
 pkgdesc="phone-os: private by default, Arabic built in"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -26,6 +26,7 @@ depends="
 	phoneos-notification-panel
 	phoneos-keyboard-screen
 	phoneos-settings
+	phoneos-pin
 	swaylock
 	font-noto-arabic
 	font-noto
