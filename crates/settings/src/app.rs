@@ -25,6 +25,7 @@ pub mod qobject {
         #[qproperty(QString, version)]
         #[qproperty(QString, snapshot)]
         #[qproperty(QString, start_page)]
+        #[qproperty(QString, pin_result)]
         type Settings = super::SettingsRust;
 
         // Read Wi-Fi again (QML calls this every few seconds on that page).
@@ -55,6 +56,11 @@ pub mod qobject {
         #[qinvokable]
         fn restart_phone(self: Pin<&mut Settings>);
 
+        // Change the PIN; the answer lands in pin_result ("done", "wrong",
+        // "weak", "wait:<seconds>" or "failed").
+        #[qinvokable]
+        fn change_pin(self: Pin<&mut Settings>, current: &QString, fresh: &QString);
+
         // Log where a control is (window coordinates), for tests.
         #[qinvokable]
         fn report(self: &Settings, name: &QString, x: i32, y: i32);
@@ -65,6 +71,7 @@ use core::pin::Pin;
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::QString;
 
+use crate::pin;
 use crate::wifi::{self, Network, State};
 use crate::words;
 
@@ -80,6 +87,7 @@ pub struct SettingsRust {
     version: QString,
     snapshot: QString,
     start_page: QString,
+    pin_result: QString,
     /// The language the session runs in now.
     running: String,
     /// The language picked (saved) now.
@@ -111,6 +119,7 @@ impl Default for SettingsRust {
             version: QString::from(env!("CARGO_PKG_VERSION")),
             snapshot: QString::from(env("PHONEOS_SETTINGS_SNAPSHOT").as_str()),
             start_page: QString::from(env("PHONEOS_SETTINGS_PAGE").as_str()),
+            pin_result: QString::default(),
             running,
             picked,
             demo,
@@ -251,6 +260,26 @@ impl qobject::Settings {
         if let Err(e) = wifi::restart_phone() {
             tracing::warn!("could not restart: {e}");
         }
+    }
+
+    fn change_pin(mut self: Pin<&mut Self>, current: &QString, fresh: &QString) {
+        let (current, new) = (current.to_string(), fresh.to_string());
+        let outcome = if self.rust().demo {
+            pin::change_demo(&current, &new)
+        } else {
+            pin::change(&current, &new)
+        };
+        let result = match outcome {
+            pin::Outcome::Done => "done".to_string(),
+            pin::Outcome::Wrong => "wrong".to_string(),
+            pin::Outcome::Weak => "weak".to_string(),
+            pin::Outcome::Wait(s) => format!("wait:{s}"),
+            pin::Outcome::Failed => "failed".to_string(),
+        };
+        tracing::info!(result = %result, "PIN change");
+        // Set twice so QML hears the same answer again.
+        self.as_mut().set_pin_result(QString::default());
+        self.as_mut().set_pin_result(QString::from(result.as_str()));
     }
 
     fn report(&self, name: &QString, x: i32, y: i32) {

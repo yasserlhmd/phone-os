@@ -146,6 +146,9 @@ broken update rolls back by itself.
 - Our Settings app (QML): Wi-Fi networks (join with a password, forget,
   switch off) through NetworkManager, and the language (Arabic or English),
   which the shell applies to itself and every app at the next start.
+- Change the PIN in Settings (RFC-0005): a small root service on the
+  system bus changes only the caller's own PIN, after checking the current
+  one, with digit rules and growing waits after wrong tries.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

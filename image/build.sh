@@ -93,6 +93,7 @@ echo "service manager setting: $(pmb config service_manager)"
 
 echo ">> 5. building our services and screen manager from this checkout and installing"
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
+pmb build --arch "$ARCH" --force --src "$REPO" phoneos-pin
 # The lock screen first: the shell package depends on it, and a --src
 # build refuses to start while a dependency still needs building.
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-lockscreen

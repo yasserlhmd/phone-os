@@ -1,0 +1,26 @@
+[package]
+name = "phoneos-pin"
+description = "Changes the calling user's own PIN after checking the current one (root service on the system bus, RFC-0005)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# zbus 6 needs Rust 1.89.
+rust-version = "1.89"
+publish.workspace = true
+
+[dependencies]
+libc = "0.2"
+pam-sys = "0.5"
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+zbus = "6.10"
+
+# PAM's C interface needs unsafe, kept to pam.rs.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

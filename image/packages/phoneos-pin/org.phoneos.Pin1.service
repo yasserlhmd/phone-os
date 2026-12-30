@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.phoneos.Pin1
+Exec=/usr/libexec/phoneos/phoneos-pin
+User=root
+SystemdService=phoneos-pin.service

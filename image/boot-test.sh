@@ -525,6 +525,29 @@ if command -v expect >/dev/null; then
 	phone "rm -f ~/.config/phoneos/language" >/dev/null 2>&1 || true
 	as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
 	sleep 3
+	# Changing the PIN (RFC-0005): the phoneos-pin service on the system bus
+	# refuses a wrong current PIN and a weak new one, takes a good one, and
+	# the new PIN then works (it is used to change it back). The PIN is the
+	# login password, so it must end as it started.
+	pin_call() { # current new -> the service's answer
+		phone "gdbus call --system --dest org.phoneos.Pin1 --object-path /org/phoneos/Pin1 --method org.phoneos.Pin1.ChangePin '$1' '$2' 2>&1" | tr -d '\r'
+	}
+	pin_wrong=$(pin_call 999999 135792)
+	pin_weak=$(pin_call "$PASSWORD" 1234)
+	# The good change and the change back run in one login: SSH logs in
+	# with the PIN, so a new login between them would use the old one.
+	pin_pair=$(phone "for p in '$PASSWORD 135792' '135792 $PASSWORD'; do set -- \$p; gdbus call --system --dest org.phoneos.Pin1 --object-path /org/phoneos/Pin1 --method org.phoneos.Pin1.ChangePin \"\$1\" \"\$2\" 2>&1; done" | tr -d '\r')
+	pin_good=$(printf '%s\n' "$pin_pair" | sed -n 1p)
+	pin_back=$(printf '%s\n' "$pin_pair" | sed -n 2p)
+	if printf '%s' "$pin_wrong" | grep -q "Error.WrongPin" \
+		&& printf '%s' "$pin_weak" | grep -q "Error.TooWeak" \
+		&& [ "$pin_good" = "()" ] && [ "$pin_back" = "()" ]; then
+		echo "PASS  the PIN can be changed (wrong and weak PINs refused, the new one works)"
+	else
+		echo "FAIL  the PIN can be changed (wrong: $pin_wrong; weak: $pin_weak; good: $pin_good; back: $pin_back)"
+		as_root "journalctl -b --no-pager -o cat -u phoneos-pin.service" 2>/dev/null | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
 	# The same home screen in English, for comparison.
 	shown=$(shell_log | grep -c "lock screen showing" || true)
 	as_root "systemctl set-environment PHONEOS_LANG=en; systemctl restart phoneos-shell@user.service" >/dev/null 2>&1 || true
@@ -609,7 +632,7 @@ if command -v expect >/dev/null; then
 	done
 	# The Settings app: pictures straight from Qt with sample networks.
 	for lang in ar en; do
-		for page in wifi language; do
+		for page in wifi language pin; do
 			name=settings-$page-$lang
 			if phone "PHONEOS_LANG=$lang PHONEOS_SETTINGS_DEMO=1 PHONEOS_SETTINGS_PAGE=$page QT_QPA_PLATFORM=offscreen PHONEOS_SETTINGS_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-settings" \
 				> "$OUT/$name.txt" 2>&1 \
