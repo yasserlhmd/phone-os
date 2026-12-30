@@ -534,8 +534,11 @@ if command -v expect >/dev/null; then
 	}
 	pin_wrong=$(pin_call 999999 135792)
 	pin_weak=$(pin_call "$PASSWORD" 1234)
-	pin_good=$(pin_call "$PASSWORD" 135792)
-	pin_back=$(pin_call 135792 "$PASSWORD")
+	# The good change and the change back run in one login: SSH logs in
+	# with the PIN, so a new login between them would use the old one.
+	pin_pair=$(phone "for p in '$PASSWORD 135792' '135792 $PASSWORD'; do set -- \$p; gdbus call --system --dest org.phoneos.Pin1 --object-path /org/phoneos/Pin1 --method org.phoneos.Pin1.ChangePin \"\$1\" \"\$2\" 2>&1; done" | tr -d '\r')
+	pin_good=$(printf '%s\n' "$pin_pair" | sed -n 1p)
+	pin_back=$(printf '%s\n' "$pin_pair" | sed -n 2p)
 	if printf '%s' "$pin_wrong" | grep -q "Error.WrongPin" \
 		&& printf '%s' "$pin_weak" | grep -q "Error.TooWeak" \
 		&& [ "$pin_good" = "()" ] && [ "$pin_back" = "()" ]; then
