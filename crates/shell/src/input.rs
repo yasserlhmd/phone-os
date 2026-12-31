@@ -48,8 +48,13 @@ impl ShellState {
                 // The on-screen keyboard is above home and apps.
                 let on_keyboard = !self.lock.is_locked() && self.keyboard_under(pos).is_some();
                 if self.at_home() && !on_keyboard {
-                    if let Some(app) = self.home.hit(pos.x, pos.y, w, h).cloned() {
-                        self.home_press = Some((event.slot(), app));
+                    if self.home_press.is_none() {
+                        self.home_press = Some(crate::state::HomePress {
+                            slot: event.slot(),
+                            start: (pos.x, pos.y),
+                            last: (pos.x, pos.y),
+                            app: self.home.hit(pos.x, pos.y, w, h).cloned(),
+                        });
                     }
                     return;
                 }
@@ -79,6 +84,12 @@ impl ShellState {
                 }
                 if self.popup_press == Some(event.slot()) {
                     return;
+                }
+                if let Some(p) = &mut self.home_press {
+                    if p.slot == event.slot() {
+                        p.last = (pos.x, pos.y);
+                        return;
+                    }
                 }
                 let Some(touch) = self.seat.get_touch() else {
                     return;
@@ -111,12 +122,20 @@ impl ShellState {
                     self.open_panel();
                     return;
                 }
-                if let Some((slot, app)) = self.home_press.take() {
-                    if slot == event.slot() {
-                        self.launch(&app);
+                if let Some(p) = self.home_press.take() {
+                    if p.slot == event.slot() {
+                        let moved = (p.last.0 - p.start.0).hypot(p.last.1 - p.start.1);
+                        // The screen is redrawn every frame, so a page turn
+                        // shows at once.
+                        let turned = self.home.swipe(p.start, p.last, w, h);
+                        if !turned && moved < crate::gestures::TAP_SLOP {
+                            if let Some(app) = &p.app {
+                                self.launch(app);
+                            }
+                        }
                         return;
                     }
-                    self.home_press = Some((slot, app));
+                    self.home_press = Some(p);
                 }
                 let Some(touch) = self.seat.get_touch() else {
                     return;
@@ -139,6 +158,7 @@ impl ShellState {
             InputEvent::TouchCancel { .. } => {
                 self.gestures.cancel();
                 self.popup_press = None;
+                self.home_press = None;
                 if let Some(touch) = self.seat.get_touch() {
                     touch.cancel(self);
                 }
@@ -178,14 +198,22 @@ impl ShellState {
 
                 let button_state = event.state();
 
-                if ButtonState::Pressed == button_state
-                    && self.at_home()
-                    && self.keyboard_under(pointer.current_location()).is_none()
-                {
+                // On home, a click opens the app under it and a drag
+                // sideways turns the page, like a finger.
+                if self.at_home() && self.keyboard_under(pointer.current_location()).is_none() {
                     let p = pointer.current_location();
                     if let Some((w, h)) = self.screen_size() {
-                        if let Some(app) = self.home.hit(p.x, p.y, w, h).cloned() {
-                            self.launch(&app);
+                        if ButtonState::Pressed == button_state {
+                            self.home_drag = Some((p.x, p.y));
+                        } else if let Some(start) = self.home_drag.take() {
+                            let end = (p.x, p.y);
+                            let moved = (end.0 - start.0).hypot(end.1 - start.1);
+                            let turned = self.home.swipe(start, end, w, h);
+                            if !turned && moved < crate::gestures::TAP_SLOP {
+                                if let Some(app) = self.home.hit(p.x, p.y, w, h).cloned() {
+                                    self.launch(&app);
+                                }
+                            }
                         }
                     }
                 }

@@ -549,6 +549,42 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	# The same home screen in English, for comparison.
+	# Home pages: apps that don't fit on the first page go on the next one.
+	# In Arabic the next page comes in from the left, so a swipe to the
+	# right turns to it; a tap there opens that page's app.
+	pages=$(shell_log | grep "home pages" | tail -n 1 | sed -n 's/.* pages=\([0-9]*\).*/\1/p')
+	if [ "${pages:-1}" -ge 2 ]; then
+		page2=$(shell_log | grep "home app" | grep " page=2 " | tail -n 1)
+		page2_program=$(printf '%s' "$page2" | sed -n 's/.*program="\([^"]*\)".*/\1/p')
+		page2_at=$(at_xy "home app" " page=2 " || true)
+		turns=$(shell_log | grep -c "home page page=2" || true)
+		launches=$(shell_log | grep -c "launching app" || true)
+		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 4)) $((h / 2)) $((w * 3 / 4)) $((h / 2))" >/dev/null 2>&1 || true
+		sleep 3
+		shot screen-home-page2
+		turned=no
+		[ "$(shell_log | grep -c "home page page=2" || true)" -gt "$turns" ] && turned=yes
+		if [ "$turned" = yes ] && [ -n "$page2_at" ]; then
+			as_root "python3 /tmp/fake-touch.py $w $h tap $page2_at" >/dev/null 2>&1 || true
+			sleep 5
+		fi
+		if [ "$turned" = yes ] && [ "$(shell_log | grep -c "launching app" || true)" -gt "$launches" ] \
+			&& shell_log | grep "launching app" | tail -n 1 | grep -qF "\"$page2_program\""; then
+			echo "PASS  a swipe turns to the second home page, and its app opens ($page2_program)"
+		else
+			echo "FAIL  a swipe turns to the second home page, and its app opens (turned: $turned; app: ${page2_program:-?} at ${page2_at:-?})"
+			shell_log | grep -E "home page|launching app" | tail -n 6 | sed 's/^/      /'
+			fail=1
+		fi
+		# Home again, and back to the first page for the checks after this.
+		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 2)) $((h - 5)) $((w / 2)) $((h / 2))" >/dev/null 2>&1 || true
+		sleep 2
+		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w * 3 / 4)) $((h / 2)) $((w / 4)) $((h / 2))" >/dev/null 2>&1 || true
+		sleep 2
+	else
+		echo "SKIP  home pages (all ${pages:-?} apps fit on one page)"
+	fi
+
 	shown=$(shell_log | grep -c "lock screen showing" || true)
 	as_root "systemctl set-environment PHONEOS_LANG=en; systemctl restart phoneos-shell@user.service" >/dev/null 2>&1 || true
 	sleep 10

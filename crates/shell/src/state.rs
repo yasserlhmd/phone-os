@@ -24,6 +24,18 @@ use smithay::{
 
 use crate::CalloopData;
 
+/// A finger on the home screen, followed until it lifts.
+pub struct HomePress {
+    /// Which finger.
+    pub slot: smithay::backend::input::TouchSlot,
+    /// Where it touched down.
+    pub start: (f64, f64),
+    /// Where it is now.
+    pub last: (f64, f64),
+    /// The app under it when it touched down, if any.
+    pub app: Option<crate::launcher::AppEntry>,
+}
+
 pub struct ShellState {
     pub start_time: std::time::Instant,
     pub socket_name: OsString,
@@ -56,11 +68,11 @@ pub struct ShellState {
     pub apps: crate::apps::Apps<Window>,
     /// The home screen (app grid), shown when no app is on screen.
     pub home: crate::home::Home,
-    /// A finger pressing an app tile on the home screen: (finger, app).
-    pub home_press: Option<(
-        smithay::backend::input::TouchSlot,
-        crate::launcher::AppEntry,
-    )>,
+    /// A finger on the home screen: a tap opens the app under it, a
+    /// sideways swipe turns the page.
+    pub home_press: Option<HomePress>,
+    /// Where a mouse button went down on the home screen.
+    pub home_drag: Option<(f64, f64)>,
     /// The finger following a bottom-edge gesture, if any.
     pub gestures: crate::gestures::Tracker<smithay::backend::input::TouchSlot>,
     /// The lock screen, while the phone is locked.
@@ -154,6 +166,7 @@ impl ShellState {
                 )
             },
             home_press: None,
+            home_drag: None,
             apps: Default::default(),
             gestures: Default::default(),
             lock: crate::lock::Lock::new(),
