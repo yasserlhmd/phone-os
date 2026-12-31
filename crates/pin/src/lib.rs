@@ -1,6 +1,7 @@
-//! phoneos-pin: changes the calling user's own PIN after checking the
-//! current one (RFC-0005). A small root service on the system bus:
-//! `org.phoneos.Pin1`, one method, `ChangePin(current, new)`.
+//! phoneos-pin: the Settings app's root helper on the system bus, name
+//! `org.phoneos.Pin1`. It changes the calling user's own PIN after checking
+//! the current one (`ChangePin`, RFC-0005), and picks which installed
+//! component fills a role (`org.phoneos.Parts1.Choose`, RFC-0006).
 //!
 //! The PIN is the user's Linux password (the lock screen checks it with
 //! PAM). The caller is known from the bus, never from the arguments, so a
@@ -8,6 +9,7 @@
 
 pub mod guard;
 pub mod pam;
+pub mod parts;
 pub mod rules;
 
 use std::collections::HashMap;
@@ -25,7 +27,7 @@ pub const PATH: &str = "/org/phoneos/Pin1";
 /// Accounts below this uid (root, system users) are never changed.
 pub const FIRST_PERSON_UID: u32 = 1000;
 /// Extra delay after every wrong current PIN.
-const WRONG_DELAY: Duration = Duration::from_secs(1);
+pub(crate) const WRONG_DELAY: Duration = Duration::from_secs(1);
 
 /// Errors callers see, with fixed names the Settings app turns into words.
 #[derive(Debug, zbus::DBusError)]
@@ -42,15 +44,17 @@ pub enum PinError {
     TooManyTries(String),
     /// This caller may not change a PIN here (root or a system account).
     NotAllowed(String),
-    /// Saving the new PIN failed.
+    /// Saving failed.
     Failed(String),
+    /// No such role, or no such installed component for it (RFC-0006).
+    NotFound(String),
 }
 
 /// What changes the PIN in the end. The real one runs `chpasswd`; tests
 /// pass their own.
 pub type Setter = Box<dyn Fn(&str, &str) -> Result<(), String> + Send + Sync>;
 /// What checks the current PIN. The real one asks PAM.
-pub type Checker = Box<dyn Fn(&str, &str) -> bool + Send + Sync>;
+pub type Checker = parts::SharedChecker;
 
 /// The service object.
 pub struct Pin {
@@ -89,7 +93,7 @@ impl Pin {
     /// The real service: PAM to check, chpasswd to save.
     pub fn new() -> Self {
         Self::with(
-            Box::new(|user, pin| pam::check(pam::SERVICE, user, pin)),
+            std::sync::Arc::new(|user: &str, pin: &str| pam::check(pam::SERVICE, user, pin)),
             Box::new(set_with_chpasswd),
         )
     }
@@ -101,6 +105,18 @@ impl Pin {
             last_use: Arc::new(Mutex::new(Instant::now())),
             check,
             set,
+        }
+    }
+
+    /// The parts interface (RFC-0006), sharing this service's wrong-PIN
+    /// count and PIN check.
+    pub fn parts(&self, paths: parts::PartsPaths) -> parts::Parts {
+        parts::Parts {
+            guards: self.guards.clone(),
+            last_use: self.last_use.clone(),
+            check: self.check.clone(),
+            paths,
+            user_of: pam::user_name,
         }
     }
 
@@ -190,17 +206,24 @@ impl Pin {
         current: &str,
         new: &str,
     ) -> Result<(), PinError> {
-        let sender = header
-            .sender()
-            .ok_or_else(|| PinError::NotAllowed("no sender".into()))?
-            .to_owned();
-        let bus = zbus::fdo::DBusProxy::new(conn).await?;
-        let uid = bus
-            .get_connection_unix_user(sender.into())
-            .await
-            .map_err(|e| PinError::NotAllowed(format!("unknown caller: {e}")))?;
+        let uid = caller_uid(&header, conn).await?;
         self.change(uid, current, new)
     }
+}
+
+/// The calling account, from the bus (never from the arguments).
+pub(crate) async fn caller_uid(
+    header: &zbus::message::Header<'_>,
+    conn: &zbus::Connection,
+) -> Result<u32, PinError> {
+    let sender = header
+        .sender()
+        .ok_or_else(|| PinError::NotAllowed("no sender".into()))?
+        .to_owned();
+    let bus = zbus::fdo::DBusProxy::new(conn).await?;
+    bus.get_connection_unix_user(sender.into())
+        .await
+        .map_err(|e| PinError::NotAllowed(format!("unknown caller: {e}")))
 }
 
 #[cfg(test)]
@@ -215,7 +238,10 @@ mod tests {
 
     #[test]
     fn system_accounts_are_refused() {
-        let pin = Pin::with(Box::new(|_, _| true), Box::new(|_, _| Ok(())));
+        let pin = Pin::with(
+            std::sync::Arc::new(|_: &str, _: &str| true),
+            Box::new(|_, _| Ok(())),
+        );
         assert!(matches!(
             pin.change(0, "1357", "2468"),
             Err(PinError::NotAllowed(_))
@@ -231,7 +257,7 @@ mod tests {
         let saved = Arc::new(Mutex::new(None::<String>));
         let s = saved.clone();
         let pin = Pin::with(
-            Box::new(|_, cur| cur == "1357"),
+            std::sync::Arc::new(|_: &str, cur: &str| cur == "1357"),
             Box::new(move |_, new| {
                 *lock(&s) = Some(new.to_string());
                 Ok(())

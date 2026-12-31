@@ -152,6 +152,9 @@ broken update rolls back by itself.
 - Change the PIN in Settings (RFC-0005): a small root service on the
   system bus changes only the caller's own PIN, after checking the current
   one, with digit rules and growing waits after wrong tries.
+- Pick swappable parts in Settings (RFC-0006): each role with more than one
+  installed component (today the lock screen: ours or swaylock) can be
+  changed there; the lock screen and keyboard need the PIN.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

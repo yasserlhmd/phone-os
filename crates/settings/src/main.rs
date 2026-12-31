@@ -3,14 +3,16 @@
 //! Pages: Wi-Fi (networks from NetworkManager: join with a password, forget,
 //! switch off), Language (Arabic or English, applied after a restart; the
 //! shell reads the choice at start), PIN (changed through the phoneos-pin
-//! service, RFC-0005) and About.
+//! service, RFC-0005), Parts (pick the lock screen and other swappable
+//! parts, saved by the same helper, RFC-0006) and About.
 //!
 //! Test switches: PHONEOS_SETTINGS_DEMO=1 shows sample networks and saves
-//! nothing; PHONEOS_SETTINGS_PAGE=wifi|language|pin|about opens that page;
+//! nothing; PHONEOS_SETTINGS_PAGE=wifi|language|pin|parts|about opens that page;
 //! PHONEOS_SETTINGS_SNAPSHOT=<file.png> (with QT_QPA_PLATFORM=offscreen)
 //! saves a picture and quits.
 
 mod app;
+mod parts;
 mod pin;
 mod wifi;
 mod words;

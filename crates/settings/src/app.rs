@@ -26,6 +26,8 @@ pub mod qobject {
         #[qproperty(QString, snapshot)]
         #[qproperty(QString, start_page)]
         #[qproperty(QString, pin_result)]
+        #[qproperty(QString, parts)]
+        #[qproperty(QString, part_result)]
         type Settings = super::SettingsRust;
 
         // Read Wi-Fi again (QML calls this every few seconds on that page).
@@ -61,6 +63,15 @@ pub mod qobject {
         #[qinvokable]
         fn change_pin(self: Pin<&mut Settings>, current: &QString, fresh: &QString);
 
+        // Pick a component for a role; pin only matters for roles that see
+        // secrets. The answer lands in part_result (same words as pin_result).
+        #[qinvokable]
+        fn pick_part(self: Pin<&mut Settings>, role: &QString, component: &QString, code: &QString);
+
+        // Read the swappable parts again.
+        #[qinvokable]
+        fn refresh_parts(self: Pin<&mut Settings>);
+
         // Log where a control is (window coordinates), for tests.
         #[qinvokable]
         fn report(self: &Settings, name: &QString, x: i32, y: i32);
@@ -71,6 +82,7 @@ use core::pin::Pin;
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::QString;
 
+use crate::parts;
 use crate::pin;
 use crate::wifi::{self, Network, State};
 use crate::words;
@@ -88,6 +100,8 @@ pub struct SettingsRust {
     snapshot: QString,
     start_page: QString,
     pin_result: QString,
+    parts: QString,
+    part_result: QString,
     /// The language the session runs in now.
     running: String,
     /// The language picked (saved) now.
@@ -120,6 +134,15 @@ impl Default for SettingsRust {
             snapshot: QString::from(env("PHONEOS_SETTINGS_SNAPSHOT").as_str()),
             start_page: QString::from(env("PHONEOS_SETTINGS_PAGE").as_str()),
             pin_result: QString::default(),
+            parts: QString::from(
+                parts::json(&if demo {
+                    parts::demo()
+                } else {
+                    parts::read_system()
+                })
+                .as_str(),
+            ),
+            part_result: QString::default(),
             running,
             picked,
             demo,
@@ -155,6 +178,17 @@ fn demo_networks() -> Vec<Network> {
         },
     ];
     wifi::networks(&aps, &["بيت العائلة".to_string()])
+}
+
+/// The word QML gets for an outcome.
+fn outcome_word(o: &pin::Outcome) -> String {
+    match o {
+        pin::Outcome::Done => "done".to_string(),
+        pin::Outcome::Wrong => "wrong".to_string(),
+        pin::Outcome::Weak => "weak".to_string(),
+        pin::Outcome::Wait(s) => format!("wait:{s}"),
+        pin::Outcome::Failed => "failed".to_string(),
+    }
 }
 
 fn with_wifi<T>(f: impl FnOnce(&wifi::Wifi) -> T) -> Option<T> {
@@ -269,17 +303,51 @@ impl qobject::Settings {
         } else {
             pin::change(&current, &new)
         };
-        let result = match outcome {
-            pin::Outcome::Done => "done".to_string(),
-            pin::Outcome::Wrong => "wrong".to_string(),
-            pin::Outcome::Weak => "weak".to_string(),
-            pin::Outcome::Wait(s) => format!("wait:{s}"),
-            pin::Outcome::Failed => "failed".to_string(),
-        };
+        let result = outcome_word(&outcome);
         tracing::info!(result = %result, "PIN change");
         // Set twice so QML hears the same answer again.
         self.as_mut().set_pin_result(QString::default());
         self.as_mut().set_pin_result(QString::from(result.as_str()));
+    }
+
+    fn pick_part(mut self: Pin<&mut Self>, role: &QString, component: &QString, code: &QString) {
+        let (role, component, code) = (role.to_string(), component.to_string(), code.to_string());
+        let outcome = if self.rust().demo {
+            if code == "1357" || role != "lock-screen" {
+                pin::Outcome::Done
+            } else {
+                pin::Outcome::Wrong
+            }
+        } else {
+            parts::choose(&role, &component, &code)
+        };
+        let result = outcome_word(&outcome);
+        tracing::info!(role = %role, component = %component, result = %result, "part picked");
+        if outcome == pin::Outcome::Done {
+            if self.rust().demo {
+                let mut rows = parts::demo();
+                for r in rows.iter_mut().filter(|r| r.role.id() == role) {
+                    r.current = component.clone();
+                }
+                self.as_mut()
+                    .set_parts(QString::from(parts::json(&rows).as_str()));
+            } else {
+                self.as_mut().refresh_parts();
+            }
+        }
+        self.as_mut().set_part_result(QString::default());
+        self.as_mut()
+            .set_part_result(QString::from(result.as_str()));
+    }
+
+    fn refresh_parts(mut self: Pin<&mut Self>) {
+        if self.rust().demo {
+            return;
+        }
+        let json = QString::from(parts::json(&parts::read_system()).as_str());
+        if *self.parts() != json {
+            self.as_mut().set_parts(json);
+        }
     }
 
     fn report(&self, name: &QString, x: i32, y: i32) {

@@ -1,13 +1,14 @@
 # phoneos-pin (RFC-0005): started by D-Bus on the first ChangePin call,
 # exits after 30 s idle.
 [Unit]
-Description=phone-os PIN change service
+Description=phone-os Settings helper (PIN change, part choices)
 
 [Service]
 Type=dbus
 BusName=org.phoneos.Pin1
 ExecStart=/usr/libexec/phoneos/phoneos-pin
-# It needs to run chpasswd and read the password database; nothing more.
+# It runs chpasswd, reads the password database and the installed
+# components, and writes /etc/phoneos/roles.toml; nothing more.
 NoNewPrivileges=yes
 PrivateTmp=yes
 PrivateNetwork=yes

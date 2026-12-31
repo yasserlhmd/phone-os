@@ -1,7 +1,9 @@
-//! The `phoneos-pin` service: claims `org.phoneos.Pin1` on the system bus
+//! The `phoneos-pin` service (PIN changes and part choices for Settings):
+//! claims `org.phoneos.Pin1` on the system bus
 //! (started by D-Bus on the first call) and exits after 30 s with nothing
 //! to do. See the library for what it does.
 
+use phoneos_pin::parts::{PartsPaths, PARTS_PATH};
 use phoneos_pin::{Pin, BUS_NAME, PATH};
 use std::process::ExitCode;
 use std::time::Duration;
@@ -17,6 +19,7 @@ fn main() -> ExitCode {
         .with_ansi(false)
         .init();
     let pin = Pin::new();
+    let parts = pin.parts(PartsPaths::system());
     let watch = pin.watch();
     // PHONEOS_PIN_SESSION_BUS=1 serves on the session bus (for tests).
     let session = std::env::var_os("PHONEOS_PIN_SESSION_BUS").is_some();
@@ -26,7 +29,11 @@ fn main() -> ExitCode {
         } else {
             zbus::connection::Builder::system()
         };
-        b.serve_at(PATH, pin).name(BUS_NAME).build().await
+        b.serve_at(PATH, pin)
+            .serve_at(PARTS_PATH, parts)
+            .name(BUS_NAME)
+            .build()
+            .await
     });
     let conn = match conn {
         Ok(c) => c,

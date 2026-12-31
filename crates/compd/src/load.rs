@@ -97,6 +97,20 @@ pub fn load_manifests(dir: &Path, require_root: bool) -> (Vec<Manifest>, Vec<Str
     (manifests, warnings)
 }
 
+/// A `roles.toml` file's `[defaults]` and `[chosen]` tables.
+pub type RoleMaps = (BTreeMap<Role, String>, BTreeMap<Role, String>);
+
+/// Read a `roles.toml` file (`[defaults]`, `[chosen]`). Missing reads as empty.
+pub fn read_roles(path: &Path, require_root: bool) -> Result<RoleMaps, String> {
+    if !path.exists() {
+        return Ok(Default::default());
+    }
+    let text = read_trusted(path, require_root)?;
+    let f: RolesFile =
+        toml::from_str(&text).map_err(|e| format!("{}: {}", path.display(), e.message()))?;
+    Ok((f.defaults, f.chosen))
+}
+
 fn load_roles_file(path: &Path, require_root: bool, warnings: &mut Vec<String>) -> RolesFile {
     if !path.exists() {
         return RolesFile::default();
