@@ -89,6 +89,7 @@ check "systemd is the service manager" "test -d /run/systemd/system"
 # The home screen is slow to start on a fully emulated CPU: allow 8 minutes.
 check "our screen manager starts at boot" "for i in \$(seq 1 96); do pgrep -f /usr/bin/phoneos-shell >/dev/null && exit 0; sleep 5; done; systemctl status --no-pager phoneos-session 'phoneos-shell@*' 2>&1 | tail -n 20; exit 1"
 check "Phosh is not installed" "! command -v phosh && ! test -e /usr/libexec/phosh"
+check "GNOME Settings is not installed (ours replaces it)" "! test -e /usr/share/applications/org.gnome.Settings.desktop"
 # Evidence for why the shell did or did not start (saved with the artifact).
 phone "ls -l /dev/dri 2>&1; echo; systemctl status --no-pager phoneos-session 'phoneos-shell@*' 2>&1 | head -n 40; echo; journalctl -b --no-pager -p warning 2>/dev/null | grep -iE 'phoneos|drm|gpu' | tail -n 60" \
 	> "$OUT/shell-diagnostics.txt" 2>&1 || true
@@ -136,6 +137,16 @@ exit [lindex $result 3]
 EXP
 }
 if command -v expect >/dev/null; then
+	# A few test apps, so the home screen needs a second page whatever the
+	# image installs. Their names start with the last Arabic letter, so they
+	# sort last (on page 2) in both languages; they start nothing.
+	for i in 1 2 3 4 5 6; do
+		printf '[Desktop Entry]\nType=Application\nName=ي تجربة %s\nExec=true boot-test-app-%s\n' "$i" "$i" \
+			> "$OUT/zz-boot-test-$i.desktop"
+	done
+	sshpass -p "$PASSWORD" scp -P "$PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o LogLevel=ERROR "$OUT"/zz-boot-test-*.desktop user@localhost:/tmp/ \
+		&& as_root "cp /tmp/zz-boot-test-*.desktop /usr/share/applications/" >/dev/null 2>&1 || true
 	if as_root "systemctl set-environment PHONEOS_LANG=ar; systemctl restart phoneos-shell@user.service" > "$OUT/our-shell-start.txt" 2>&1; then
 		echo "PASS  asked systemd to restart our screen manager in Arabic"
 	else

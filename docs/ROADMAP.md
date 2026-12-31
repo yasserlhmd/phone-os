@@ -155,6 +155,8 @@ broken update rolls back by itself.
 - Pick swappable parts in Settings (RFC-0006): each role with more than one
   installed component (today the lock screen: ours or swaylock) can be
   changed there; the lock screen and keyboard need the PIN.
+- GNOME Settings removed from the image: our Settings app and quick
+  settings replace it (one Settings icon on the home screen).
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.
