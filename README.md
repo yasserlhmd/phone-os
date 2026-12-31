@@ -1,6 +1,6 @@
 # Boot-test screenshots
 
-Latest run: 52873418137 (branch claude/project-thread-pif1sk), 2026-12-31 03:40 UTC.
+Latest run: 52934427287 (branch claude/project-thread-pif1sk), 2026-12-31 12:12 UTC.
 
 - gestures.gif
 
@@ -97,6 +97,12 @@ Latest run: 52873418137 (branch claude/project-thread-pif1sk), 2026-12-31 03:40 
 - settings-language-en.png
 
   ![settings-language-en.png](latest/settings-language-en.png)
+- settings-parts-ar.png
+
+  ![settings-parts-ar.png](latest/settings-parts-ar.png)
+- settings-parts-en.png
+
+  ![settings-parts-en.png](latest/settings-parts-en.png)
 - settings-pin-ar.png
 
   ![settings-pin-ar.png](latest/settings-pin-ar.png)
