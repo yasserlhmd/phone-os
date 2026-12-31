@@ -1,13 +1,14 @@
 # Maintainer: phone-os project <phone-os@users.noreply.github.com>
 #
-# phoneos-pin (RFC-0005): a small root service on the system bus that
-# changes the calling user's own PIN after checking the current one. D-Bus
-# starts it on the first call; it exits when idle.
+# phoneos-pin (RFC-0005, RFC-0006): a small root service on the system bus
+# that changes the calling user's own PIN after checking the current one,
+# and saves which installed component fills a role. D-Bus starts it on the
+# first call; it exits when idle.
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-pin
 pkgver=0.1.0
 pkgrel=0
-pkgdesc="phone-os PIN change service"
+pkgdesc="phone-os Settings helper: PIN change and part choices"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
 license="MIT OR Apache-2.0"

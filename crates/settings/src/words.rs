@@ -106,6 +106,24 @@ pub fn words_json(arabic: bool) -> String {
         ("pin_done", "تم تغيير الرمز", "PIN changed"),
         ("pin_failed", "تعذّر تغيير الرمز", "Could not change the PIN"),
         ("next", "التالي", "Next"),
+        ("parts", "الأجزاء القابلة للتبديل", "Swappable parts"),
+        ("parts_detail", "شاشة القفل وغيرها", "Lock screen and more"),
+        (
+            "parts_note",
+            "يُستخدم الجزء المختار في المرة القادمة التي يبدأ فيها.",
+            "A part you pick is used the next time it starts.",
+        ),
+        (
+            "parts_pin",
+            "أدخل الرمز لتغيير هذا الجزء",
+            "Enter your PIN to change this part",
+        ),
+        ("parts_done", "تم الحفظ", "Saved"),
+        ("parts_failed", "تعذّر الحفظ", "Could not save"),
+        ("in_use", "مستخدم الآن", "In use"),
+        ("role_lock-screen", "شاشة القفل", "Lock screen"),
+        ("role_keyboard", "لوحة المفاتيح", "Keyboard"),
+        ("role_notifications", "الإشعارات", "Notifications"),
         ("delete", "حذف", "Delete"),
     ];
     let map: serde_json::Map<String, serde_json::Value> = pairs

@@ -22,6 +22,10 @@ Window {
     readonly property var w: JSON.parse(settings.words)
     readonly property var nets: JSON.parse(settings.networks)
     readonly property var langs: JSON.parse(settings.languages)
+    readonly property var parts: JSON.parse(settings.parts)
+    // A line under the parts list ("" when none), and whether it is good news.
+    property string partsNote: ""
+    property bool partsGood: false
     readonly property real unit: Math.max(8, Math.min(width, height) / 40)
     property string page: settings.start_page !== "" ? settings.start_page : "home"
     // The network whose password is being asked for ("" when none).
@@ -31,6 +35,10 @@ Window {
         page = p;
         if (p === "pin")
             pinPage.reset();
+        if (p === "parts") {
+            settings.refresh_parts();
+            partsNote = "";
+        }
         if (p === "wifi") {
             settings.scan();
             settings.refresh();
@@ -45,10 +53,14 @@ Window {
         onTriggered: {
             var items = [];
             if (root.page === "home")
-                items = [rowWifi, rowLanguage, rowPin, rowAbout];
+                items = [rowWifi, rowLanguage, rowPin, rowParts, rowAbout];
             else if (root.page === "language")
                 for (var i = 0; i < langList.count; i++)
                     items.push(langList.itemAtIndex(i));
+            else if (root.page === "parts")
+                items = partsList.rows();
+            else if (root.page === "pin")
+                items = pad.keys();
             for (var j = 0; j < items.length; j++) {
                 var it = items[j];
                 if (!it)
@@ -104,7 +116,8 @@ Window {
                 anchors.margins: -root.unit
                 onClicked: {
                     root.asking = "";
-                    root.open("home");
+                    // From the PIN pad for a part, back to the parts list.
+                    root.open(root.page === "pin" && pinPage.part ? "parts" : "home");
                 }
             }
         }
@@ -112,7 +125,7 @@ Window {
             anchors.left: backButton.visible ? backButton.right : parent.left
             anchors.leftMargin: root.unit * 2
             anchors.verticalCenter: parent.verticalCenter
-            text: root.page === "wifi" ? root.w.wifi : root.page === "language" ? root.w.language : root.page === "pin" ? root.w.pin : root.page === "about" ? root.w.about : root.w.title
+            text: root.page === "wifi" ? root.w.wifi : root.page === "language" ? root.w.language : root.page === "pin" ? (pinPage.part ? root.w.parts : root.w.pin) : root.page === "parts" ? root.w.parts : root.page === "about" ? root.w.about : root.w.title
             textFormat: Text.PlainText
             color: "#f0f6fc"
             font.pixelSize: root.unit * 2.6
@@ -207,6 +220,14 @@ Window {
                 label: root.w.pin
                 detail: root.w.pin_detail
                 onTapped: root.open("pin")
+            }
+            SettingRow {
+                id: rowParts
+                objectName: "row-parts"
+                visible: root.parts.length > 0
+                label: root.w.parts
+                detail: root.w.parts_detail
+                onTapped: root.open("parts")
             }
             SettingRow {
                 id: rowAbout
@@ -406,8 +427,11 @@ Window {
             property string fresh: ""
             property string note: ""
             property bool good: false
+            // Set when the pad asks for the PIN to pick a part: {role, id}.
+            property var part: null
             readonly property var arabicDigits: ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
             function reset() {
+                part = null;
                 step = 0;
                 entered = current = fresh = "";
                 note = "";
@@ -419,6 +443,11 @@ Window {
             function next() {
                 if (entered.length === 0)
                     return;
+                if (part) {
+                    settings.pick_part(part.role, part.id, entered);
+                    entered = "";
+                    return;
+                }
                 if (step === 0) {
                     current = entered;
                     step = 1;
@@ -475,7 +504,7 @@ Window {
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
-                    text: pinPage.step === 0 ? root.w.pin_current : pinPage.step === 1 ? root.w.pin_new : root.w.pin_again
+                    text: pinPage.part ? root.w.parts_pin : pinPage.step === 0 ? root.w.pin_current : pinPage.step === 1 ? root.w.pin_new : root.w.pin_again
                     textFormat: Text.PlainText
                     color: "#f0f6fc"
                     font.pixelSize: root.unit * 2
@@ -512,11 +541,19 @@ Window {
                 LayoutMirroring.enabled: false
                 LayoutMirroring.childrenInherit: true
                 readonly property real key: Math.min(root.unit * 6, (pinPage.height - pinTop.height - root.unit * 8) / 4)
+                function keys() {
+                    var out = [];
+                    for (var i = 0; i < padKeys.count; i++)
+                        out.push(padKeys.itemAt(i));
+                    return out;
+                }
                 Repeater {
+                    id: padKeys
                     // 1-9, then delete, 0, next
                     model: [1, 2, 3, 4, 5, 6, 7, 8, 9, "del", 0, "ok"]
                     Rectangle {
                         required property var modelData
+                        objectName: "key-" + modelData
                         width: pad.key * 1.6
                         height: pad.key
                         radius: height / 2
@@ -540,6 +577,117 @@ Window {
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // Answers to picking a part, on the PIN pad or the parts page.
+        Connections {
+            target: settings
+            function onPart_resultChanged() {
+                var r = settings.part_result;
+                if (r === "")
+                    return;
+                if (r === "done") {
+                    root.partsGood = true;
+                    root.partsNote = root.w.parts_done + ". " + root.w.parts_note;
+                    if (root.page === "pin")
+                        root.page = "parts";
+                    pinPage.part = null;
+                    reportSoon.restart();
+                    return;
+                }
+                var note = r === "wrong" ? root.w.pin_wrong : r.indexOf("wait:") === 0 ? root.w.pin_wait.replace("%1", r.substring(5)) : root.w.parts_failed;
+                if (root.page === "pin") {
+                    pinPage.good = false;
+                    pinPage.note = note;
+                } else {
+                    root.partsGood = false;
+                    root.partsNote = note;
+                }
+            }
+        }
+
+        // Parts: each role with a choice, its components, the one in use marked.
+        Flickable {
+            anchors.fill: parent
+            visible: root.page === "parts"
+            contentHeight: partsList.height
+            clip: true
+            Column {
+                id: partsList
+                width: parent.width
+                function rows() {
+                    var out = [];
+                    for (var i = 0; i < partRoles.count; i++) {
+                        var col = partRoles.itemAt(i);
+                        if (col)
+                            out = out.concat(col.rows());
+                    }
+                    return out;
+                }
+                Repeater {
+                    id: partRoles
+                    model: root.parts
+                    Column {
+                        id: roleCol
+                        required property var modelData
+                        width: partsList.width
+                        function rows() {
+                            var out = [];
+                            for (var i = 0; i < choiceRows.count; i++)
+                                out.push(choiceRows.itemAt(i));
+                            return out;
+                        }
+                        Text {
+                            width: parent.width
+                            leftPadding: root.unit * 2
+                            rightPadding: root.unit * 2
+                            topPadding: root.unit * 2
+                            bottomPadding: root.unit * 0.5
+                            horizontalAlignment: Text.AlignLeft
+                            text: root.w["role_" + roleCol.modelData.role] || roleCol.modelData.role
+                            textFormat: Text.PlainText
+                            color: "#8b949e"
+                            font.pixelSize: root.unit * 1.5
+                        }
+                        Repeater {
+                            id: choiceRows
+                            model: roleCol.modelData.choices
+                            SettingRow {
+                                required property var modelData
+                                readonly property bool inUse: modelData.id === roleCol.modelData.current
+                                objectName: "part-" + modelData.id
+                                label: modelData.name
+                                detail: inUse ? root.w.in_use : ""
+                                strong: inUse
+                                onTapped: {
+                                    if (inUse)
+                                        return;
+                                    if (roleCol.modelData.secret) {
+                                        root.open("pin");
+                                        pinPage.part = {
+                                            "role": roleCol.modelData.role,
+                                            "id": modelData.id
+                                        };
+                                    } else {
+                                        settings.pick_part(roleCol.modelData.role, modelData.id, "");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Text {
+                    objectName: "parts-note"
+                    width: parent.width
+                    padding: root.unit * 2
+                    horizontalAlignment: Text.AlignLeft
+                    wrapMode: Text.Wrap
+                    text: root.partsNote === "" ? root.w.parts_note : root.partsNote
+                    textFormat: Text.PlainText
+                    color: root.partsNote === "" ? "#8b949e" : root.partsGood ? "#3fb950" : "#d29922"
+                    font.pixelSize: root.unit * 1.5
                 }
             }
         }

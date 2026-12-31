@@ -549,6 +549,35 @@ if command -v expect >/dev/null; then
 		fail=1
 	fi
 	# The same home screen in English, for comparison.
+	# Picking parts (RFC-0006): the same helper saves which lock screen is
+	# used. Changing the lock screen needs the PIN; a wrong one saves
+	# nothing. The file must stay root's and readable, and picking the
+	# default again removes the line.
+	part_call() { # role component pin -> the helper's answer
+		phone "gdbus call --system --dest org.phoneos.Pin1 --object-path /org/phoneos/Parts1 --method org.phoneos.Parts1.Choose '$1' '$2' '$3' 2>&1" | tr -d '\r'
+	}
+	part_wrong=$(part_call lock-screen org.swaywm.swaylock 999999)
+	part_wrong_file=$(phone "cat /etc/phoneos/roles.toml 2>/dev/null" | tr -d '\r')
+	part_good=$(part_call lock-screen org.swaywm.swaylock "$PASSWORD")
+	part_file=$(phone "stat -c '%U %a' /etc/phoneos/roles.toml; cat /etc/phoneos/roles.toml" 2>&1 | tr -d '\r')
+	part_missing=$(part_call lock-screen org.example.missing "$PASSWORD")
+	part_back=$(part_call lock-screen org.phoneos.lockscreen "$PASSWORD")
+	part_back_file=$(phone "cat /etc/phoneos/roles.toml" 2>&1 | tr -d '\r')
+	if printf '%s' "$part_wrong" | grep -q "Error.WrongPin" \
+		&& ! printf '%s' "$part_wrong_file" | grep -q swaylock \
+		&& [ "$part_good" = "()" ] \
+		&& printf '%s' "$part_file" | grep -q "^root 644" \
+		&& printf '%s' "$part_file" | grep -q 'lock-screen = "org.swaywm.swaylock"' \
+		&& printf '%s' "$part_missing" | grep -q "Error.NotFound" \
+		&& [ "$part_back" = "()" ] && ! printf '%s' "$part_back_file" | grep -q "lock-screen"; then
+		echo "PASS  Settings' helper picks the lock screen (needs the PIN, only installed ones)"
+	else
+		echo "FAIL  Settings' helper picks the lock screen (wrong: $part_wrong; good: $part_good; missing: $part_missing; back: $part_back)"
+		printf '%s\n' "$part_file" | sed 's/^/      /'
+		as_root "journalctl -b --no-pager -o cat -u phoneos-pin.service" 2>/dev/null | tail -n 8 | sed 's/^/      /'
+		fail=1
+	fi
+
 	# Home pages: apps that don't fit on the first page go on the next one.
 	# In Arabic the next page comes in from the left, so a swipe to the
 	# right turns to it; a tap there opens that page's app.
@@ -668,7 +697,7 @@ if command -v expect >/dev/null; then
 	done
 	# The Settings app: pictures straight from Qt with sample networks.
 	for lang in ar en; do
-		for page in wifi language pin; do
+		for page in wifi language pin parts; do
 			name=settings-$page-$lang
 			if phone "PHONEOS_LANG=$lang PHONEOS_SETTINGS_DEMO=1 PHONEOS_SETTINGS_PAGE=$page QT_QPA_PLATFORM=offscreen PHONEOS_SETTINGS_SNAPSHOT=/tmp/$name.png timeout 120 phoneos-settings" \
 				> "$OUT/$name.txt" 2>&1 \

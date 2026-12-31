@@ -1,6 +1,6 @@
 [package]
 name = "phoneos-pin"
-description = "Changes the calling user's own PIN after checking the current one (root service on the system bus, RFC-0005)"
+description = "Root helper for Settings: changes the caller's own PIN (RFC-0005) and picks swappable parts (RFC-0006)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,11 +10,18 @@ rust-version = "1.89"
 publish.workspace = true
 
 [dependencies]
+phoneos-compd.workspace = true
+phoneos-roles.workspace = true
+serde.workspace = true
+toml.workspace = true
 libc = "0.2"
 pam-sys = "0.5"
 tracing = "0.1.37"
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
 zbus = "6.10"
+
+[dev-dependencies]
+tempfile.workspace = true
 
 # PAM's C interface needs unsafe, kept to pam.rs.
 [lints.rust]
