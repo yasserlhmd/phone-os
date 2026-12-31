@@ -1,6 +1,8 @@
 //! The home screen: a grid of app tiles with names, shown when no app is on
 //! screen. Each app shows its icon from the installed icon theme, or a
-//! coloured square with its first letter when it has none.
+//! coloured square with its first letter when it has none. When there are
+//! more apps than fit, they go on more pages: swipe sideways to turn the
+//! page, and dots under the grid show which page is on screen.
 
 use std::path::Path;
 
@@ -49,6 +51,12 @@ pub struct Home {
     drawn: Vec<Drawn>,
     /// Width the labels were drawn for; redraw when the screen changes.
     drawn_for: i32,
+    /// The page on screen, from 0.
+    page: usize,
+    /// Screen size the app places were last logged for.
+    logged_for: (i32, i32),
+    dot_on: SolidColorBuffer,
+    dot_off: SolidColorBuffer,
 }
 
 fn to_buffer(c: Coverage) -> Option<(MemoryRenderBuffer, i32, i32)> {
@@ -65,6 +73,13 @@ fn to_buffer(c: Coverage) -> Option<(MemoryRenderBuffer, i32, i32)> {
         None,
     );
     Some((buf, w, h))
+}
+
+/// A page dot in a shade of grey (1.0 is white), drawn opaque.
+fn dot(shade: f32) -> SolidColorBuffer {
+    let mut b = SolidColorBuffer::default();
+    b.update((launcher::DOT, launcher::DOT), [shade, shade, shade, 1.0]);
+    b
 }
 
 fn colour_for(name: &str) -> [f32; 4] {
@@ -85,13 +100,67 @@ impl Home {
             fonts: Fonts::load_system(),
             drawn: Vec::new(),
             drawn_for: 0,
+            page: 0,
+            logged_for: (0, 0),
+            dot_on: dot(1.0),
+            dot_off: dot(0.35),
         }
     }
 
     /// The app a tap at (x, y) hits, if any.
     pub fn hit(&self, x: f64, y: f64, screen_w: i32, screen_h: i32) -> Option<&AppEntry> {
-        launcher::hit(self.apps.len(), x, y, screen_w, screen_h, self.lang.dir)
-            .map(|i| &self.apps[i])
+        launcher::hit(
+            self.apps.len(),
+            self.page,
+            x,
+            y,
+            screen_w,
+            screen_h,
+            self.lang.dir,
+        )
+        .map(|i| &self.apps[i])
+    }
+
+    /// Turn the page after a sideways swipe from `start` to `end`. Returns
+    /// true when the page changed.
+    pub fn swipe(
+        &mut self,
+        start: (f64, f64),
+        end: (f64, f64),
+        screen_w: i32,
+        screen_h: i32,
+    ) -> bool {
+        let pages = launcher::pages(self.apps.len(), screen_w, screen_h);
+        let page = match launcher::page_swipe(start, end, screen_w, self.lang.dir) {
+            Some(launcher::PageStep::Next) if self.page + 1 < pages => self.page + 1,
+            Some(launcher::PageStep::Previous) if self.page > 0 => self.page - 1,
+            _ => return false,
+        };
+        self.page = page;
+        tracing::info!(page = page + 1, pages, "home page");
+        true
+    }
+
+    /// Log where each app sits (page from 1, screen x/y of its tile), so
+    /// tests can turn to its page and tap it by its program.
+    fn log_places(&self, screen_w: i32, screen_h: i32) {
+        let per = launcher::per_page(screen_w, screen_h).max(1);
+        let pages = launcher::pages(self.apps.len(), screen_w, screen_h);
+        tracing::info!(pages, per_page = per, "home pages");
+        for (i, a) in self.apps.iter().enumerate() {
+            if let Some(cell) = launcher::cell_rect(i % per, screen_w, screen_h, self.lang.dir) {
+                let t = launcher::tile_rect(cell);
+                let program = a.exec.first().map(String::as_str).unwrap_or("");
+                let page = i / per + 1;
+                tracing::info!(
+                    program,
+                    page,
+                    x = t.x + t.w / 2,
+                    y = t.y + t.h / 2,
+                    "home app"
+                );
+            }
+        }
     }
 
     fn redraw(&mut self, screen_w: i32) {
@@ -159,19 +228,36 @@ impl Home {
     {
         if self.drawn_for != screen_w || self.drawn.len() != self.apps.len() {
             self.redraw(screen_w);
-            // Where each app sits, so tests can tap one by its program.
-            for (i, a) in self.apps.iter().enumerate() {
-                if let Some(cell) = launcher::cell_rect(i, screen_w, screen_h, self.lang.dir) {
-                    let t = launcher::tile_rect(cell);
-                    let program = a.exec.first().map(String::as_str).unwrap_or("");
-                    tracing::info!(program, x = t.x + t.w / 2, y = t.y + t.h / 2, "home app");
-                }
-            }
         }
+        if self.logged_for != (screen_w, screen_h) {
+            self.logged_for = (screen_w, screen_h);
+            self.log_places(screen_w, screen_h);
+        }
+        let per = launcher::per_page(screen_w, screen_h);
+        let pages = launcher::pages(self.apps.len(), screen_w, screen_h);
+        self.page = self.page.min(pages - 1);
         let mut out = Vec::new();
         let mut tiles = Vec::new();
-        for (i, d) in self.drawn.iter().enumerate() {
-            let Some(cell) = launcher::cell_rect(i, screen_w, screen_h, self.lang.dir) else {
+        if pages > 1 {
+            for p in 0..pages {
+                let r = launcher::dot_rect(p, pages, screen_w, screen_h, self.lang.dir);
+                let buf = if p == self.page {
+                    &self.dot_on
+                } else {
+                    &self.dot_off
+                };
+                tiles.push(BarElement::Solid(SolidColorRenderElement::from_buffer(
+                    buf,
+                    (r.x, r.y),
+                    1.0,
+                    1.0,
+                    Kind::Unspecified,
+                )));
+            }
+        }
+        let first = self.page * per;
+        for (slot, d) in self.drawn.iter().skip(first).take(per).enumerate() {
+            let Some(cell) = launcher::cell_rect(slot, screen_w, screen_h, self.lang.dir) else {
                 break;
             };
             let t = launcher::tile_rect(cell);

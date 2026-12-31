@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T08:00:00Z",
+  "updated": "2026-12-31T02:00:00Z",
   "note": "Machine-readable roadmap status for the progress dashboard. Keep it in step with docs/ROADMAP.md: when an item or a 'done when' line changes, change it here in the same pull request. Item status: done, active, todo, blocked. Phase status: done, active, next, waiting, later.",
   "current_phase": 4,
-  "headline": "Phase 4: the PIN can now be changed in our Settings app (RFC-0005), next to Wi-Fi and language. Next: pages on the home screen so every app fits.",
+  "headline": "Phase 4: the home screen now has pages, so every installed app fits (swipe sideways; mirrored in Arabic). Next: picking swappable roles in Settings.",
   "next_steps": [
-    "Home screen pages, so every installed app fits",
     "Settings: pick swappable roles (lock screen, keyboard)",
+    "Drop GNOME Settings now that ours covers Wi-Fi, language and PIN",
     "Order the phone for phase 1"
   ],
   "phases": [
@@ -194,7 +194,7 @@
         {
           "text": "Rust compositor with Smithay, replacing Phosh",
           "status": "active",
-          "note": "The phone's session since 2026-12-27 (starts at boot, Phosh removed). Runs on the virtual phone: status bar, home screen with app icons, touch, swipe-up home, app switching; tapped apps open (Calculator); mixed Arabic/English names shaped correctly"
+          "note": "The phone's session since 2026-12-27 (starts at boot, Phosh removed). Runs on the virtual phone: status bar, home screen with app icons on as many pages as needed, touch, swipe-up home, app switching; tapped apps open (Calculator); mixed Arabic/English names shaped correctly"
         },
         {
           "text": "QML screens: home, launcher, lock screen, notifications, keyboard",

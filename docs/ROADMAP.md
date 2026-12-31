@@ -103,6 +103,9 @@ broken update rolls back by itself.
   Arabic names joined and laid out right to left; tap to open. The boot test
   now plays a fake finger (swipe up, then tap) and checks both work.
 - App icons on the home screen, from the installed icon themes (SVG and PNG).
+- Home screen pages: apps that don't fit go on more pages; swipe sideways
+  to turn the page (the next page comes in from the left in Arabic), with
+  dots under the grid showing which page is on screen.
 - 2026-12-08: the first QML screen, the lock screen. The phone starts locked,
   only the right PIN (checked by PAM) unlocks it, and a crashed lock screen
   keeps it locked.
