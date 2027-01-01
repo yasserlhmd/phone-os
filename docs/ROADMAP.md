@@ -157,6 +157,10 @@ broken update rolls back by itself.
   changed there; the lock screen and keyboard need the PIN.
 - GNOME Settings removed from the image: our Settings app and quick
   settings replace it (one Settings icon on the home screen).
+- The home screen is a swappable part (launcher role, RFC-0007): our QML
+  launcher app shows the same grid and pages, and the shell shows it
+  whenever no app is on screen, restarts it if it ends, and draws its own
+  grid while there is none.
 
 **Done when:** Phosh is gone; every role passes its test suite; the whole
 interface mirrors correctly in Arabic.

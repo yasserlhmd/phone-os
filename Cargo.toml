@@ -19,6 +19,7 @@ unicode-bidi = "0.3"
 tempfile = "3"
 phoneos-roles = { path = "crates/roles" }
 phoneos-compd = { path = "crates/compd" }
+phoneos-apps = { path = "crates/apps" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

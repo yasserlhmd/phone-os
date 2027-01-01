@@ -1646,6 +1646,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "phoneos-apps"
+version = "0.1.0"
+dependencies = [
+ "tempfile",
+]
+
+[[package]]
 name = "phoneos-compd"
 version = "0.1.0"
 dependencies = [
@@ -1682,6 +1689,21 @@ dependencies = [
  "cxx-qt-lib",
  "phoneos-keyboard",
  "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "phoneos-launcher"
+version = "0.1.0"
+dependencies = [
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "phoneos-apps",
+ "serde_json",
+ "tempfile",
  "tracing",
  "tracing-subscriber",
 ]
@@ -1788,6 +1810,7 @@ dependencies = [
  "harfrust",
  "jiff",
  "libseat",
+ "phoneos-apps",
  "phoneos-compd",
  "phoneos-keyboard",
  "phoneos-locale",

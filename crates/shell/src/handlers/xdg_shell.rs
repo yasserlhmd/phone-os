@@ -84,6 +84,23 @@ impl XdgShellHandler for ShellState {
             self.show_keyboard_for_field();
             return;
         }
+        if pid.is_some_and(|p| self.home_app.owns_pid(p))
+            && self.home_app.set_window(window.clone())
+        {
+            // The launcher: in the app area, under apps, shown at home.
+            tracing::info!("launcher ready");
+            if self.at_home() {
+                let focus = self.show_home_app();
+                if let (Some(k), Some(f)) = (self.seat.get_keyboard(), focus) {
+                    let serial = smithay::utils::SERIAL_COUNTER.next_serial();
+                    k.set_focus(self, Some(f), serial);
+                }
+                self.raise_lock();
+            } else {
+                self.space.unmap_elem(&window);
+            }
+            return;
+        }
         if pid.is_some_and(|p| self.panel.owns_pid(p)) {
             self.space.unmap_elem(&window);
             if self.panel.add_window(window.clone()) {
@@ -137,6 +154,17 @@ impl XdgShellHandler for ShellState {
                     self.fit_app(&app);
                 }
             }
+            return;
+        }
+        let home = self
+            .home_app
+            .window()
+            .filter(|w| w.toplevel() == Some(&surface))
+            .cloned();
+        if let Some(w) = home {
+            self.space.unmap_elem(&w);
+            self.home_app.window_closed(&w);
+            tracing::info!("launcher window closed");
             return;
         }
         let popup = self

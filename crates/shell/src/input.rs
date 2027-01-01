@@ -47,7 +47,7 @@ impl ShellState {
                 }
                 // The on-screen keyboard is above home and apps.
                 let on_keyboard = !self.lock.is_locked() && self.keyboard_under(pos).is_some();
-                if self.at_home() && !on_keyboard {
+                if self.own_home() && !on_keyboard {
                     if self.home_press.is_none() {
                         self.home_press = Some(crate::state::HomePress {
                             slot: event.slot(),
@@ -200,7 +200,7 @@ impl ShellState {
 
                 // On home, a click opens the app under it and a drag
                 // sideways turns the page, like a finger.
-                if self.at_home() && self.keyboard_under(pointer.current_location()).is_none() {
+                if self.own_home() && self.keyboard_under(pointer.current_location()).is_none() {
                     let p = pointer.current_location();
                     if let Some((w, h)) = self.screen_size() {
                         if ButtonState::Pressed == button_state {
