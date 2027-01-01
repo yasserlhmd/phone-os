@@ -12,3 +12,4 @@ next number, and open a pull request. When it is merged, it is accepted.
 | 0004 | [The keyboard role, interface 1](0004-keyboard-role.md) | Proposed (waiting for Yaser) |
 | 0005 | [Changing the PIN](0005-changing-the-pin.md) | Proposed (built as option A; not yet reviewed by Yaser) |
 | 0006 | [Picking swappable parts in Settings](0006-picking-parts-in-settings.md) | Proposed (built; not yet reviewed by Yaser) |
+| 0007 | [The launcher role, interface 1](0007-launcher-role.md) | Proposed (not yet reviewed by Yaser) |
