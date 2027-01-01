@@ -71,6 +71,9 @@ pub struct ShellState {
     /// A finger on the home screen: a tap opens the app under it, a
     /// sideways swipe turns the page.
     pub home_press: Option<HomePress>,
+    /// The launcher role's app, shown at home instead of our own grid
+    /// once it has a window.
+    pub home_app: crate::homeapp::HomeApp<Window>,
     /// Where a mouse button went down on the home screen.
     pub home_drag: Option<(f64, f64)>,
     /// The finger following a bottom-edge gesture, if any.
@@ -173,6 +176,7 @@ impl ShellState {
             session_lock: None,
             lock_surface: None,
             panel: crate::panel::Panel::default(),
+            home_app: crate::homeapp::HomeApp::default(),
             popup_press: None,
             keyboard: crate::kbd::Keyboard::default(),
             text_inputs: Default::default(),
@@ -313,6 +317,7 @@ impl ShellState {
         let keyboard = self.seat.get_keyboard();
         match sw.show {
             Some(w) => {
+                self.hide_home_app();
                 let (x, y) = self
                     .screen_size()
                     .map(|(sw, sh)| {
@@ -328,8 +333,9 @@ impl ShellState {
                 }
             }
             None if self.apps.current().is_none() => {
+                let focus = self.show_home_app();
                 if let Some(k) = keyboard {
-                    k.set_focus(self, Option::<WlSurface>::None, serial);
+                    k.set_focus(self, focus, serial);
                 }
             }
             None => {}
@@ -450,6 +456,52 @@ impl ShellState {
     /// Whether the home screen is showing (no app or panel on screen).
     pub fn at_home(&self) -> bool {
         self.apps.current().is_none() && !self.lock.is_locked() && !self.panel.is_shown()
+    }
+
+    /// Whether home is our own app grid: at home, and no launcher window
+    /// (role not used, or the launcher is starting or crashed).
+    pub fn own_home(&self) -> bool {
+        self.at_home() && self.home_app.window().is_none()
+    }
+
+    /// Put the launcher's window in the app area (at home). Returns its
+    /// surface for keyboard focus.
+    pub fn show_home_app(&mut self) -> Option<WlSurface> {
+        let w = self.home_app.window().cloned()?;
+        let (x, y) = self
+            .screen_size()
+            .map(|(sw, sh)| {
+                let a = crate::layout::app_area(sw, sh);
+                (a.x, a.y)
+            })
+            .unwrap_or((0, 0));
+        self.space.map_element(w.clone(), (x, y), true);
+        // Under the panel if it is pulled down.
+        if let Some(p) = self.panel.window().filter(|_| self.panel.is_shown()) {
+            self.space.raise_element(p, true);
+        }
+        let t = w.toplevel()?;
+        t.send_pending_configure();
+        Some(t.wl_surface().clone())
+    }
+
+    /// Take the launcher's window off screen (an app is showing).
+    pub fn hide_home_app(&mut self) {
+        let Some(w) = self.home_app.window().cloned() else {
+            return;
+        };
+        self.space.unmap_elem(&w);
+        w.set_activated(false);
+        if let Some(t) = w.toplevel() {
+            t.send_pending_configure();
+        }
+    }
+
+    /// Check on the launcher program (restart it if it ended).
+    pub fn check_home_app(&mut self) {
+        if let Some(w) = self.home_app.poll() {
+            self.space.unmap_elem(&w);
+        }
     }
 
     /// Pull the notifications panel down over whatever is on screen.

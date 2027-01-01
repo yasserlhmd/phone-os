@@ -16,6 +16,7 @@ mod bars;
 mod gestures;
 mod handlers;
 mod home;
+mod homeapp;
 mod icons;
 mod kbd;
 mod launcher;
@@ -40,6 +41,7 @@ pub const OFFERED_ROLES: &[(phoneos_roles::Role, phoneos_roles::InterfaceVersion
         panel::NOTIFICATIONS_INTERFACE,
     ),
     (phoneos_roles::Role::Keyboard, kbd::KEYBOARD_INTERFACE),
+    (phoneos_roles::Role::Launcher, homeapp::LAUNCHER_INTERFACE),
 ];
 
 use smithay::reexports::{
@@ -70,6 +72,8 @@ struct Options {
     notifications: bool,
     /// Run the keyboard role (on-screen keyboard).
     keyboard: bool,
+    /// Run the launcher role (the home screen app).
+    launcher: bool,
 }
 
 impl Options {
@@ -83,6 +87,7 @@ impl Options {
                 "--lock" => o.lock = true,
                 "--notifications" => o.notifications = true,
                 "--keyboard" => o.keyboard = true,
+                "--launcher" => o.launcher = true,
                 "-l" | "--lock-command" => {
                     o.lock_command = Some(args.next().ok_or("--lock-command needs a value")?)
                 }
@@ -173,6 +178,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if opts.notifications {
         data.state.panel.start_from_system();
     }
+    if opts.launcher {
+        data.state.home_app.start_from_system();
+    }
     if opts.keyboard {
         data.state.keyboard.start_from_system();
         // Tell apps there is a keyboard for their text fields.
@@ -202,6 +210,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             data.state.check_lock();
             data.state.check_panel();
             data.state.check_keyboard();
+            data.state.check_home_app();
             smithay::reexports::calloop::timer::TimeoutAction::ToDuration(
                 std::time::Duration::from_millis(250),
             )

@@ -5,3 +5,4 @@
 lock-screen = "org.phoneos.lockscreen"
 notifications = "org.phoneos.notifications"
 keyboard = "org.phoneos.keyboard"
+launcher = "org.phoneos.launcher"

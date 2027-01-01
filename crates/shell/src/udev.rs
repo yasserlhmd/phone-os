@@ -391,7 +391,7 @@ fn render(data: &mut CalloopData) {
             .into_iter()
             .map(ShellElement::Bar),
     );
-    if state.at_home() {
+    if state.own_home() {
         let home = state
             .home
             .elements(&mut udev.renderer, mode.size.w, mode.size.h);

@@ -172,6 +172,20 @@ if command -v expect >/dev/null; then
 			grab "$OUT/$1.png" && echo "screenshot saved: $OUT/$1.png"
 		fi
 	}
+	home_at() { # "x y" on screen of the last app matching $1 on the home screen
+		# Our launcher (launcher role) logs where each app sits in its window,
+		# which starts under the 32 px status bar; the shell's own grid, used
+		# while there is no launcher, logs screen places.
+		line=$(shell_log | grep "launcher app" | grep -- "$1" | tail -n 1)
+		add=32
+		if [ -z "$line" ]; then
+			line=$(shell_log | grep "home app" | grep -- "$1" | tail -n 1)
+			add=0
+		fi
+		x=$(printf '%s' "$line" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+		y=$(printf '%s' "$line" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+		[ -n "$x" ] && [ -n "$y" ] && echo "$x $((y + add))"
+	}
 	shell_log() { # our shell's own log lines (stdout lands in the journal under its name)
 		as_root "journalctl -b --no-pager -o cat SYSLOG_IDENTIFIER=phoneos-shell" 2>/dev/null | tr -d '\r'
 	}
@@ -283,19 +297,26 @@ if command -v expect >/dev/null; then
 		sed 's/^/      /' "$OUT/touch-swipe.txt"
 		fail=1
 	fi
+	# Home is our launcher app (launcher role, RFC-0007): the shell started
+	# it, shows its window, and it lists the apps.
+	for _ in $(seq 1 12); do
+		shell_log | grep -q "launcher app " && break
+		sleep 5
+	done
 	shot screen-home
-	if shell_log | grep -qE "home screen drawn.*icons=[1-9]"; then
-		echo "PASS  home screen shows app icons"
+	if shell_log | grep -q "launcher ready" && shell_log | grep -qE "launcher apps count=[1-9]" \
+		&& shell_log | grep -q "launcher app "; then
+		echo "PASS  home screen is our launcher app, listing the apps ($(shell_log | grep "launcher apps" | tail -n 1 | sed 's/.*count=//'))"
 	else
-		echo "FAIL  home screen shows app icons"
-		shell_log | grep "home screen" | sed 's/^/      /'
+		echo "FAIL  home screen is our launcher app, listing the apps"
+		shell_log | grep -E "launcher|home screen" | grep -v "launcher app " | tail -n 8 | sed 's/^/      /'
 		fail=1
 	fi
 	# Tap Calculator: the shell logs where each app sits on the home screen.
 	windows_before=$(shell_log | grep -c "app window opened" || true)
-	calc=$(shell_log | grep "home app" | grep 'program="gnome-calculator"' | tail -n 1)
-	tap_x=$(printf '%s\n' "$calc" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
-	tap_y=$(printf '%s\n' "$calc" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+	calc=$(home_at 'program="gnome-calculator"' || true)
+	tap_x=${calc% *}
+	tap_y=${calc#* }
 	echo "Calculator is at ${tap_x:-?},${tap_y:-?}"
 	: "${tap_x:=$((w - 2 * w / 4 - w / 8))}" "${tap_y:=$((32 + 2 * 110 + 10 + 32))}"
 	as_root "python3 /tmp/fake-touch.py $w $h tap $tap_x $tap_y" > "$OUT/touch-tap.txt" 2>&1 || true
@@ -489,7 +510,7 @@ if command -v expect >/dev/null; then
 		[ -n "$x" ] && [ -n "$y" ] && echo "$x $y"
 	}
 	windows_before=$(shell_log | grep -c "app window opened" || true)
-	settings_at=$(at_xy "home app" 'program="phoneos-settings"' || true)
+	settings_at=$(home_at 'program="phoneos-settings"' || true)
 	if [ -n "$settings_at" ]; then
 		as_root "python3 /tmp/fake-touch.py $w $h tap $settings_at" > "$OUT/touch-settings.txt" 2>&1 || true
 	fi
@@ -592,18 +613,18 @@ if command -v expect >/dev/null; then
 	# Home pages: apps that don't fit on the first page go on the next one.
 	# In Arabic the next page comes in from the left, so a swipe to the
 	# right turns to it; a tap there opens that page's app.
-	pages=$(shell_log | grep "home pages" | tail -n 1 | sed -n 's/.* pages=\([0-9]*\).*/\1/p')
+	pages=$(shell_log | grep "launcher page page=" | tail -n 1 | sed -n 's/.* pages=\([0-9]*\).*/\1/p')
 	if [ "${pages:-1}" -ge 2 ]; then
-		page2=$(shell_log | grep "home app" | grep " page=2 " | tail -n 1)
+		page2=$(shell_log | grep "launcher app" | grep " page=2 " | tail -n 1)
 		page2_program=$(printf '%s' "$page2" | sed -n 's/.*program="\([^"]*\)".*/\1/p')
-		page2_at=$(at_xy "home app" " page=2 " || true)
-		turns=$(shell_log | grep -c "home page page=2" || true)
+		page2_at=$(home_at " page=2 " || true)
+		turns=$(shell_log | grep -c "launcher page page=2" || true)
 		launches=$(shell_log | grep -c "launching app" || true)
 		as_root "python3 /tmp/fake-touch.py $w $h swipe $((w / 4)) $((h / 2)) $((w * 3 / 4)) $((h / 2))" >/dev/null 2>&1 || true
 		sleep 3
 		shot screen-home-page2
 		turned=no
-		[ "$(shell_log | grep -c "home page page=2" || true)" -gt "$turns" ] && turned=yes
+		[ "$(shell_log | grep -c "launcher page page=2" || true)" -gt "$turns" ] && turned=yes
 		if [ "$turned" = yes ] && [ -n "$page2_at" ]; then
 			as_root "python3 /tmp/fake-touch.py $w $h tap $page2_at" >/dev/null 2>&1 || true
 			sleep 5
@@ -613,7 +634,7 @@ if command -v expect >/dev/null; then
 			echo "PASS  a swipe turns to the second home page, and its app opens ($page2_program)"
 		else
 			echo "FAIL  a swipe turns to the second home page, and its app opens (turned: $turned; app: ${page2_program:-?} at ${page2_at:-?})"
-			shell_log | grep -E "home page|launching app" | tail -n 6 | sed 's/^/      /'
+			shell_log | grep -E "launcher page|launching app" | tail -n 6 | sed 's/^/      /'
 			fail=1
 		fi
 		# Home again, and back to the first page for the checks after this.

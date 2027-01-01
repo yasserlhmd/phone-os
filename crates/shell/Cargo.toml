@@ -19,6 +19,7 @@ resvg = { version = "0.50", default-features = false }
 png = "0.18"
 jiff = "0.2"
 bitflags = "2.2.1"
+phoneos-apps.workspace = true
 phoneos-locale = { path = "../locale" }
 phoneos-compd = { path = "../compd" }
 phoneos-keyboard = { path = "../keyboard" }

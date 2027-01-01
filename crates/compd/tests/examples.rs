@@ -38,6 +38,7 @@ fn image_role_files_pick_our_components() {
             "org.phoneos.notifications.toml",
         ),
         ("phoneos-keyboard-screen", "org.phoneos.keyboard.toml"),
+        ("phoneos-launcher", "org.phoneos.launcher.toml"),
         ("postmarketos-ui-phoneos", "org.swaywm.swaylock.toml"),
     ] {
         std::fs::copy(format!("{root}/{pkg}/{file}"), dir.path().join(file)).unwrap();
@@ -55,9 +56,16 @@ fn image_role_files_pick_our_components() {
             (Role::LockScreen, InterfaceVersion::new(1, 1)),
             (Role::Notifications, v1),
             (Role::Keyboard, v1),
+            (Role::Launcher, v1),
         ],
     );
     assert!(warnings.is_empty(), "{warnings:?}");
+    let home = reg.active(Role::Launcher).unwrap();
+    assert_eq!(home.id, "org.phoneos.launcher");
+    assert_eq!(
+        home.exec.as_deref(),
+        Some(&["/usr/bin/phoneos-launcher".to_string()][..])
+    );
     let lock = reg.active(Role::LockScreen).unwrap();
     assert_eq!(lock.id, "org.phoneos.lockscreen");
     assert_eq!(

@@ -5,43 +5,12 @@
 //! enough for app icons: fixed-size PNGs and scalable SVGs. Symbolic
 //! (single-colour) icons are skipped; they look wrong on a coloured screen.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 
-const THEMES: &[&str] = &["hicolor", "Adwaita", "breeze"];
-const SIZES: &[&str] = &["128x128", "96x96", "64x64", "256x256", "48x48", "512x512"];
-
 /// Where to look for the icon called `name` under `root` (normally `/`).
-/// An absolute path is used as is.
-pub fn find_icon(root: &Path, name: &str) -> Option<PathBuf> {
-    if name.is_empty() || name.ends_with("-symbolic") {
-        return None;
-    }
-    if name.starts_with('/') {
-        let p = root.join(name.trim_start_matches('/'));
-        return p.is_file().then_some(p);
-    }
-    let icons = root.join("usr/share/icons");
-    for theme in THEMES {
-        let t = icons.join(theme);
-        let scalable = t.join("scalable/apps").join(format!("{name}.svg"));
-        if scalable.is_file() {
-            return Some(scalable);
-        }
-        for size in SIZES {
-            let p = t.join(size).join("apps").join(format!("{name}.png"));
-            if p.is_file() {
-                return Some(p);
-            }
-        }
-    }
-    let pixmaps = root.join("usr/share/pixmaps");
-    ["svg", "png"]
-        .iter()
-        .map(|ext| pixmaps.join(format!("{name}.{ext}")))
-        .find(|p| p.is_file())
-}
+pub use phoneos_apps::find_icon;
 
 /// Load an icon file (SVG or PNG) as `size`×`size` pixels in ARGB8888
 /// (bytes B, G, R, A, premultiplied), ready for the renderer.
