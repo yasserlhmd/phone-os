@@ -6,7 +6,7 @@
 # no longer installed.
 pkgname=postmarketos-ui-phoneos
 pkgver=0.1.0
-pkgrel=15
+pkgrel=16
 pkgdesc="phone-os: private by default, Arabic built in"
 url="https://github.com/yasserlhmd/phone-os"
 arch="noarch"
@@ -33,8 +33,8 @@ depends="
 	"
 # Apps put on the phone by default (pmbootstrap installs these; people can
 # remove them). The same everyday apps the Phosh image had, without Phosh's
-# own settings tools. GNOME Settings stays for Wi-Fi and the like until our
-# quick settings and settings app exist.
+# own settings tools. GNOME Settings is gone too: our Settings app covers
+# Wi-Fi, language, PIN and swappable parts, and quick settings the rest.
 _pmb_recommends="
 	calls
 	chatty
@@ -47,7 +47,6 @@ _pmb_recommends="
 	g4music
 	gnome-calculator
 	gnome-calendar
-	gnome-control-center
 	gnome-clocks
 	gnome-console
 	gnome-contacts
