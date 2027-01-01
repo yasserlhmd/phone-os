@@ -10,7 +10,7 @@ rust-version = "1.89"
 publish.workspace = true
 
 [dependencies]
-zbus = "6.10"
+zbus = "6.12"
 tracing = "0.1.37"
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
 
