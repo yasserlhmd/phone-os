@@ -46,14 +46,13 @@ pub fn rtl(lang: &str) -> bool {
 
 /// Start an app as its own process, in the environment we were given
 /// (Wayland display, session bus, language). It keeps running if the
-/// launcher ends.
+/// launcher ends. Its output goes where ours goes (the session's journal),
+/// as when the shell starts apps.
 pub fn start(app: &AppEntry) -> Result<(), String> {
     let (program, args) = app.exec.split_first().ok_or("no command")?;
     Command::new(program)
         .args(args)
         .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
         .spawn()
         .map(|_| ())
         .map_err(|e| format!("{program}: {e}"))
