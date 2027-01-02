@@ -91,6 +91,15 @@ yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 pmb config service_manager systemd
 echo "service manager setting: $(pmb config service_manager)"
 
+# Our packages share one cargo target folder in pmbootstrap's Rust cache
+# (/mnt/pmbootstrap/rust in the build chroot), which CI also keeps between
+# runs. The build user (uid 12345 in pmbootstrap's chroots) must be able to
+# write there, or every package compiles all shared crates again.
+RUST_CACHE=$WORK/pmb-work/cache_rust
+sudo mkdir -p "$RUST_CACHE"
+sudo chown 12345:12345 "$RUST_CACHE"
+[ -d "$RUST_CACHE/phoneos-target" ] && sudo chown -R 12345:12345 "$RUST_CACHE/phoneos-target"
+
 echo ">> 5. building our services and screen manager from this checkout and installing"
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-pin
@@ -102,6 +111,7 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-keyboard-screen
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-settings
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-launcher
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
+echo "shared Rust build cache: $(sudo du -sh "$RUST_CACHE" 2>/dev/null | cut -f1)"
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"

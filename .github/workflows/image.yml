@@ -40,8 +40,11 @@ jobs:
           TARBALL: ${{ runner.temp }}/build-cache.tar.zst
         run: |
           if [ -f "$TARBALL" ]; then
-            sudo mkdir -p "$WORK/pmb-work"
-            sudo tar -I zstd -xf "$TARBALL" -C "$WORK/pmb-work"
+            # The folders stay ours, as pmbootstrap expects; what is inside
+            # keeps its owners.
+            mkdir -p "$WORK/pmb-work"
+            sudo tar -I zstd -xf "$TARBALL" -C "$WORK/pmb-work" --no-overwrite-dir
+            sudo chown "$(id -u):$(id -g)" "$WORK" "$WORK/pmb-work"
             rm -f "$TARBALL"
             sudo du -sh "$WORK/pmb-work"/cache_* || true
           else
