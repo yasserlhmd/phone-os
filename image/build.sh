@@ -112,6 +112,10 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-settings
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-launcher
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
 echo "shared Rust build cache: $(sudo du -sh "$RUST_CACHE" 2>/dev/null | cut -f1)"
+# What cargo had to compile and what it could reuse (to see whether the
+# cache works).
+echo "cargo: $(grep -c ' Compiling ' "$WORK/pmb-work/log.txt" || true) crates compiled, $(grep -c ' Fresh ' "$WORK/pmb-work/log.txt" || true) reused"
+grep -oE ' Compiling [a-z0-9_-]+' "$WORK/pmb-work/log.txt" | sort | uniq -c | sort -rn | head -n 25 || true
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"

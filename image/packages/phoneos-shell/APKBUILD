@@ -5,7 +5,7 @@
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-shell
 pkgver=0.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc="phone-os screen manager (experiment, opt-in session)"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
@@ -26,12 +26,22 @@ options="net" # cargo fetch needs the network
 
 prepare() {
 	default_prepare
+	# Keep downloaded crates with the shared target folder (see build()), so
+	# their files keep their times and cargo can reuse what it compiled.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		export CARGO_HOME=/mnt/pmbootstrap/rust/cargo-home
+	fi
 	cargo fetch --target="$CTARGET" --locked
 }
 
 _target="$srcdir/cargo-target"
 
 build() {
+	# Keep downloaded crates with the shared target folder (see build()), so
+	# their files keep their times and cargo can reuse what it compiled.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		export CARGO_HOME=/mnt/pmbootstrap/rust/cargo-home
+	fi
 	# One target folder for all our packages in a build run, so the crates
 	# they share (Qt bindings, cxx-qt, zbus, ...) compile once: pmbootstrap
 	# keeps /mnt/pmbootstrap/rust (CARGO_HOME) from one package to the next.

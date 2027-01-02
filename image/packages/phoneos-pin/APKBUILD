@@ -7,7 +7,7 @@
 # image/build.sh builds this from the local checkout (pmbootstrap build --src).
 pkgname=phoneos-pin
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="phone-os Settings helper: PIN change and part choices"
 url="https://github.com/yasserlhmd/phone-os"
 arch="aarch64 x86_64"
@@ -26,12 +26,22 @@ options="net !check"
 
 prepare() {
 	default_prepare
+	# Keep downloaded crates with the shared target folder (see build()), so
+	# their files keep their times and cargo can reuse what it compiled.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		export CARGO_HOME=/mnt/pmbootstrap/rust/cargo-home
+	fi
 	cargo fetch --target="$CTARGET" --locked
 }
 
 _target="$srcdir/cargo-target"
 
 build() {
+	# Keep downloaded crates with the shared target folder (see build()), so
+	# their files keep their times and cargo can reuse what it compiled.
+	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
+		export CARGO_HOME=/mnt/pmbootstrap/rust/cargo-home
+	fi
 	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
 		_target=/mnt/pmbootstrap/rust/phoneos-target
 	fi
