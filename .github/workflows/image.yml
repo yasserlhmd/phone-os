@@ -1,4 +1,4 @@
-# Builds the virtual-phone image. Slow (30+ minutes), so it runs weekly and on
+# Builds the virtual-phone image. Slow (hours without the build cache), so it runs weekly and on
 # request (Actions tab > Image > Run workflow), not on every push.
 name: Image
 
@@ -23,11 +23,59 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v5
+      # Compiled Rust code (the crates our packages share: Qt bindings,
+      # cxx-qt, Smithay, zbus, ...) and downloaded packages, kept from the
+      # last run. Without them every run compiles everything again under an
+      # emulated arm64 CPU, which takes over 5 hours. pmbootstrap's files
+      # belong to root, so they travel as one tar file.
+      - name: Restore compiled code from the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/build-cache.tar.zst
+          key: pmb-cache-${{ inputs.target || 'qemu-aarch64' }}-${{ github.run_id }}
+          restore-keys: pmb-cache-${{ inputs.target || 'qemu-aarch64' }}-
+      - name: Unpack compiled code
+        env:
+          WORK: ${{ runner.temp }}/phoneos-work
+          TARBALL: ${{ runner.temp }}/build-cache.tar.zst
+        run: |
+          if [ -f "$TARBALL" ]; then
+            # The folders stay ours, as pmbootstrap expects; what is inside
+            # keeps its owners.
+            mkdir -p "$WORK/pmb-work"
+            sudo tar -I zstd -xf "$TARBALL" -C "$WORK/pmb-work" --no-overwrite-dir
+            sudo chown "$(id -u):$(id -g)" "$WORK" "$WORK/pmb-work"
+            rm -f "$TARBALL"
+            sudo du -sh "$WORK/pmb-work"/cache_* || true
+          else
+            echo "no saved build cache: building everything"
+          fi
       # pmbootstrap sets up arm64 emulation (binfmt + qemu) by itself.
       - name: Build image
         env:
           PHONEOS_WORK: ${{ runner.temp }}/phoneos-work
         run: image/build.sh "${{ inputs.target || 'qemu-aarch64' }}"
+      # Save right after a good build, so a later step (or the time limit)
+      # can't lose it.
+      - name: Pack compiled code
+        env:
+          WORK: ${{ runner.temp }}/phoneos-work
+          TARBALL: ${{ runner.temp }}/build-cache.tar.zst
+        run: |
+          cd "$WORK/pmb-work"
+          dirs=$(sudo sh -c 'ls -d version cache_rust cache_apk_* 2>/dev/null' | tr '\n' ' ')
+          echo "saving: $dirs"
+          # shellcheck disable=SC2086 # one word per folder
+          sudo tar -I 'zstd -T0 -3' -cf "$TARBALL" $dirs
+          sudo chown "$(id -u)" "$TARBALL"
+          ls -lh "$TARBALL"
+      - name: Save compiled code for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/build-cache.tar.zst
+          key: pmb-cache-${{ inputs.target || 'qemu-aarch64' }}-${{ github.run_id }}
+      - name: Free disk space
+        run: rm -f "${{ runner.temp }}/build-cache.tar.zst"
       - name: Boot test (virtual phone only)
         if: ${{ (inputs.target || 'qemu-aarch64') == 'qemu-aarch64' }}
         env:

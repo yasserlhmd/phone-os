@@ -91,6 +91,15 @@ yes '' | timeout 1800 python3 "$WORK/pmbootstrap/pmbootstrap.py" -c "$CFG" init
 pmb config service_manager systemd
 echo "service manager setting: $(pmb config service_manager)"
 
+# Our packages share one cargo target folder in pmbootstrap's Rust cache
+# (/mnt/pmbootstrap/rust in the build chroot), which CI also keeps between
+# runs. The build user (uid 12345 in pmbootstrap's chroots) must be able to
+# write there, or every package compiles all shared crates again.
+RUST_CACHE=$WORK/pmb-work/cache_rust
+sudo mkdir -p "$RUST_CACHE"
+sudo chown 12345:12345 "$RUST_CACHE"
+[ -d "$RUST_CACHE/phoneos-target" ] && sudo chown -R 12345:12345 "$RUST_CACHE/phoneos-target"
+
 echo ">> 5. building our services and screen manager from this checkout and installing"
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-services
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-pin
@@ -102,6 +111,14 @@ pmb build --arch "$ARCH" --force --src "$REPO" phoneos-keyboard-screen
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-settings
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-launcher
 pmb build --arch "$ARCH" --force --src "$REPO" phoneos-shell
+echo "shared Rust build cache: $(sudo du -sh "$RUST_CACHE" 2>/dev/null | cut -f1)"
+# What cargo had to compile and what it could reuse (to see whether the
+# cache works).
+echo "cargo: $(grep -c ' Compiling ' "$WORK/pmb-work/log.txt" || true) crates compiled, $(grep -c ' Fresh ' "$WORK/pmb-work/log.txt" || true) reused"
+grep -oE ' Compiling [a-z0-9_-]+' "$WORK/pmb-work/log.txt" | sort | uniq -c | sort -rn | head -n 25 || true
+echo "why cargo compiled again (first reasons):"
+grep -E 'fingerprint.*(dirty|stale|error)' "$WORK/pmb-work/log.txt" | sed -E 's/^.*(dirty|stale|error)/\1/' | cut -c1-200 | sort | uniq -c | sort -rn | head -n 30 || true
+grep -E 'build flags from abuild' "$WORK/pmb-work/log.txt" | sort | uniq -c | cut -c1-400 || true
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"
