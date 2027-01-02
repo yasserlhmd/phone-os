@@ -116,6 +116,9 @@ echo "shared Rust build cache: $(sudo du -sh "$RUST_CACHE" 2>/dev/null | cut -f1
 # cache works).
 echo "cargo: $(grep -c ' Compiling ' "$WORK/pmb-work/log.txt" || true) crates compiled, $(grep -c ' Fresh ' "$WORK/pmb-work/log.txt" || true) reused"
 grep -oE ' Compiling [a-z0-9_-]+' "$WORK/pmb-work/log.txt" | sort | uniq -c | sort -rn | head -n 25 || true
+echo "why cargo compiled again (first reasons):"
+grep -E 'fingerprint.*(dirty|stale|error)' "$WORK/pmb-work/log.txt" | sed -E 's/^.*(dirty|stale|error)/\1/' | cut -c1-200 | sort | uniq -c | sort -rn | head -n 30 || true
+grep -E 'build flags from abuild' "$WORK/pmb-work/log.txt" | sort | uniq -c | cut -c1-400 || true
 pmb install --password "$PASSWORD"
 
 echo ">> 6. exporting to $OUT"
