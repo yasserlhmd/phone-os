@@ -42,14 +42,9 @@ build() {
 	if [ -d /mnt/pmbootstrap/rust ] && [ -w /mnt/pmbootstrap/rust ]; then
 		export CARGO_HOME=/mnt/pmbootstrap/rust/cargo-home
 	fi
-	# Every package builds with the same flags, so cargo can reuse what the
-	# other packages (and earlier runs) compiled: abuild's flags can differ
-	# per package, and a change in them makes cargo compile everything again.
-	msg "build flags from abuild: RUSTFLAGS='${RUSTFLAGS:-}' CFLAGS='${CFLAGS:-}' CXXFLAGS='${CXXFLAGS:-}' LDFLAGS='${LDFLAGS:-}'"
-	export RUSTFLAGS=""
-	export CFLAGS="-O2 -fstack-clash-protection -Wformat -Werror=format-security"
-	export CXXFLAGS="$CFLAGS"
-	export LDFLAGS="-Wl,--as-needed,-O1,--sort-common"
+	# Flags from abuild and pmbootstrap: if they differ per package, cargo
+	# compiles shared crates again (image/build.sh shows them).
+	msg "build flags from abuild: RUSTFLAGS='${RUSTFLAGS:-}' CFLAGS='${CFLAGS:-}' CXXFLAGS='${CXXFLAGS:-}' LDFLAGS='${LDFLAGS:-}' CARGO_BUILD_TARGET='${CARGO_BUILD_TARGET:-}'"
 	# Log why cargo compiles a crate again (image/build.sh sums this up).
 	export CARGO_LOG=cargo::core::compiler::fingerprint=info
 	# One target folder for all our packages in a build run, so the crates
